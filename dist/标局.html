@@ -4921,6 +4921,13 @@ window.REAL_TENDERS = [{"title":"黑龙江省医疗保障局省医保局医疗�
         var d = t.publishDate || (t.deadline || '').slice(0, 10);
         if (d && d > realLatest) realLatest = d;
       });
+      // 数据日期跟随最新真实标讯：同步基准日并重算每条标讯的距开标天数
+      if (realLatest && realLatest > DB.today) {
+        DB.today = realLatest;
+        DB.projects.forEach(function (p) {
+          if (p.deadline) p.daysLeft = daysBetween(DB.today, p.deadline);
+        });
+      }
       buildRegionCount();
     } catch (e) {
       console.warn('真实数据装载失败', e);
