@@ -15,6 +15,7 @@
     inds: [],
     sources: [],
     moreOpen: false,
+    srcOpen: false,
     regionId: null,
     time: 'all',
     amt: 'all',
@@ -427,8 +428,17 @@
       '<span class="hint" style="font-size:12px;color:#93A1AE">同一标段多平台同步时按项目编号归一，标讯不重复计数</span></div>' +
       '<div class="grid g-2">' +
       '<div class="card"><div class="card-head"><h3>各平台收录量</h3><span class="hint">去重后条数</span></div><div class="card-pad">' +
-      barRows(DB.sourceStats.slice().sort(function (a, b) { return b.count - a.count; })
-        .map(function (s) { return { label: s.name, value: s.count, text: n(s.count) + ' 条' }; }), '#2A527A') +
+      (function () {
+        var all = DB.sourceStats.slice().sort(function (a, b) { return b.count - a.count; });
+        var rows = S.srcOpen ? all : all.slice(0, 10);
+        var out = barRows(rows.map(function (x) { return { label: x.name, value: x.count, text: n(x.count) + ' 条' }; }), '#2A527A');
+        if (all.length > 10) {
+          out += '<div style="display:flex;justify-content:center;margin-top:12px">' +
+            '<button class="btn btn-ghost btn-sm" data-act="srcToggle">' +
+            (S.srcOpen ? '收起 ▴' : '展开全部 ' + all.length + ' 个平台 ▾') + '</button></div>';
+        }
+        return out;
+      })() +
       '</div></div>' +
       '<div class="card"><div class="card-head"><h3>聚合与去重</h3><span class="hint">官方源为主，聚合平台二次分发</span></div><div class="card-pad">' +
       '<div style="display:flex;gap:26px;margin-bottom:12px">' +
@@ -1443,6 +1453,7 @@
       return;
     }
     if (act === 'moreInd') { S.moreOpen = !S.moreOpen; renderSearch(); return; }
+    if (act === 'srcToggle') { S.srcOpen = !S.srcOpen; renderBoard(); return; }
     if (act === 'resetInd') { S.inds = []; renderSearch(); return; }
     if (act === 'source') {
       var sn = el.getAttribute('data-src');
