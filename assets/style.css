@@ -255,6 +255,53 @@ input,select{font-family:inherit;font-size:inherit;color:inherit}
 .chip-more{border-style:dashed;color:var(--muted);gap:4px}
 .chip-more:hover{color:var(--ink)}
 
+/* ---------------------------------- 金额分类 */
+.amt-card{padding:11px 14px 10px;margin-bottom:12px}
+.amt-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.amt-card-head b{font-family:var(--serif);font-size:14px;letter-spacing:.04em;color:var(--ink)}
+.amt-card-head span{font-size:11px;color:var(--muted);margin-left:8px}
+.amt-reset{font-size:11.5px;color:var(--green);padding:2px 7px;border-radius:5px;border:1px solid transparent;white-space:nowrap}
+.amt-reset:hover:not(:disabled){background:var(--green-soft);border-color:#CFE4D9}
+.amt-reset:disabled{color:var(--muted-2);cursor:default}
+.amt-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.amt-cell{
+  display:flex;flex-direction:column;gap:1px;text-align:left;min-width:0;
+  padding:7px 8px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);
+  color:var(--ink-3);transition:.14s;
+}
+.amt-cell:hover{border-color:#BFD0C8;background:#fff}
+.amt-cell.on{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.amt-cell-top{display:flex;align-items:center;gap:5px;line-height:1.4}
+.amt-code{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:16px;height:16px;border-radius:4px;background:#E7ECEF;color:var(--ink-2);
+  font-family:var(--mono);font-style:normal;font-size:10px;font-weight:700;line-height:1;
+}
+.amt-cell.on .amt-code{background:var(--green);color:#fff}
+.amt-cell-name{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt-cell-range{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt-cell-count{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.amt-cell-count b{font-size:12.5px;color:var(--ink-2);font-weight:600;margin-right:1px}
+.amt-cell-count em{font-style:normal;font-size:10px;color:var(--muted-2);margin-left:4px}
+.amt-cell.on .amt-cell-count b{color:var(--green)}
+.amt-bar{display:block;height:3px;border-radius:2px;background:#E4EAEC;margin-top:4px;overflow:hidden}
+.amt-bar i{display:block;height:100%;background:var(--green);border-radius:2px}
+.amt-cell.on .amt-bar i{background:var(--ink)}
+.amt-cell.amt-na{border-style:dashed;background:#fff}
+.amt-cell.amt-na .amt-code{background:transparent;border:1px solid var(--line);color:var(--muted-2);font-weight:400}
+.amt-cell.amt-na .amt-bar i{background:var(--muted-2)}
+.amt-note{margin-top:7px;font-size:10.5px;color:var(--muted-2);line-height:1.65}
+.amt-badge{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  font-size:11px;line-height:1;font-weight:600;padding:3px 6px;border-radius:4px;
+  background:#F0F3F5;border:1px solid #E1E7EA;color:var(--ink-3);vertical-align:middle;
+}
+.tender-budget .amt-badge{margin-top:5px}
+.tender-budget .amt-badge.amt-na{font-weight:400;border-style:dashed;background:#fff;color:var(--muted)}
+.kv .amt-badge{font-weight:500;margin-left:4px}
+@media(max-width:1180px){.amt-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.amt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.amt-card-head span{display:none}}
+
 .field{display:flex;align-items:center;gap:8px}
 .input{
   width:100%;height:32px;border:1px solid var(--line);border-radius:7px;

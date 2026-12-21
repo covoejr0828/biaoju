@@ -6,6 +6,7 @@
 
   var DB = window.DB;
   var A = DB.api;
+  var AMT = window.AmountClass;
 
   /* ---------------------------------------------------------- 状态 */
   var S = {
@@ -29,7 +30,7 @@
   };
 
   /* ---------------------------------------------------------- 返回栈 */
-  var BUILD = '2026-12-05c';
+  var BUILD = '2026-12-21a';
   var navStack = [];
   var pendingBack = false;
   var curHash = null;
@@ -244,16 +245,36 @@
     return html;
   }
 
-  /* ---------------------------------------------------------- 筛选 */
-  var AMT = {
-    all: [0, 1e9],
-    s: [0, 500],
-    m: [500, 2000],
-    l: [2000, 10000],
-    xl: [10000, 1e9]
-  };
+  /* ---------------------------------------------------------- 金额分类 */
+  function amtCell(c, count, total) {
+    var share = total ? count / total * 100 : 0;
+    var missing = c.key === 'na';
+    var tip = missing ? '预算未载明：不补值、不参与分档' :
+      '金额分类 ' + c.code + ' 类 · ' + c.name + '：预算 ' + c.range + '（含下限、不含上限）';
+    return '<button type="button" class="amt-cell' + (missing ? ' amt-na' : '') + (S.amt === c.key ? ' on' : '') +
+      '" data-act="amt" data-v="' + c.key + '" title="' + esc(tip) + '">' +
+      '<span class="amt-cell-top"><i class="amt-code">' + esc(c.code) + '</i><span class="amt-cell-name">' + esc(c.name) + '</span></span>' +
+      '<span class="amt-cell-range">' + esc(c.range) + '</span>' +
+      '<span class="amt-cell-count"><b class="num">' + n(count) + '</b> 条<em>' + share.toFixed(1) + '%</em></span>' +
+      '<span class="amt-bar"><i style="width:' + share.toFixed(2) + '%"></i></span></button>';
+  }
 
-  function filtered() {
+  function amountOverview(baseList, scopeLabel) {
+    var c = AMT.counts(baseList);
+    var total = c.total;
+    var cells = AMT.classes.map(function (x) { return amtCell(x, c[x.key] || 0, total); }).join('') +
+      amtCell(AMT.missing, c[AMT.missing.key] || 0, total);
+    return '<div class="card amt-card">' +
+      '<div class="amt-card-head"><div><b>金额分类</b><span>按采购预算（万元）分 7 档 · 含下限不含上限</span></div>' +
+      '<button type="button" class="amt-reset" data-act="amt" data-v="all"' + (S.amt === 'all' ? ' disabled' : '') + '>查看全部金额</button></div>' +
+      '<div class="amt-grid">' + cells + '</div>' +
+      '<div class="amt-note">' + esc(scopeLabel || '按当前筛选范围（不含金额条件）') + ' · 共 ' + n(total) +
+      ' 条，其中预算未载明 ' + n(c[AMT.missing.key] || 0) + ' 条。缺失不补值，单列「未载明」；点击任一档可按该金额分类筛选。金额分档仅用于检索分层，不构成法定必须招标认定。</div>' +
+      '</div>';
+  }
+
+  /* ---------------------------------------------------------- 筛选 */
+  function filtered(skipAmt) {
     var list = DB.projects.filter(function (p) {
       if (S.onlyReal && p.is_synthetic !== false) return false;
       if (S.regionId && S.regionId !== 'R0') {
@@ -273,8 +294,7 @@
         var lim = Number(S.time);
         if (daysBetween(p.publishDate, DB.today) > lim) return false;
       }
-      var band = AMT[S.amt];
-      if (p.budget < band[0] || p.budget >= band[1]) return false;
+      if (!skipAmt && S.amt !== 'all' && AMT.classify(p.budget).key !== S.amt) return false;
       if (S.status === 'open' && p.daysLeft < 0) return false;
       if (S.status === 'closed' && p.daysLeft >= 0) return false;
       return true;
@@ -313,6 +333,8 @@
     var q = qual(p);
     var c = cd(p);
     var watches = !!S.watched[p.id];
+    var ac = AMT.classify(p.budget);
+    var acMissing = ac.key === 'na';
     return '<article class="tender risk-' + r.light + '" data-act="open" data-id="' + p.id + '">' +
       '<div class="tender-top"><div style="min-width:0">' +
       '<div class="tender-title">' + esc(p.title) + '</div>' +
@@ -321,7 +343,10 @@
       '<span class="m"><span class="lbl">地区</span><b>' + esc(p.county || p.city || p.province || '未标注') + '</b></span>' +
       '<span class="m"><span class="lbl">开标</span><b>' + p.deadline + '</b><span class="countdown ' + c.cls + '">' + c.t + '</span></span>' +
       '</div></div>' +
-      '<div class="tender-budget"><div class="v num">' + n(Math.round(p.budget)) + '</div><div class="u">万元 · ' + p.category + '</div></div>' +
+      '<div class="tender-budget"><div class="v num">' + (acMissing ? '未载明' : n(Math.round(p.budget))) + '</div>' +
+      '<div class="u">' + (acMissing ? '预算缺失不补值' : '万元 · ' + esc(p.category)) + '</div>' +
+      '<div class="amt-badge' + (acMissing ? ' amt-na' : '') + '" title="' + esc(acMissing ? '预算未载明：不参与金额分档' : '金额分类：预算 ' + ac.range + '（含下限、不含上限）') + '">' +
+      (acMissing ? '金额未载明' : esc(ac.code + ' 类 · ' + ac.name)) + '</div></div>' +
       '</div>' +
       '<div class="tender-bottom">' +
       '<div class="tender-tags">' +
@@ -408,6 +433,8 @@
       kpi('k-red', '高危标段', n(st.highRisk) + '<small>条</small>', '采购方高度绑定单一供应商') +
       kpi('k-green', '我的竞争圈', n(circle.length) + '<small>家</small>', '近 3 年同场 ≥ 3 次') +
       '</div>' +
+
+      '<div style="margin-top:16px">' + amountOverview(DB.projects, '全库（含演示样例）') + '</div>' +
 
       '<div class="grid g-2" style="margin-top:16px">' +
       '<div class="card"><div class="card-head"><h3>今日决策摘要</h3><span class="hint">由结构化数据生成 · 可溯源</span></div>' +
@@ -541,6 +568,10 @@
     S.limit = 60;
     var baseInds = DB.industries;
     var list = filtered();
+    var baseList = filtered(true);
+    var amtChips = [['all', '不限']].concat(AMT.classes.map(function (x) {
+      return [x.key, x.code + ' ' + x.name + ' ' + x.range];
+    }), [[AMT.missing.key, '未载明']]);
     setPageSources(list);
     html(
       '<div class="page-head"><div>' +
@@ -578,9 +609,9 @@
       [['all', '不限'], ['7', '近 7 天'], ['30', '近 30 天'], ['90', '近 90 天']].map(function (t) {
         return '<button class="chip ' + (S.time === t[0] ? 'on' : '') + '" data-act="time" data-v="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">预算金额</div><div class="chips">' +
-      [['all', '不限'], ['s', '< 500 万'], ['m', '500–2000 万'], ['l', '2000 万–1 亿'], ['xl', '> 1 亿']].map(function (t) {
-        return '<button class="chip ' + (S.amt === t[0] ? 'on' : '') + '" data-act="amt" data-v="' + t[0] + '">' + t[1] + '</button>';
+      '<div class="filter-group"><div class="fg-title">金额分类 <span>预算 · 含下限不含上限</span></div><div class="chips">' +
+      amtChips.map(function (t) {
+        return '<button class="chip ' + (S.amt === t[0] ? 'on' : '') + '" data-act="amt" data-v="' + t[0] + '">' + esc(t[1]) + '</button>';
       }).join('') + '</div></div>' +
       '<div class="filter-group"><div class="fg-title">标段状态</div><div class="chips">' +
       [['all', '全部'], ['open', '未开标'], ['closed', '已开标']].map(function (t) {
@@ -596,6 +627,7 @@
         return '<button data-act="sort" data-v="' + t[0] + '" class="' + (S.sort === t[0] ? 'on' : '') + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
       '</div></div>' +
+      '<div id="amtOverview">' + amountOverview(baseList) + '</div>' +
       '<div id="resultList">' + listHTML(list) + '</div>' +
       '</section></div>'
     );
@@ -624,6 +656,8 @@
     var list = filtered();
     $('#resultList').innerHTML = listHTML(list);
     updateResultCount(list.length);
+    var ov = $('#amtOverview');
+    if (ov) ov.innerHTML = amountOverview(filtered(true));
   }
 
   /* ---------------------------------------------------------- 详情页 */
@@ -636,6 +670,7 @@
     var q = qual(p);
     var c = cd(p);
     var buyer = p.buyer;
+    var ac = AMT.classify(p.budget);
     var tabs = [['overview', '标的概况'], ['decision', '胜率推演'], ['compete', '竞争画像'], ['qualify', '资格审查'], ['source', '原文溯源'], ['risk', '履约风险'], ['finance', '财务与付款']];
 
     html(
@@ -652,7 +687,7 @@
       '<span class="item"><span class="lbl">来源</span><b>' + esc(p.source) + '</b></span>' +
       '</div>' +
       '<div class="detail-toolbar">' +
-      '<div class="budget-big"><span class="v num">' + (p.budget > 0 ? n(Math.round(p.budget)) : '未载明') + '</span><span class="u">' + (p.budget > 0 ? '万元 采购预算' : '预算（缺失不补值）') + ' · ' + esc(p.category) + '</span></div>' +
+      '<div class="budget-big"><span class="v num">' + (p.budget > 0 ? n(Math.round(p.budget)) : '未载明') + '</span><span class="u">' + (p.budget > 0 ? '万元 采购预算' : '预算（缺失不补值）') + ' · ' + esc(p.category) + ' · ' + esc(ac.key === 'na' ? '金额未载明（不参与分档）' : '金额 ' + ac.code + ' 类 · ' + ac.name + '（' + ac.range + '）') + '</span></div>' +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
       '<span class="tag ' + L.cls + ' tag-dot">' + (r.score == null ? '数据不足 · 暂不判断' : L.short + ' · ' + r.score + ' 分') + '</span>' +
       (p.daysLeft == null ? '<span class="tag tag-ink">开标时间未载明</span>' : p.daysLeft < 0 ? '<span class="tag tag-ink">已开标 · 复盘</span>' : '<span class="tag tag-ink">未开标</span>') +
@@ -739,10 +774,14 @@
   }
 
   function overviewTab(p, r, q) {
+    var ac = AMT.classify(p.budget);
+    var budgetCell = ac.key === 'na' ? '未载明（缺失不补值，不参与金额分档）' :
+      '<b class="num">' + n(Math.round(p.budget)) + '</b> 万元（最高限价） <span class="amt-badge" title="' +
+      esc('金额分类：预算 ' + ac.range + '（含下限、不含上限）') + '">' + esc(ac.code + ' 类 · ' + ac.name + '（' + ac.range + '）') + '</span>';
     return '<div class="card"><div class="card-head"><h3>标的概况</h3><span class="hint">数据来源：' + esc(p.source) + '</span></div>' +
       '<div class="card-pad"><div class="kv kv-2">' +
       kv('项目编号', '<span class="num">' + p.code + '</span>') +
-      kv('采购预算', '<b class="num">' + n(Math.round(p.budget)) + '</b> 万元（最高限价）') +
+      kv('采购预算', budgetCell) +
       kv('采购人', esc(p.buyerName)) +
       kv('招标代理', esc(p.agent)) +
       kv('所属行业', esc(p.industry)) +
@@ -1441,6 +1480,43 @@
     );
   }
 
+
+  /* ---------------------------------------------------------- 中标结果（阶段 3 数据） */
+  function renderAwards() {
+    var D = window.AWARD_DATA;
+    if (!D) { html('<div class="empty">中标结果数据未加载</div>'); return; }
+    var m = D.meta, rs = D.results || [];
+    var list = rs.map(function (r) {
+      var bs = r.bidders || [];
+      var rows = bs.map(function (b) {
+        return '<tr><td>' + (b.rank == null ? '—' : b.rank) + '</td><td>' + esc(b.name) + '</td><td class="num">' + esc(b.price || '—') + '</td><td class="num">' + esc(b.score || '—') + '</td></tr>';
+      }).join('');
+      return '<div class="card" style="margin-top:12px"><div class="card-head"><h3>' + esc(r.title) + '</h3>' +
+        '<span class="hint">' + esc(r.publishTime || '') + ' · ' + esc(r.provinceText || '') + ' · ' + esc(r.industryTypeText || '') + '</span></div>' +
+        '<div class="card-pad">' + (bs.length ?
+          '<table class="table"><thead><tr><th style="width:48px">排名</th><th>中标候选人 / 投标人</th><th class="num">投标报价</th><th class="num">得分</th></tr></thead><tbody>' + rows + '</tbody></table>'
+          : '<div style="font-size:12.5px;color:#93A1AE">该条公示未抽出候选人名单</div>') + '</div></div>';
+    }).join('');
+    html(
+      '<div class="page-head"><div><h1 class="page-title">中标结果<span class="accent"> · </span>中标候选人公示</h1>' +
+      '<p class="page-desc">阶段 3 数据回流 · 全国公共资源交易平台「中标候选人公示」快照 ' + rs.length + ' 条 → qwen-plus 抽取候选人名单 · 未经人工复核</p></div>' +
+      '<div class="page-head-right"><span class="tag tag-ink">真实公开数据</span></div></div>' +
+      '<div class="grid g-4">' +
+      kpi('k-blue', '中标候选人公示', rs.length + '<small>条</small>', '来自全国公共资源交易平台') +
+      kpi('k-amber', '抽出候选人名单', (m.with_bidders || 0) + '<small>条</small>', '每条的候选人 / 投标人') +
+      kpi('k-green', '投标人记录', (m.total_bidders || 0) + '<small>条</small>', '含报价 / 得分 / 排名') +
+      kpi('k-red', '不同投标人', (m.unique_names || 0) + '<small>家</small>', '按名称去重（未做实体对齐）') +
+      '</div>' +
+      '<div class="card" style="margin-top:16px"><div class="card-pad" style="font-size:12.5px;color:#4A5C6E;line-height:1.9">' +
+      '这是目前平台里<b>唯一的真实「投标人名单 + 中标结果」数据</b>：每条公示包含全部候选人的名字、报价、综合得分与排名。' +
+      '数据经大模型从网页快照中抽取，尚未人工复核；用于训练前须抽样确认。' +
+      '</div></div>' +
+      '<div class="section" style="margin-top:14px"><div class="section-head"><h2>候选人名单</h2><span class="hint" style="font-size:12px;color:#93A1AE">按公告发布时间倒序 · 共 ' + rs.length + ' 条</span></div>' +
+      list + '</div>' +
+      '<div class="app-foot" style="margin-top:20px">数据来源：全国公共资源交易平台（ggzy.gov.cn）中标候选人公示页面快照；抽取模型 qwen-plus；阶段 3 数据回流 v1。</div>'
+    );
+  }
+
   function parseHash() {
     var h = location.hash.replace(/^#/, '') || '/board';
     var parts = h.split('/').filter(Boolean);
@@ -1469,6 +1545,7 @@
     else if (r.path === 'company') { S.coPick = r.arg; renderCompany(r.arg || S.companyId); }
     else if (r.path === 'search') renderSearch();
     else if (r.path === 'clauses') renderClauses();
+    else if (r.path === 'awards') renderAwards();
     else renderBoard();
     window.scrollTo(0, 0);
     syncNav(r.path);
@@ -1566,7 +1643,13 @@
       rerenderResults();
       return;
     }
-    if (act === 'time' || act === 'amt' || act === 'status') {
+    if (act === 'amt') {
+      S.amt = el.getAttribute('data-v');
+      if (parseHash().path === 'search') renderSearch();
+      else location.hash = '#/search';
+      return;
+    }
+    if (act === 'time' || act === 'status') {
       S[act] = el.getAttribute('data-v');
       renderSearch();
       return;

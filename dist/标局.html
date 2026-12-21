@@ -265,6 +265,53 @@ input,select{font-family:inherit;font-size:inherit;color:inherit}
 .chip-more{border-style:dashed;color:var(--muted);gap:4px}
 .chip-more:hover{color:var(--ink)}
 
+/* ---------------------------------- 金额分类 */
+.amt-card{padding:11px 14px 10px;margin-bottom:12px}
+.amt-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.amt-card-head b{font-family:var(--serif);font-size:14px;letter-spacing:.04em;color:var(--ink)}
+.amt-card-head span{font-size:11px;color:var(--muted);margin-left:8px}
+.amt-reset{font-size:11.5px;color:var(--green);padding:2px 7px;border-radius:5px;border:1px solid transparent;white-space:nowrap}
+.amt-reset:hover:not(:disabled){background:var(--green-soft);border-color:#CFE4D9}
+.amt-reset:disabled{color:var(--muted-2);cursor:default}
+.amt-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.amt-cell{
+  display:flex;flex-direction:column;gap:1px;text-align:left;min-width:0;
+  padding:7px 8px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);
+  color:var(--ink-3);transition:.14s;
+}
+.amt-cell:hover{border-color:#BFD0C8;background:#fff}
+.amt-cell.on{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.amt-cell-top{display:flex;align-items:center;gap:5px;line-height:1.4}
+.amt-code{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:16px;height:16px;border-radius:4px;background:#E7ECEF;color:var(--ink-2);
+  font-family:var(--mono);font-style:normal;font-size:10px;font-weight:700;line-height:1;
+}
+.amt-cell.on .amt-code{background:var(--green);color:#fff}
+.amt-cell-name{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt-cell-range{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt-cell-count{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.amt-cell-count b{font-size:12.5px;color:var(--ink-2);font-weight:600;margin-right:1px}
+.amt-cell-count em{font-style:normal;font-size:10px;color:var(--muted-2);margin-left:4px}
+.amt-cell.on .amt-cell-count b{color:var(--green)}
+.amt-bar{display:block;height:3px;border-radius:2px;background:#E4EAEC;margin-top:4px;overflow:hidden}
+.amt-bar i{display:block;height:100%;background:var(--green);border-radius:2px}
+.amt-cell.on .amt-bar i{background:var(--ink)}
+.amt-cell.amt-na{border-style:dashed;background:#fff}
+.amt-cell.amt-na .amt-code{background:transparent;border:1px solid var(--line);color:var(--muted-2);font-weight:400}
+.amt-cell.amt-na .amt-bar i{background:var(--muted-2)}
+.amt-note{margin-top:7px;font-size:10.5px;color:var(--muted-2);line-height:1.65}
+.amt-badge{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  font-size:11px;line-height:1;font-weight:600;padding:3px 6px;border-radius:4px;
+  background:#F0F3F5;border:1px solid #E1E7EA;color:var(--ink-3);vertical-align:middle;
+}
+.tender-budget .amt-badge{margin-top:5px}
+.tender-budget .amt-badge.amt-na{font-weight:400;border-style:dashed;background:#fff;color:var(--muted)}
+.kv .amt-badge{font-weight:500;margin-left:4px}
+@media(max-width:1180px){.amt-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.amt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.amt-card-head span{display:none}}
+
 .field{display:flex;align-items:center;gap:8px}
 .input{
   width:100%;height:32px;border:1px solid var(--line);border-radius:7px;
@@ -589,6 +636,7 @@ mark{background:#FBEBC4;color:inherit;padding:0 1px;border-radius:2px}
     <a href="#/search" data-nav="search">标讯检索</a>
     <a href="#/company" data-nav="company">竞争画像</a>
     <a href="#/clauses" data-nav="clauses">条款审查</a>
+    <a href="#/awards" data-nav="awards">中标结果</a>
   </nav>
 
   <div class="topbar-right">
@@ -615,6 +663,10 @@ window.PLATFORMS = [{"seq":1,"cat":"国家级官方平台","name":"中国政府�
 </script>
 <script>
 window.CLAUSE_DATA = {"meta":{"date":"2026-12-21","files":20,"parsed":36,"pages":763,"chars":725270,"clauses":1461,"rules":35,"gold":223,"goldWithRule":46,"unsupported":2},"byType":{"资质":406,"联合体":355,"否决项":267,"财务":309,"人员":77,"业绩":47},"goldByType":{"资质":49,"否决项":40,"人员":33,"财务":39,"联合体":34,"业绩":28},"eval":[{"scheme":"A","n":223,"type_accuracy":0.883,"ci_low":0.839,"ci_high":0.924,"macro_f1":0.894,"veto_recall":0.974,"veto_precision":0.514,"missed_veto_rate":0.026,"evidence_substring_rate":0.83,"no_evidence_rate":0.17,"rules_returned":137,"rule_valid_rate":0.985},{"scheme":"B","n":223,"type_accuracy":0.879,"ci_low":0.834,"ci_high":0.919,"macro_f1":0.887,"veto_recall":0.974,"veto_precision":0.617,"missed_veto_rate":0.026,"evidence_substring_rate":0.852,"no_evidence_rate":0.148,"rules_returned":155,"rule_valid_rate":1},{"scheme":"C","n":223,"type_accuracy":0.883,"ci_low":0.839,"ci_high":0.924,"macro_f1":0.89,"veto_recall":1,"veto_precision":0.585,"missed_veto_rate":0,"evidence_substring_rate":1,"no_evidence_rate":0,"rules_returned":156,"rule_valid_rate":1}],"scenario":{"A":{"gold_rule_clauses":46,"scenario_evals":128,"agree":0.711,"fp_pass_rate":0.314,"fn_rate":0.273,"tp":56,"fn":21,"fp":16,"tn":35},"B":{"gold_rule_clauses":46,"scenario_evals":140,"agree":0.721,"fp_pass_rate":0.143,"fn_rate":0.369,"tp":53,"fn":31,"fp":8,"tn":48},"C":{"gold_rule_clauses":46,"scenario_evals":142,"agree":0.718,"fp_pass_rate":0.158,"fn_rate":0.365,"tp":54,"fn":31,"fp":9,"tn":48}},"samples":[{"clause_id":"2e7a957f-6-C0019","type":"资质","page":11,"quote":"（2）电⼦投标⽂件提供的全部资料中，若原件属于⾮中⽂描述，应提供具有翻译资质的机构翻译的中⽂译本。前述翻译","rule":{"op":"HAS_CERT","value":"具有翻译资质"},"doc":"福建省游泳跳水运动管理中心2027年贵安基地物业管理服务采购项目公开招标招标公告","confidence":0.5},{"clause_id":"2e7a957f-6-C0020","type":"资质","page":12,"quote":"供分包意向协议，同时投标⼈应在电⼦投标⽂件中载明分包承担主体，分包承担主体应具备相应资质条件（若有）且不得再次","rule":{"op":"HAS_CERT","value":"具备相应资质"},"doc":"福建省游泳跳水运动管理中心2027年贵安基地物业管理服务采购项目公开招标招标公告","confidence":0.5},{"clause_id":"2e7a957f-6-C0021","type":"资质","page":12,"quote":"②电⼦投标⽂件载明的分包承担主体不具备相应资质条件；","rule":{"op":"HAS_CERT","value":"具备相应资质"},"doc":"福建省游泳跳水运动管理中心2027年贵安基地物业管理服务采购项目公开招标招标公告","confidence":0.5},{"clause_id":"2e7a957f-6-C0115","type":"资质","page":60,"quote":"（2）未按投标⽂件承诺配⾜⽔电运⾏、电梯运⾏等专业⼈员或⼈员不具备专业资质，每例罚款1000元；其他⼈员不具","rule":{"op":"HAS_CERT","value":"具备专业资质"},"doc":"福建省游泳跳水运动管理中心2027年贵安基地物业管理服务采购项目公开招标招标公告","confidence":0.5},{"clause_id":"2e7a957f-7-C0216","type":"资质","page":1,"quote":"（2）电子投标文件提供的全部资料中，若原件属于非中文描述，应提供具有翻译资质的机构翻译的中文译本。前述翻译机构应为中国翻译协会成员单位，翻译的中文译本应由翻译人员签名并加盖翻译机构公章，同时提供翻译人员翻译资格证书。中文译本、翻译机构的成员单位证书及翻译人员的资格证书可为复印件。","rule":{"op":"HAS_CERT","value":"具有翻译资质"},"doc":"福建省游泳跳水运动管理中心2027年贵安基地物业管理服务采购项目公开招标招标公告","confidence":0.5},{"clause_id":"2e7a957f-7-C0219","type":"资质","page":1,"quote":"（2）若允许中标人将本项目的非主体、非关键性工作进行分包且投标人拟在中标后进行分包，则应在电子投标文件中提供分包意向协议，同时投标人应在电子投标文件中载明分包承担主体，分包承担主体应具备相应资质条件（若有）且不得再次分包。","rule":{"op":"HAS_CERT","value":"具备相应资质"},"doc":"福建省游泳跳水运动管理中心2027年贵安基地物业管理服务采购项目公开招标招标公告","confidence":0.5},{"clause_id":"2e7a957f-7-C0220","type":"资质","page":1,"quote":"②电子投标文件载明的分包承担主体不具备相应资质条件；","rule":{"op":"HAS_CERT","value":"具备相应资质"},"doc":"福建省游泳跳水运动管理中心2027年贵安基地物业管理服务采购项目公开招标招标公告","confidence":0.5},{"clause_id":"2e7a957f-7-C0261","type":"资质","page":1,"quote":"（2）未按投标文件承诺配足水电运行、电梯运行等专业人员或人员不具备专业资质，每例罚款1000元；其他人员不具备资质、人员配备不足，每例罚款500元。因此造成事故损失的，通过协商或根据第三方机构认定损失金额按责任比例赔偿，并负相应责任。","rule":{"op":"HAS_CERT","value":"具备专业资质"},"doc":"福建省游泳跳水运动管理中心2027年贵安基地物业管理服务采购项目公开招标招标公告","confidence":0.5},{"clause_id":"541017ea-C0430","type":"资质","page":87,"quote":"分包意向协议，将中标（成交）项目中的部分履约内容，分给具有相应资质条件的供应商","rule":{"op":"HAS_CERT","value":"具有相应资质"},"doc":"会宁县2027年科技抗旱全膜覆盖粮食产能提升基地建设项目（第1-2包）招标公告","confidence":0.5},{"clause_id":"5a1bf5ea-C0464","type":"资质","page":15,"quote":"3.乙方首次送货时必须提供具有国家行业标准资质认证机构","rule":{"op":"HAS_CERT","value":"具有国家行业标准资质"},"doc":"四川省川北监狱民警职工食堂生活物资（调杂副食）招标公告","confidence":0.59},{"clause_id":"5d540132-1-C0505","type":"资质","page":31,"quote":"若原件属于非中文描述，应提供具有翻译资质的机构翻译的中文译本。前述翻译机构应为中国翻译协会成员单位，翻译的中文","rule":{"op":"HAS_CERT","value":"具有翻译资质"},"doc":"清远市公安局2027-2029年物业管理服务(二次)招标公告","confidence":0.5},{"clause_id":"5d540132-2-C0642","type":"资质","page":1,"quote":"9.1除招标文件另有规定外，投标文件应使用中文文本，若有不同文本，以中文文本为准。投标文件提供的全部资料中，若原件属于非中文描述，应提供具有翻译资质的机构翻译的中文译本。前述翻译机构应为中国翻译协会成员单位，翻译的中文译本应由翻译人员签名并加盖翻译机构公章，同时提供翻译人员翻译资格证书。中文译本、翻译机构的成员单位证书","rule":{"op":"HAS_CERT","value":"具有翻译资质"},"doc":"清远市公安局2027-2029年物业管理服务(二次)招标公告","confidence":0.5},{"clause_id":"6ce0d776-6-C0734","type":"资质","page":1,"quote":"（2）电子投标文件提供的全部资料中，若原件属于非中文描述，应提供具有翻译资质的机构翻译的中文译本。前述翻译机构应为中国翻译协会成员单位，翻译的中文译本应由翻译人员签名并加盖翻译机构公章，同时提供翻译人员翻译资格证书。中文译本、翻译机构的成员单位证书及翻译人员的资格证书可为复印件。","rule":{"op":"HAS_CERT","value":"具有翻译资质"},"doc":"多传感器信息融合具身智能轮式人形机器人设备公开招标招标公告","confidence":0.5},{"clause_id":"6ce0d776-6-C0737","type":"资质","page":1,"quote":"（2）若允许中标人将本项目的非主体、非关键性工作进行分包且投标人拟在中标后进行分包，则应在电子投标文件中提供分包意向协议，同时投标人应在电子投标文件中载明分包承担主体，分包承担主体应具备相应资质条件（若有）且不得再次分包。","rule":{"op":"HAS_CERT","value":"具备相应资质"},"doc":"多传感器信息融合具身智能轮式人形机器人设备公开招标招标公告","confidence":0.5}]};
+
+</script>
+<script>
+window.AWARD_DATA = {"meta":{"source":"ggzy snapshots → qwen-plus extraction","date":"2026-12-21","records":38,"with_bidders":37,"total_bidders":175,"unique_names":167},"results":[{"title":"肇庆市第二污水处理厂三期扩容工程（勘察设计）中标候选人公示","publishTime":"2026-12-22","provinceText":"广东省","industryTypeText":null,"bidder_count":3,"winner":"中国市政工程华北设计研究总院有限公司;广州地质勘察基础工程有限公司","bidders":[{"name":"中国市政工程华北设计研究总院有限公司;广州地质勘察基础工程有限公司","price":"4198801.71元","score":"95.83","rank":1},{"name":"广东省建筑设计研究院集团股份有限公司;江西核地勘测设计有限公司","price":"4155515.10元","score":"92.92","rank":2},{"name":"上海市政工程设计研究总院（集团）有限公司","price":"4110064.15元","score":"88.25","rank":3}]},{"title":"2026年度肇庆市广宁县高标准农田建设项目（施工）中标候选人公示","publishTime":"2026-12-22","provinceText":"广东省","industryTypeText":"水利管理业","bidder_count":3,"winner":"广宁县恒业水利水电工程有限公司","bidders":[{"name":"广宁县恒业水利水电工程有限公司","price":"18078378.46元","score":"96.12","rank":1},{"name":"广东西江建设发展有限公司","price":"17811821.88元","score":"88.34","rank":2},{"name":"国安建设有限公司","price":"17893979.73元","score":"88.04","rank":3}]},{"title":"端州区西片区雨污分流及内涝综合治理提升工程（施工）合格的中标候选人公示","publishTime":"2026-12-22","provinceText":"广东省","industryTypeText":null,"bidder_count":3,"winner":"中铁广州工程局集团有限公司;肇庆市建筑工程有限公司;中铁珠三角投资发展有限公司","bidders":[{"name":"中铁广州工程局集团有限公司;肇庆市建筑工程有限公司;中铁珠三角投资发展有限公司","price":"243244719.61元","score":"","rank":1},{"name":"广州市第二市政工程有限公司","price":"241039929.78元","score":"","rank":2},{"name":"中铁六局集团有限公司","price":"242937074.51元","score":"","rank":3}]},{"title":"蓬江区臻珑府商住项目1#、2#、4#楼室内精装修暂估价工程施工中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"房屋建筑业","bidder_count":8,"winner":"深圳市中深装建设集团有限公司","bidders":[{"name":"深圳市中深装建设集团有限公司","price":"18678541.72","score":"94.4","rank":1},{"name":"广东省装饰有限公司","price":"18754803.77","score":"93.53","rank":2},{"name":"广东恒辉建设集团股份有限公司","price":"18673095.4 0","score":"92.82","rank":3},{"name":"广东丰伟建设有限公司","price":"18838327.07","score":"84.57","rank":null},{"name":"广东宝泰森建设工程有限公司","price":"18832880.04","score":"86.28","rank":null},{"name":"中铁十六局集团有限公司","price":"19386579.28","score":"32.03","rank":null},{"name":"广东裕方建设工程有限公司","price":"18812907.18","score":"86.27","rank":null},{"name":"广州一城建筑工程有限公司","price":"18798381.14","score":"88.29","rank":null}]},{"title":"商丘技师学院消防工程改造项目第一标段(包)中标候选人公示","publishTime":"2026-12-21","provinceText":"河南省","industryTypeText":null,"bidder_count":30,"winner":"","bidders":[{"name":"中商建投建设有限公司","price":"11420070.05","score":"83.439","rank":null},{"name":"河南梓爵建筑工程有限公司","price":"11382765.21","score":"82.966","rank":null},{"name":"中拓建设有限公司","price":"11340776.88","score":"80.188","rank":null},{"name":"河南国人建设集团有限公司","price":"11416498.66","score":"87.449","rank":null},{"name":"河南硕禄建设工程有限公司","price":"11624422.73","score":"79.726","rank":null},{"name":"河南保棋建设有限公司","price":"11387146.43","score":"79.078","rank":null},{"name":"杨刚建设集团有限公司","price":"11411079.4","score":"85.881","rank":null},{"name":"鑫路建设集团有限公司","price":"11449222.1","score":"85.03","rank":null},{"name":"河南启川建设工程有限公司","price":"11402286.11","score":"84.137","rank":null},{"name":"昊航建工集团有限公司","price":"11382316.46","score":"74.168","rank":null},{"name":"永平建设有限公司","price":"11409079.39","score":"83.613","rank":null},{"name":"泰源工程集团股份有限公司","price":"11437863.5","score":"85","rank":null},{"name":"河南泰戈建设工程有限公司","price":"11369760.77","score":"78.222","rank":null},{"name":"任安建设集团有限公司","price":"11461240.31","score":"80.189","rank":null},{"name":"双鸿建设发展有限公司","price":"11418082.08","score":"86.289","rank":null},{"name":"河南乾能建设工程有限公司","price":"11362089.14","score":"83.554","rank":null},{"name":"河南业泉建设工程有限公司","price":"11391121.66","score":"84.687","rank":null},{"name":"河南昀珲建设工程有限公司","price":"11370387.76","score":"84.01","rank":null},{"name":"河南匠人建工集团有限公司","price":"11375311.85","score":"81.991","rank":null},{"name":"河南第九建设集团有限公司","price":"11374402.42","score":"79.585","rank":null},{"name":"河南腾华建设工程有限公司","price":"11414224.9","score":"85.306","rank":null},{"name":"天煜诚旭建设集团有限公司","price":"11603363.64","score":"78.474","rank":null},{"name":"龙兴建设工程有限公司","price":"11341877.56","score":"77.689","rank":null},{"name":"河南宇恒建筑工程有限公司","price":"11494843.42","score":"84.705","rank":null},{"name":"河南田源建设工程有限公司","price":"11370447.08","score":"78.68","rank":null},{"name":"河南天禄建筑工程有限公司","price":"11509188.56","score":"78.003","rank":null},{"name":"河南盛鼎建设集团有限公司","price":"11425432.01","score":"80.847","rank":null},{"name":"河南中宇城建集团有限公司","price":"11322620.48","score":"82.159","rank":null},{"name":"河南大宏远建建筑工程有限公司","price":"11393094.95","score":"82.674","rank":null},{"name":"河南天弘建设集团有限公司","price":"11622779.33","score":"81.244","rank":null}]},{"title":"拉萨综合保税区配套区域基础设施及附属设施建设项目监理项目(1标段)中标候选人公示","publishTime":"2026-12-21","provinceText":"西藏自治区","industryTypeText":null,"bidder_count":3,"winner":"华春建设工程项目管理有限责任公司","bidders":[{"name":"华春建设工程项目管理有限责任公司","price":"1196200.00","score":"","rank":1},{"name":"中建西南咨询顾问有限公司","price":"1130000","score":"","rank":2},{"name":"四川鑫森工程项目管理有限公司","price":"1156600.00","score":"","rank":3}]},{"title":"阳江市江城区城南街道2026年城镇老旧小区改造项目设计施工总承包中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"(主)一方设计集团有限公司;(成)广东天立方建设集团有限公司;(成)广东今创建设有限公司","bidders":[{"name":"(主)一方设计集团有限公司;(成)广东天立方建设集团有限公司;(成)广东今创建设有限公司","price":"116058761.94元","score":"97.99","rank":1},{"name":"(主)中天设计咨询有限公司;(成)广东新江永安建设集团有限公司","price":"115513108.31元","score":"97.80","rank":2},{"name":"(主)中图设计有限公司;(成)广东省建筑设计研究院集团股份有限公司;(成)广西华业建筑工程有限公司;(成)中建八局第四建设有限公司","price":"114860632.77元","score":"97.37","rank":3}]},{"title":"广东省韶关市仁化县全域人居环境整治建设项目（一期）-石塘镇一标段项目施工招标中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"建筑装饰和其他建筑业","bidder_count":4,"winner":"广东中都建筑集团有限公司","bidders":[{"name":"广东中都建筑集团有限公司","price":"3579230.51","score":"92.86","rank":1},{"name":"广东湕邦工程有限公司","price":"3614576.90","score":"79.39","rank":2},{"name":"广东宏建建设有限公司","price":"3594977.70","score":"76.20","rank":3},{"name":"深圳市海田建安实业有限公司","price":"68.15","score":"68.15","rank":null}]},{"title":"广东省江门新会省级产业转移工业园司前园区三期基础设施项目园区配套生活服务设施工程一监理项目中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"江门市建设监理顾问有限公司","bidders":[{"name":"江门市建设监理顾问有限公司","price":"2370844.72 元","score":"94.4000","rank":1},{"name":"公诚管理咨询有限公司","price":"2370844.72 元","score":"90.1000","rank":2},{"name":"中达安股份有限公司","price":"2370844.72 元","score":"84.0000","rank":3}]},{"title":"阳江市江城区城南街道2026年城镇老旧小区改造项目（监理）中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"广州市诚铁监理咨询有限公司","bidders":[{"name":"广州市诚铁监理咨询有限公司","price":"2080000.00元","score":"89.41","rank":1},{"name":"珠海经济特区建设监理有限公司","price":"2087454.18元","score":"87.23","rank":2},{"name":"广东信立工程项目管理有限公司","price":"2090700.00元","score":"86.67","rank":3}]},{"title":"广州市白云区夏茅村城中村改造项目二期基础设施项目建设管理服务中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":null,"bidder_count":3,"winner":"广州市白云城市建设投资有限公司","bidders":[{"name":"广州市白云城市建设投资有限公司","price":"5242600.00元","score":"94.37","rank":1},{"name":"广东省建筑工程监理有限公司","price":"5528700.00元","score":"80.35","rank":2},{"name":"广州宏达工程顾问集团有限公司","price":"5312700.00元","score":"77.50","rank":3}]},{"title":"2026年度阳江市阳春市高标准农田建设项目2施工中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"水利管理业","bidder_count":3,"winner":"广东圆家梦建筑工程有限公司","bidders":[{"name":"广东圆家梦建筑工程有限公司","price":"1.46%","score":"99.983","rank":1},{"name":"重庆乾和建筑工程有限公司","price":"1.49%","score":"99.933","rank":2},{"name":"广东众强建设工程有限公司","price":"1.50%","score":"99.905","rank":3}]},{"title":"平凉市第六中学新建项目（设计）中标候选人公示","publishTime":"2026-12-21","provinceText":"甘肃省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"甘肃省建筑设计研究院有限公司","bidders":[{"name":"甘肃省建筑设计研究院有限公司","price":"5150000.000000","score":"","rank":1},{"name":"上海市政工程设计研究总院（集团）有限公司","price":"5173000.000000","score":"","rank":2},{"name":"兰州交大设计研究院有限公司","price":"4797000.000000","score":"","rank":3}]},{"title":"噶尔县热电联厂以东至环城路规划道路建设项目EPC总承包二次中标候选人公示","publishTime":"2026-12-21","provinceText":"西藏自治区","industryTypeText":null,"bidder_count":3,"winner":"中交第一航务工程局有限公司;中交第一公路勘察设计研究院有限公司","bidders":[{"name":"中交第一航务工程局有限公司;中交第一公路勘察设计研究院有限公司","price":"123744708.60","score":"","rank":1},{"name":"盛豪建设集团有限公司;中叙设计集团有限公司","price":"123769000.00","score":"","rank":2},{"name":"吉林市政建设集团有限公司;湖北建科国际工程有限公司","price":"123739000.00","score":"","rank":3}]},{"title":"山西师范大学图文信息中心及配套附属工程机房工程项目中标候选人公示","publishTime":"2026-12-21","provinceText":"山西省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"山西六建集团有限公司","bidders":[{"name":"山西六建集团有限公司","price":"12349586.92","score":"","rank":1},{"name":"山西八建集团有限公司","price":"12338030.20","score":"","rank":2},{"name":"山西建安建筑集团有限公司","price":"12363385.06","score":"","rank":3}]},{"title":"甘肃黄羊抽水蓄能电站移民综合监理中标候选人公示","publishTime":"2026-12-21","provinceText":"甘肃省","industryTypeText":null,"bidder_count":3,"winner":"中水北方勘测设计研究有限责任公司","bidders":[{"name":"中水北方勘测设计研究有限责任公司","price":"245.6万元","score":"94.08","rank":1},{"name":"中国电建集团昆明勘测设计研究院有限公司","price":"243.30万元","score":"88.72","rank":2},{"name":"黄河勘测规划设计研究院有限公司","price":"247.57万元","score":"74.91","rank":3}]},{"title":"9处亟需开展的冰湖工程治理前期勘察设计项目二标段二次中标候选人公示","publishTime":"2026-12-21","provinceText":"西藏自治区","industryTypeText":"生态保护和环境治理业","bidder_count":3,"winner":"四川省地质工程勘察院集团有限公司","bidders":[{"name":"四川省地质工程勘察院集团有限公司","price":"1","score":"","rank":1},{"name":"四川省鑫冶岩土工程有限公司","price":"1","score":"","rank":2},{"name":"中国建筑西南勘察设计研究院有限公司","price":"1","score":"","rank":3}]},{"title":"前锋区农产品批发市场建设项目-大佛寺段监理中标候选人公示","publishTime":"2026-12-21","provinceText":"四川省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"四川宇邦工程技术有限公司","bidders":[{"name":"重庆兴达建设监理有限公司","price":"336345.00","score":"94.96","rank":1},{"name":"方郡工程咨询有限公司","price":"336345.00","score":"94.92","rank":1},{"name":"四川宇邦工程技术有限公司","price":"336345.00","score":"95.26","rank":1}]},{"title":"甘肃黄羊抽水蓄能电站移民综合设计中标候选人公示","publishTime":"2026-12-21","provinceText":"甘肃省","industryTypeText":null,"bidder_count":0,"winner":"","bidders":[]},{"title":"东莞市麻涌镇大步消防站建设工程中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"福建一建集团有限公司、广东顺鹏建设工程有限公司","bidders":[{"name":"福建一建集团有限公司、广东顺鹏建设工程有限公司","price":"21,392,917.08元","score":"97.32","rank":1},{"name":"中铁五局集团有限公司、广东华盛源建设有限公司","price":"21,439,464.65元","score":"97.20","rank":2},{"name":"河北建工集团有限责任公司、广东宏昇达建设工程有限公司","price":"21,445,853.46元","score":"94.50","rank":3}]},{"title":"水城区营盘乡兰花村光伏电站标段二67.7MWp 光伏区EPC总承包工程中标候选人公示","publishTime":"2026-12-21","provinceText":"贵州省","industryTypeText":"电力、热力生产和供应业","bidder_count":3,"winner":"中国安能集团第一工程局有限公司;湖南第一工业设计研究院有限公司","bidders":[{"name":"中国安能集团第一工程局有限公司;湖南第一工业设计研究院有限公司","price":"126554869.46","score":"92.54","rank":1},{"name":"中国能源建设集团湖南火电建设有限公司","price":"126781800.00","score":"92.36","rank":2},{"name":"中国能源建设集团云南火电建设有限公司;信息产业电子第十一设计研究院科技工程股份有限公司","price":"126884301.00","score":"92.01","rank":3}]},{"title":"贵州省候鸟关键栖息地保护监测能力提升建设项目一标段中标候选人公示","publishTime":"2026-12-21","provinceText":"贵州省","industryTypeText":"农、林、牧、渔服务业","bidder_count":3,"winner":"贵州大数据产业集团有限公司","bidders":[{"name":"贵州大数据产业集团有限公司","price":"27300001.36","score":"95.28","rank":1},{"name":"中国铁塔股份有限公司贵州省分公司","price":"30697300.00","score":"90.89","rank":2},{"name":"中移系统集成有限公司","price":"31888888.00","score":"87.50","rank":3}]},{"title":"黔南州都匀市明英片区历史遗留铅锌矿渣综合整治工程中标候选人公示更正","publishTime":"2026-12-21","provinceText":"贵州省","industryTypeText":"生态保护和环境治理业","bidder_count":2,"winner":"云南滇鹰生态建设有限公司","bidders":[{"name":"云南滇鹰生态建设有限公司","price":"10928991.51","score":"49.29","rank":1},{"name":"核工业华东建设工程集团有限公司","price":"10928987.59","score":"48.89","rank":2}]},{"title":"水城区顺场乡营盘村光伏电站监理服务中标候选人公示","publishTime":"2026-12-21","provinceText":"贵州省","industryTypeText":"电力、热力生产和供应业","bidder_count":3,"winner":"中天顺韵建设管理有限公司","bidders":[{"name":"中天顺韵建设管理有限公司","price":"936300.00","score":"84.60","rank":1},{"name":"贵州黔电项目管理咨询有限公司","price":"1065300.00","score":"84.06","rank":2},{"name":"新恒丰咨询集团有限公司","price":"1516451.37","score":"71.72","rank":3}]},{"title":"水城区顺场乡营盘村光伏电站标段二71MWp光伏区EPC总承包工程中标候选人公示","publishTime":"2026-12-21","provinceText":"贵州省","industryTypeText":"电力、热力生产和供应业","bidder_count":3,"winner":"中国电建集团山东电力建设第一工程有限公司","bidders":[{"name":"中国电建集团山东电力建设第一工程有限公司","price":"142683586.00","score":"89.70","rank":1},{"name":"中国电建集团贵州电力设计研究院有限公司","price":"142800000.00","score":"89.62","rank":2},{"name":"中国安能集团第一工程局有限公司;湖南第一工业设计研究院有限公司","price":"144070091.97","score":"88.09","rank":3}]},{"title":"平度田庄蓝莓设施农业建设项目工程总承包不分标段中标候选人公示","publishTime":"2026-12-21","provinceText":"山东省","industryTypeText":"房屋建筑业","bidder_count":6,"winner":"中建八局发展建设有限公司,青岛乾越市政工程建设有限公司,中建八局河北发展建设有限公司,中国铁建大桥工程局集团有限公司","bidders":[{"name":"中建八局发展建设有限公司,青岛乾越市政工程建设有限公司,中建八局河北发展建设有限公司,中国铁建大桥工程局集团有限公司","price":"施工报价：218512198.00(元)；设计报价：670000.00(元)；","score":"94.32","rank":1},{"name":"山东国建工程集团有限公司,青岛腾远设计事务所有限公司","price":"施工报价：218579800.00(元)；设计报价：698000.00(元)；","score":"88.16","rank":2},{"name":"烟建集团有限公司","price":"施工报价：218354460.00(元)；设计报价：655000.00(元)；","score":"86.72","rank":3},{"name":"山东兴华建设集团有限公司","price":"施工报价：218579800.00(元)；设计报价：698000.00(元)；","score":"86.34","rank":4},{"name":"青岛宝利建设集团有限公司,青岛国立设计有限公司","price":"施工报价：218354460.00(元)；设计报价：655000.00(元)；","score":"86.06","rank":5},{"name":"威海建设集团股份有限公司","price":"施工报价：218354460.00(元)；设计报价：655000.00(元)；","score":"85.63","rank":6}]},{"title":"东莞市桐昌纸业有限公司增资扩产项目中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"广东省源天工程有限公司","bidders":[{"name":"广东省源天工程有限公司","price":"133,445,275.44元","score":"96.44","rank":1},{"name":"广州协安建设工程有限公司","price":"133,580,871.93元","score":"96.89","rank":2},{"name":"广东华隧建设集团股份有限公司","price":"133,108,116.47元","score":"96.69","rank":3}]},{"title":"河南省太康县大新沟张车岗闸除险加固工程1标段中标候选人公示","publishTime":"2026-12-21","provinceText":"河南省","industryTypeText":null,"bidder_count":4,"winner":"","bidders":[{"name":"和元建设(福建)有限公司","price":"140000.0","score":"","rank":null},{"name":"精源国际工程咨询有限公司","price":"140000.0","score":"","rank":null},{"name":"河南海纳建设管理有限公司","price":"138700.0","score":"","rank":null},{"name":"中铁城投工程技术有限公司","price":"138168.0","score":"","rank":null}]},{"title":"河南省太康县大新沟张车岗闸除险加固工程2标段中标候选人公示","publishTime":"2026-12-21","provinceText":"河南省","industryTypeText":null,"bidder_count":4,"winner":"","bidders":[{"name":"和元建设(福建)有限公司","price":"140000.0","score":"","rank":null},{"name":"精源国际工程咨询有限公司","price":"140000.0","score":"","rank":null},{"name":"河南海纳建设管理有限公司","price":"138700.0","score":"","rank":null},{"name":"中铁城投工程技术有限公司","price":"138168.0","score":"","rank":null}]},{"title":"平度市2026年城区供热设施配套工程工程总承包不分标段中标候选人公示","publishTime":"2026-12-21","provinceText":"山东省","industryTypeText":"房屋建筑业","bidder_count":7,"winner":"青岛中浩建筑发展有限公司,青岛固安特建设发展有限公司,山东天为工程技术有限公司,中建八局发展建设有限公司","bidders":[{"name":"青岛中浩建筑发展有限公司,青岛固安特建设发展有限公司,山东天为工程技术有限公司,中建八局发展建设有限公司","price":"施工报价：37736167.26(元)；设计报价：351314.49(元)；","score":"96.07","rank":1},{"name":"山东中星安装工程有限公司,青岛畅通市政工程设计有限公司","price":"施工报价：37704973.90(元)；设计报价：351585.29(元)；","score":"88.44","rank":2},{"name":"中建八局第二建设有限公司,济南城建集团有限公司","price":"施工报价：37775158.96(元)；设计报价：350231.30(元)；","score":"86.97","rank":3},{"name":"中铁建工集团第二建设有限公司,济南市市政工程设计研究院（集团）有限责任公司","price":"施工报价：37775158.96(元)；设计报价：350231.30(元)；","score":"86.6","rank":4},{"name":"青岛兴水实业有限公司,青岛华城国际工程技术集团有限公司","price":"施工报价：37704973.90(元)；设计报价：351585.29(元)；","score":"86.49","rank":5},{"name":"青岛坪苑建设集团有限公司,青岛景观市政建筑设计有限公司","price":"施工报价：37704973.90(元)；设计报价：351585.29(元)；","score":"82.99","rank":6},{"name":"华东建工集团有限公司,青岛市市政工程设计研究院有限责任公司","price":"施工报价：37704973.90(元)；设计报价：351585.29(元)；","score":"77.31","rank":7}]},{"title":"南中城际岐江新城站TOD综合开发项目（1号地）施工中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"房屋建筑业","bidder_count":11,"winner":"广西农垦建设工程有限公司","bidders":[{"name":"广西农垦建设工程有限公司","price":"647022270.21元","score":"","rank":1},{"name":"贵州建工集团第三建筑工程有限责任公司","price":"650970700.78元","score":"","rank":2},{"name":"(主)中国建筑第四工程局有限公司;(成)中山市路桥新途工程有限公司","price":"609261927.10元","score":"","rank":3},{"name":"湖南省一建园林建设有限公司","price":"657199210.96元","score":"","rank":4},{"name":"通号建设集团第一工程有限公司","price":"657254822.68元","score":"","rank":5},{"name":"中交路桥建设有限公司","price":"591633018.74元","score":"","rank":6},{"name":"(主)中建二局第二建筑工程有限公司;(成)中恒方域建设工程(中山)有限公司","price":"638346845.28元","score":"","rank":7},{"name":"中建三局集团有限公司","price":"590965678.39元","score":"","rank":8},{"name":"中国建筑第八工程局有限公司","price":"635232590.16元","score":"","rank":9},{"name":"(主)中铁建工集团有限公司;(成)中山广建工程建设有限公司","price":"617770516.94元","score":"","rank":10},{"name":"(主)中铁二局集团有限公司;(成)中铁南方投资集团有限公司","price":"598528869.34元","score":"","rank":11}]},{"title":"甘肃民族师范学院高原体育综合训练馆建设项目中标候选人公示","publishTime":"2026-12-21","provinceText":"甘肃省","industryTypeText":"农业","bidder_count":1,"winner":"甘肃第一建设集团有限责任公司","bidders":[{"name":"甘肃第一建设集团有限责任公司","price":"37318110.46","score":"","rank":1}]},{"title":"遂溪县农村生活污水治理提质增效项目（一期）监理中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":null,"bidder_count":21,"winner":"浙江江南工程管理股份有限公司","bidders":[{"name":"浙江江南工程管理股份有限公司","price":"2477897.700000","score":"89.05","rank":1},{"name":"永明项目管理有限公司","price":"","score":"88.92","rank":null},{"name":"和天（湖南）国际工程管理有限公司","price":"","score":"82.98","rank":null},{"name":"广东省建筑工程监理有限公司","price":"","score":"78.72999999999999","rank":null},{"name":"中科标禾工程项目管理有限公司","price":"","score":"65.58","rank":null},{"name":"广东财贸建设工程顾问有限公司","price":"","score":"64.05","rank":null},{"name":"广东建科建设咨询有限公司","price":"","score":"62.7","rank":null},{"name":"同致诚工程咨询有限公司","price":"","score":"70.57","rank":null},{"name":"广州建筑工程监理有限公司","price":"","score":"68.51","rank":null},{"name":"北京中外建工程管理有限公司","price":"","score":"61.76","rank":null},{"name":"广州市房实建设工程管理有限公司","price":"","score":"61.28","rank":null},{"name":"广东城华工程咨询有限公司","price":"","score":"59.989999999999995","rank":null},{"name":"上励建设工程有限公司","price":"","score":"55.44","rank":null},{"name":"品智工程咨询有限公司","price":"","score":"54.12","rank":null},{"name":"中纳恒业项目管理有限公司","price":"","score":"51.38","rank":null},{"name":"广东晟信工程管理有限公司","price":"","score":"49.269999999999996","rank":null},{"name":"昌锋城建集团股份公司","price":"","score":"48.209999999999994","rank":null},{"name":"山西昊圣建设工程项目管理有限责任公司","price":"","score":"47.95","rank":null},{"name":"爱建信达工程咨询有限公司","price":"","score":"46.42","rank":null},{"name":"广东信联工程咨询有限责任公司","price":"","score":"46.099999999999994","rank":null},{"name":"广东荣凡工程顾问有限公司","price":"","score":"45.85","rank":null}]},{"title":"贵阳开磷化肥有限公司2×75t/h锅炉节能提效改造项目（锅炉采购）中标候选人公示","publishTime":"2026-12-21","provinceText":"贵州省","industryTypeText":"建筑装饰和其他建筑业","bidder_count":3,"winner":"太原锅炉集团有限公司","bidders":[{"name":"太原锅炉集团有限公司","price":"74600000.00元","score":"","rank":1},{"name":"四川川锅锅炉有限责任公司","price":"66800000.00元","score":"","rank":2},{"name":"自贡华西能源工业有限公司、四川省工业设备安装集团有限公司","price":"69800000元","score":"","rank":3}]},{"title":"东莞市凤岗高级中学项目（暂定名）勘察设计中标候选人公示","publishTime":"2026-12-21","provinceText":"广东省","industryTypeText":"房屋建筑业","bidder_count":3,"winner":"广东华南建筑设计研究院有限公司、广东核力工程勘察院","bidders":[{"name":"广东华南建筑设计研究院有限公司、广东核力工程勘察院","price":"勘察设计服务收费系数0.80","score":"","rank":1},{"name":"深圳市东大国际工程设计有限公司、广州市设计院集团有限公司","price":"勘察设计服务收费系数 0.80","score":"","rank":2},{"name":"中国建筑西南设计研究院有限公司、广东建青工程勘察设计咨询有限公司、东莞市规划设计研究院有限公司","price":"勘察设计服务收费系数 0.80","score":"","rank":3}]},{"title":"威宁县东风镇文明社区、拱桥村、草坪村、黄泥村小型集中供水工程中标候选人公示","publishTime":"2026-12-21","provinceText":"贵州省","industryTypeText":"水利管理业","bidder_count":2,"winner":"广西彰毅建设工程有限公司","bidders":[{"name":"广西彰毅建设工程有限公司","price":"4617346.65","score":"90.35","rank":1},{"name":"贵州宏拓建设有限公司","price":"4664509.80","score":"64.75","rank":2}]},{"title":"赤水河流域取用水监测计量能力提升重点项目（毕节市）（二次）中标候选人公示","publishTime":"2026-12-21","provinceText":"贵州省","industryTypeText":"水利管理业","bidder_count":3,"winner":"中国电建集团贵阳勘测设计研究院有限公司","bidders":[{"name":"中国电建集团贵阳勘测设计研究院有限公司","price":"4503417.95","score":"92.68","rank":1},{"name":"贵州智诺建设有限公司","price":"4536095.66","score":"73.61","rank":2},{"name":"黄河勘测规划设计研究院有限公司","price":"4580600.00","score":"63.69","rank":3}]},{"title":"日照市东港区2019-2024年高标准农田建设面积不足补建项目(一）中标候选人公示","publishTime":"2026-12-21","provinceText":"山东省","industryTypeText":"建筑装饰和其他建筑业","bidder_count":3,"winner":"山东省路桥集团有限公司","bidders":[{"name":"山东省路桥集团有限公司","price":"11254215.36","score":"89.73","rank":1},{"name":"山东大禹水务建设集团有限公司","price":"11245225.25","score":"88.16","rank":2},{"name":"山东德丰源水利水电工程有限公司","price":"10967077.35","score":"80.69","rank":3}]}]};
 
 </script>
 <script>
@@ -3820,6 +3872,79 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
 </script>
 <script>
 /* ============================================================================
+   标局 · 金额分类（预算口径，单位：万元）
+   ----------------------------------------------------------------------------
+   输入是 project.budget（采购预算 / 最高限价，单位：万元）。
+   统一按「含下限、不含上限」划为 A–G 七档；预算缺失（0 / 空 / 非正数 / 非数字）
+   单列「未载明」，不补值、不参与分档。
+
+   断点只借用公开规则的金额门槛作锚点，不代表对具体项目采购方式的认定：
+     · 100 万元：《必须招标的工程项目规定》（发改委令第 16 号）第五条（三）
+                 勘察、设计、监理等服务采购的规模标准；
+     · 200 万元：同条（二）重要设备、材料等货物采购的规模标准；
+                 《政府采购促进中小企业发展管理办法》（财库〔2020〕46 号）
+                 第七条「200 万元以下货物和服务」专门面向中小企业的门槛；
+     · 400 万元：同条（一）施工的规模标准；财库〔2020〕46 号第七条
+                 「400 万元以下工程」专门面向中小企业的门槛；
+     · 1000 / 5000 / 10000 万元：千万、五千万、亿元三个规模台阶。
+   是否属于必须招标的项目，还须同时满足《必须招标的工程项目规定》第二条至
+   第四条的适用范围和资金来源条件；地方预算项目的政府采购公开招标数额标准
+   由省级人民政府规定。本分类仅用于检索分层与统计，不是法律意见。
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var CLASSES = [
+    { key: 'a', code: 'A', name: '微额', min: 0,     max: 100,   range: '< 100 万' },
+    { key: 'b', code: 'B', name: '小额', min: 100,   max: 200,   range: '100–200 万' },
+    { key: 'c', code: 'C', name: '小型', min: 200,   max: 400,   range: '200–400 万' },
+    { key: 'd', code: 'D', name: '中型', min: 400,   max: 1000,  range: '400–1000 万' },
+    { key: 'e', code: 'E', name: '大型', min: 1000,  max: 5000,  range: '1000–5000 万' },
+    { key: 'f', code: 'F', name: '特大', min: 5000,  max: 10000, range: '5000 万–1 亿' },
+    { key: 'g', code: 'G', name: '超大', min: 10000, max: null,  range: '≥ 1 亿' }
+  ];
+
+  var MISSING = { key: 'na', code: '—', name: '未载明', min: null, max: null, range: '预算未载明' };
+
+  function classify(budget) {
+    var v;
+    if (typeof budget === 'number') v = budget;
+    else if (typeof budget === 'string' && budget.trim() !== '') v = Number(budget);
+    else return MISSING;
+    if (!isFinite(v) || v <= 0) return MISSING;
+    for (var i = 0; i < CLASSES.length; i++) {
+      var c = CLASSES[i];
+      if (v >= c.min && (c.max == null || v < c.max)) return c;
+    }
+    return MISSING;
+  }
+
+  /**
+   * 统计一组项目在各档的条数。返回 { total, a, b, ..., g, na }，
+   * 所有键都会初始化为 0，方便直接取用。
+   */
+  function counts(projects) {
+    var out = { total: 0 };
+    CLASSES.concat([MISSING]).forEach(function (c) { out[c.key] = 0; });
+    (projects || []).forEach(function (p) {
+      var c = classify(p && p.budget);
+      out[c.key]++;
+      out.total++;
+    });
+    return out;
+  }
+
+  global.AmountClass = {
+    classes: CLASSES,
+    missing: MISSING,
+    classify: classify,
+    counts: counts
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* ============================================================================
    标局 · 应用层（视图渲染 / 路由 / 交互 / 图表）
    ========================================================================== */
 (function () {
@@ -3827,6 +3952,7 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
 
   var DB = window.DB;
   var A = DB.api;
+  var AMT = window.AmountClass;
 
   /* ---------------------------------------------------------- 状态 */
   var S = {
@@ -3850,7 +3976,7 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
   };
 
   /* ---------------------------------------------------------- 返回栈 */
-  var BUILD = '2026-12-05c';
+  var BUILD = '2026-12-21a';
   var navStack = [];
   var pendingBack = false;
   var curHash = null;
@@ -4065,16 +4191,36 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
     return html;
   }
 
-  /* ---------------------------------------------------------- 筛选 */
-  var AMT = {
-    all: [0, 1e9],
-    s: [0, 500],
-    m: [500, 2000],
-    l: [2000, 10000],
-    xl: [10000, 1e9]
-  };
+  /* ---------------------------------------------------------- 金额分类 */
+  function amtCell(c, count, total) {
+    var share = total ? count / total * 100 : 0;
+    var missing = c.key === 'na';
+    var tip = missing ? '预算未载明：不补值、不参与分档' :
+      '金额分类 ' + c.code + ' 类 · ' + c.name + '：预算 ' + c.range + '（含下限、不含上限）';
+    return '<button type="button" class="amt-cell' + (missing ? ' amt-na' : '') + (S.amt === c.key ? ' on' : '') +
+      '" data-act="amt" data-v="' + c.key + '" title="' + esc(tip) + '">' +
+      '<span class="amt-cell-top"><i class="amt-code">' + esc(c.code) + '</i><span class="amt-cell-name">' + esc(c.name) + '</span></span>' +
+      '<span class="amt-cell-range">' + esc(c.range) + '</span>' +
+      '<span class="amt-cell-count"><b class="num">' + n(count) + '</b> 条<em>' + share.toFixed(1) + '%</em></span>' +
+      '<span class="amt-bar"><i style="width:' + share.toFixed(2) + '%"></i></span></button>';
+  }
 
-  function filtered() {
+  function amountOverview(baseList, scopeLabel) {
+    var c = AMT.counts(baseList);
+    var total = c.total;
+    var cells = AMT.classes.map(function (x) { return amtCell(x, c[x.key] || 0, total); }).join('') +
+      amtCell(AMT.missing, c[AMT.missing.key] || 0, total);
+    return '<div class="card amt-card">' +
+      '<div class="amt-card-head"><div><b>金额分类</b><span>按采购预算（万元）分 7 档 · 含下限不含上限</span></div>' +
+      '<button type="button" class="amt-reset" data-act="amt" data-v="all"' + (S.amt === 'all' ? ' disabled' : '') + '>查看全部金额</button></div>' +
+      '<div class="amt-grid">' + cells + '</div>' +
+      '<div class="amt-note">' + esc(scopeLabel || '按当前筛选范围（不含金额条件）') + ' · 共 ' + n(total) +
+      ' 条，其中预算未载明 ' + n(c[AMT.missing.key] || 0) + ' 条。缺失不补值，单列「未载明」；点击任一档可按该金额分类筛选。金额分档仅用于检索分层，不构成法定必须招标认定。</div>' +
+      '</div>';
+  }
+
+  /* ---------------------------------------------------------- 筛选 */
+  function filtered(skipAmt) {
     var list = DB.projects.filter(function (p) {
       if (S.onlyReal && p.is_synthetic !== false) return false;
       if (S.regionId && S.regionId !== 'R0') {
@@ -4094,8 +4240,7 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
         var lim = Number(S.time);
         if (daysBetween(p.publishDate, DB.today) > lim) return false;
       }
-      var band = AMT[S.amt];
-      if (p.budget < band[0] || p.budget >= band[1]) return false;
+      if (!skipAmt && S.amt !== 'all' && AMT.classify(p.budget).key !== S.amt) return false;
       if (S.status === 'open' && p.daysLeft < 0) return false;
       if (S.status === 'closed' && p.daysLeft >= 0) return false;
       return true;
@@ -4134,6 +4279,8 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
     var q = qual(p);
     var c = cd(p);
     var watches = !!S.watched[p.id];
+    var ac = AMT.classify(p.budget);
+    var acMissing = ac.key === 'na';
     return '<article class="tender risk-' + r.light + '" data-act="open" data-id="' + p.id + '">' +
       '<div class="tender-top"><div style="min-width:0">' +
       '<div class="tender-title">' + esc(p.title) + '</div>' +
@@ -4142,7 +4289,10 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
       '<span class="m"><span class="lbl">地区</span><b>' + esc(p.county || p.city || p.province || '未标注') + '</b></span>' +
       '<span class="m"><span class="lbl">开标</span><b>' + p.deadline + '</b><span class="countdown ' + c.cls + '">' + c.t + '</span></span>' +
       '</div></div>' +
-      '<div class="tender-budget"><div class="v num">' + n(Math.round(p.budget)) + '</div><div class="u">万元 · ' + p.category + '</div></div>' +
+      '<div class="tender-budget"><div class="v num">' + (acMissing ? '未载明' : n(Math.round(p.budget))) + '</div>' +
+      '<div class="u">' + (acMissing ? '预算缺失不补值' : '万元 · ' + esc(p.category)) + '</div>' +
+      '<div class="amt-badge' + (acMissing ? ' amt-na' : '') + '" title="' + esc(acMissing ? '预算未载明：不参与金额分档' : '金额分类：预算 ' + ac.range + '（含下限、不含上限）') + '">' +
+      (acMissing ? '金额未载明' : esc(ac.code + ' 类 · ' + ac.name)) + '</div></div>' +
       '</div>' +
       '<div class="tender-bottom">' +
       '<div class="tender-tags">' +
@@ -4229,6 +4379,8 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
       kpi('k-red', '高危标段', n(st.highRisk) + '<small>条</small>', '采购方高度绑定单一供应商') +
       kpi('k-green', '我的竞争圈', n(circle.length) + '<small>家</small>', '近 3 年同场 ≥ 3 次') +
       '</div>' +
+
+      '<div style="margin-top:16px">' + amountOverview(DB.projects, '全库（含演示样例）') + '</div>' +
 
       '<div class="grid g-2" style="margin-top:16px">' +
       '<div class="card"><div class="card-head"><h3>今日决策摘要</h3><span class="hint">由结构化数据生成 · 可溯源</span></div>' +
@@ -4362,6 +4514,10 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
     S.limit = 60;
     var baseInds = DB.industries;
     var list = filtered();
+    var baseList = filtered(true);
+    var amtChips = [['all', '不限']].concat(AMT.classes.map(function (x) {
+      return [x.key, x.code + ' ' + x.name + ' ' + x.range];
+    }), [[AMT.missing.key, '未载明']]);
     setPageSources(list);
     html(
       '<div class="page-head"><div>' +
@@ -4399,9 +4555,9 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
       [['all', '不限'], ['7', '近 7 天'], ['30', '近 30 天'], ['90', '近 90 天']].map(function (t) {
         return '<button class="chip ' + (S.time === t[0] ? 'on' : '') + '" data-act="time" data-v="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">预算金额</div><div class="chips">' +
-      [['all', '不限'], ['s', '< 500 万'], ['m', '500–2000 万'], ['l', '2000 万–1 亿'], ['xl', '> 1 亿']].map(function (t) {
-        return '<button class="chip ' + (S.amt === t[0] ? 'on' : '') + '" data-act="amt" data-v="' + t[0] + '">' + t[1] + '</button>';
+      '<div class="filter-group"><div class="fg-title">金额分类 <span>预算 · 含下限不含上限</span></div><div class="chips">' +
+      amtChips.map(function (t) {
+        return '<button class="chip ' + (S.amt === t[0] ? 'on' : '') + '" data-act="amt" data-v="' + t[0] + '">' + esc(t[1]) + '</button>';
       }).join('') + '</div></div>' +
       '<div class="filter-group"><div class="fg-title">标段状态</div><div class="chips">' +
       [['all', '全部'], ['open', '未开标'], ['closed', '已开标']].map(function (t) {
@@ -4417,6 +4573,7 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
         return '<button data-act="sort" data-v="' + t[0] + '" class="' + (S.sort === t[0] ? 'on' : '') + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
       '</div></div>' +
+      '<div id="amtOverview">' + amountOverview(baseList) + '</div>' +
       '<div id="resultList">' + listHTML(list) + '</div>' +
       '</section></div>'
     );
@@ -4445,6 +4602,8 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
     var list = filtered();
     $('#resultList').innerHTML = listHTML(list);
     updateResultCount(list.length);
+    var ov = $('#amtOverview');
+    if (ov) ov.innerHTML = amountOverview(filtered(true));
   }
 
   /* ---------------------------------------------------------- 详情页 */
@@ -4457,6 +4616,7 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
     var q = qual(p);
     var c = cd(p);
     var buyer = p.buyer;
+    var ac = AMT.classify(p.budget);
     var tabs = [['overview', '标的概况'], ['decision', '胜率推演'], ['compete', '竞争画像'], ['qualify', '资格审查'], ['source', '原文溯源'], ['risk', '履约风险'], ['finance', '财务与付款']];
 
     html(
@@ -4473,7 +4633,7 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
       '<span class="item"><span class="lbl">来源</span><b>' + esc(p.source) + '</b></span>' +
       '</div>' +
       '<div class="detail-toolbar">' +
-      '<div class="budget-big"><span class="v num">' + (p.budget > 0 ? n(Math.round(p.budget)) : '未载明') + '</span><span class="u">' + (p.budget > 0 ? '万元 采购预算' : '预算（缺失不补值）') + ' · ' + esc(p.category) + '</span></div>' +
+      '<div class="budget-big"><span class="v num">' + (p.budget > 0 ? n(Math.round(p.budget)) : '未载明') + '</span><span class="u">' + (p.budget > 0 ? '万元 采购预算' : '预算（缺失不补值）') + ' · ' + esc(p.category) + ' · ' + esc(ac.key === 'na' ? '金额未载明（不参与分档）' : '金额 ' + ac.code + ' 类 · ' + ac.name + '（' + ac.range + '）') + '</span></div>' +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
       '<span class="tag ' + L.cls + ' tag-dot">' + (r.score == null ? '数据不足 · 暂不判断' : L.short + ' · ' + r.score + ' 分') + '</span>' +
       (p.daysLeft == null ? '<span class="tag tag-ink">开标时间未载明</span>' : p.daysLeft < 0 ? '<span class="tag tag-ink">已开标 · 复盘</span>' : '<span class="tag tag-ink">未开标</span>') +
@@ -4560,10 +4720,14 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
   }
 
   function overviewTab(p, r, q) {
+    var ac = AMT.classify(p.budget);
+    var budgetCell = ac.key === 'na' ? '未载明（缺失不补值，不参与金额分档）' :
+      '<b class="num">' + n(Math.round(p.budget)) + '</b> 万元（最高限价） <span class="amt-badge" title="' +
+      esc('金额分类：预算 ' + ac.range + '（含下限、不含上限）') + '">' + esc(ac.code + ' 类 · ' + ac.name + '（' + ac.range + '）') + '</span>';
     return '<div class="card"><div class="card-head"><h3>标的概况</h3><span class="hint">数据来源：' + esc(p.source) + '</span></div>' +
       '<div class="card-pad"><div class="kv kv-2">' +
       kv('项目编号', '<span class="num">' + p.code + '</span>') +
-      kv('采购预算', '<b class="num">' + n(Math.round(p.budget)) + '</b> 万元（最高限价）') +
+      kv('采购预算', budgetCell) +
       kv('采购人', esc(p.buyerName)) +
       kv('招标代理', esc(p.agent)) +
       kv('所属行业', esc(p.industry)) +
@@ -5262,6 +5426,43 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
     );
   }
 
+
+  /* ---------------------------------------------------------- 中标结果（阶段 3 数据） */
+  function renderAwards() {
+    var D = window.AWARD_DATA;
+    if (!D) { html('<div class="empty">中标结果数据未加载</div>'); return; }
+    var m = D.meta, rs = D.results || [];
+    var list = rs.map(function (r) {
+      var bs = r.bidders || [];
+      var rows = bs.map(function (b) {
+        return '<tr><td>' + (b.rank == null ? '—' : b.rank) + '</td><td>' + esc(b.name) + '</td><td class="num">' + esc(b.price || '—') + '</td><td class="num">' + esc(b.score || '—') + '</td></tr>';
+      }).join('');
+      return '<div class="card" style="margin-top:12px"><div class="card-head"><h3>' + esc(r.title) + '</h3>' +
+        '<span class="hint">' + esc(r.publishTime || '') + ' · ' + esc(r.provinceText || '') + ' · ' + esc(r.industryTypeText || '') + '</span></div>' +
+        '<div class="card-pad">' + (bs.length ?
+          '<table class="table"><thead><tr><th style="width:48px">排名</th><th>中标候选人 / 投标人</th><th class="num">投标报价</th><th class="num">得分</th></tr></thead><tbody>' + rows + '</tbody></table>'
+          : '<div style="font-size:12.5px;color:#93A1AE">该条公示未抽出候选人名单</div>') + '</div></div>';
+    }).join('');
+    html(
+      '<div class="page-head"><div><h1 class="page-title">中标结果<span class="accent"> · </span>中标候选人公示</h1>' +
+      '<p class="page-desc">阶段 3 数据回流 · 全国公共资源交易平台「中标候选人公示」快照 ' + rs.length + ' 条 → qwen-plus 抽取候选人名单 · 未经人工复核</p></div>' +
+      '<div class="page-head-right"><span class="tag tag-ink">真实公开数据</span></div></div>' +
+      '<div class="grid g-4">' +
+      kpi('k-blue', '中标候选人公示', rs.length + '<small>条</small>', '来自全国公共资源交易平台') +
+      kpi('k-amber', '抽出候选人名单', (m.with_bidders || 0) + '<small>条</small>', '每条的候选人 / 投标人') +
+      kpi('k-green', '投标人记录', (m.total_bidders || 0) + '<small>条</small>', '含报价 / 得分 / 排名') +
+      kpi('k-red', '不同投标人', (m.unique_names || 0) + '<small>家</small>', '按名称去重（未做实体对齐）') +
+      '</div>' +
+      '<div class="card" style="margin-top:16px"><div class="card-pad" style="font-size:12.5px;color:#4A5C6E;line-height:1.9">' +
+      '这是目前平台里<b>唯一的真实「投标人名单 + 中标结果」数据</b>：每条公示包含全部候选人的名字、报价、综合得分与排名。' +
+      '数据经大模型从网页快照中抽取，尚未人工复核；用于训练前须抽样确认。' +
+      '</div></div>' +
+      '<div class="section" style="margin-top:14px"><div class="section-head"><h2>候选人名单</h2><span class="hint" style="font-size:12px;color:#93A1AE">按公告发布时间倒序 · 共 ' + rs.length + ' 条</span></div>' +
+      list + '</div>' +
+      '<div class="app-foot" style="margin-top:20px">数据来源：全国公共资源交易平台（ggzy.gov.cn）中标候选人公示页面快照；抽取模型 qwen-plus；阶段 3 数据回流 v1。</div>'
+    );
+  }
+
   function parseHash() {
     var h = location.hash.replace(/^#/, '') || '/board';
     var parts = h.split('/').filter(Boolean);
@@ -5290,6 +5491,7 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
     else if (r.path === 'company') { S.coPick = r.arg; renderCompany(r.arg || S.companyId); }
     else if (r.path === 'search') renderSearch();
     else if (r.path === 'clauses') renderClauses();
+    else if (r.path === 'awards') renderAwards();
     else renderBoard();
     window.scrollTo(0, 0);
     syncNav(r.path);
@@ -5387,7 +5589,13 @@ window.REAL_TENDERS = [{"title":"大石桥市沿海生态修复带国土绿化�
       rerenderResults();
       return;
     }
-    if (act === 'time' || act === 'amt' || act === 'status') {
+    if (act === 'amt') {
+      S.amt = el.getAttribute('data-v');
+      if (parseHash().path === 'search') renderSearch();
+      else location.hash = '#/search';
+      return;
+    }
+    if (act === 'time' || act === 'status') {
       S[act] = el.getAttribute('data-v');
       renderSearch();
       return;

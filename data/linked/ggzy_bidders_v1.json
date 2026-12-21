@@ -1,0 +1,509 @@
+{
+ "meta": {
+  "source": "ggzy.gov.cn 中标候选人公示（快照回放）",
+  "date": "2026-12-21",
+  "records": 38,
+  "with_bidders": 2,
+  "total_bidders": 6,
+  "snapshot_dir": "data/raw/ggzy/snapshots",
+  "offline": true,
+  "manifest_records": 38
+ },
+ "results": [
+  {
+   "title": "肇庆市第二污水处理厂三期扩容工程（勘察设计）中标候选人公示",
+   "publishTime": "2026-12-22",
+   "provinceText": "广东省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261222/004489224cbccdac4833a0f56b527cfb1506.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261222/004489224cbccdac4833a0f56b527cfb1506.html",
+   "bidder_count": 3,
+   "bidders": [
+    {
+     "name": "中国市政工程华北设计研究总院有限公司;广州地质勘察基础工程有限公司",
+     "price_text": "4198801.71元",
+     "price": 4198801.71,
+     "scores": [
+      49.8,
+      26.03,
+      20
+     ],
+     "total": 95.83,
+     "rank": 1
+    },
+    {
+     "name": "广东省建筑设计研究院集团股份有限公司;江西核地勘测设计有限公司",
+     "price_text": "4155515.10元",
+     "price": 4155515.1,
+     "scores": [
+      49.28,
+      23.64,
+      20
+     ],
+     "total": 92.92,
+     "rank": 2
+    },
+    {
+     "name": "上海市政工程设计研究总院（集团）有限公司",
+     "price_text": "4110064.15元",
+     "price": 4110064.15,
+     "scores": [
+      48.74,
+      19.51,
+      20
+     ],
+     "total": 88.25,
+     "rank": 3
+    }
+   ],
+   "first_candidate_text": "第一中标候选人/中标候选人一（适用于采用评定分离评标的项目） 中国市政工程华北设计研究总院有限公司;广州地质勘察基础工程有限公司 投标报价（根据需要可以填写总价、单价、下浮率、费率等） 4198801.71元 质量"
+  },
+  {
+   "title": "2026年度肇庆市广宁县高标准农田建设项目（施工）中标候选人公示",
+   "publishTime": "2026-12-22",
+   "provinceText": "广东省",
+   "industryTypeText": "水利管理业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261222/00448361e43302c84eaab11822fd821d687f.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261222/00448361e43302c84eaab11822fd821d687f.html",
+   "bidder_count": 3,
+   "bidders": [
+    {
+     "name": "广宁县恒业水利水电工程有限公司",
+     "price_text": "18078378.46元",
+     "price": 18078378.46,
+     "scores": [
+      20,
+      36.2,
+      39.92,
+      0
+     ],
+     "total": 96.12,
+     "rank": 1
+    },
+    {
+     "name": "广东西江建设发展有限公司",
+     "price_text": "17811821.88元",
+     "price": 17811821.88,
+     "scores": [
+      20,
+      28.6,
+      39.74,
+      0
+     ],
+     "total": 88.34,
+     "rank": 2
+    },
+    {
+     "name": "国安建设有限公司",
+     "price_text": "17893979.73元",
+     "price": 17893979.73,
+     "scores": [
+      20,
+      28.2,
+      39.84,
+      0
+     ],
+     "total": 88.04,
+     "rank": 3
+    }
+   ],
+   "first_candidate_text": "第一中标候选人/中标候选人一（适用于采用评定分离评标的项目） 广宁县恒业水利水电工程有限公司 投标报价（根据需要可以填写总价、单价、下浮率、费率等） 18078378.46元 质量承诺 符合国家现行水利水电相关行业"
+  },
+  {
+   "title": "端州区西片区雨污分流及内涝综合治理提升工程（施工）合格的中标候选人公示",
+   "publishTime": "2026-12-22",
+   "provinceText": "广东省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261222/004433dc51154d6347ebb69032ce231a921c.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261222/004433dc51154d6347ebb69032ce231a921c.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "蓬江区臻珑府商住项目1#、2#、4#楼室内精装修暂估价工程施工中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/0044ff7eab1d70f0466c86c076d97e23ee67.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/0044ff7eab1d70f0466c86c076d97e23ee67.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 深圳市中深装建设集团有限公司 投标报价 18678541.72 元 质量承诺 符合现行国家有关工程施工验收规范和标准的要求合格 工期（交货期） 360个日历天 拟派项目负责人姓名 陈日亮 资质资格（"
+  },
+  {
+   "title": "商丘技师学院消防工程改造项目第一标段(包)中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "河南省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/410000/0104/20261221/004176b79707929047c1860aff2199595356.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/410000/0104/20261221/004176b79707929047c1860aff2199595356.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "拉萨综合保税区配套区域基础设施及附属设施建设项目监理项目(1标段)中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "西藏自治区",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/540000/0104/20261221/00547f9bf8e01640428482c527d81a3d6c9b.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/540000/0104/20261221/00547f9bf8e01640428482c527d81a3d6c9b.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "阳江市江城区城南街道2026年城镇老旧小区改造项目设计施工总承包中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/0044df694667524845009d41122214941ec1.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/0044df694667524845009d41122214941ec1.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人"
+  },
+  {
+   "title": "广东省韶关市仁化县全域人居环境整治建设项目（一期）-石塘镇一标段项目施工招标中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "建筑装饰和其他建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/0044db7fbf0536d94b0886bef5a159c28c30.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/0044db7fbf0536d94b0886bef5a159c28c30.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 广东中都建筑集团有限公司 投标报价 （ 元 ） 3579230.51 质量标准 符合现行国家有关工程施工质量验收规范和标准的要求"
+  },
+  {
+   "title": "广东省江门新会省级产业转移工业园司前园区三期基础设施项目园区配套生活服务设施工程一监理项目中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/0044c9fa2c6fab594dadbf2b72189e17b897.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/0044c9fa2c6fab594dadbf2b72189e17b897.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人：江门市建设监理顾问有限公司，评标得 分： 94.4000 ；定标得分： 45.00 "
+  },
+  {
+   "title": "阳江市江城区城南街道2026年城镇老旧小区改造项目（监理）中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/0044c1175d3185ab4039a8d8d65f2dda09e9.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/0044c1175d3185ab4039a8d8d65f2dda09e9.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人"
+  },
+  {
+   "title": "广州市白云区夏茅村城中村改造项目二期基础设施项目建设管理服务中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/004465b2d9e9bc634349bcecb211de650435.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/004465b2d9e9bc634349bcecb211de650435.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人： 广州市白云城市建设投资有限公司 ，投标总报价： 5242600 .00 元，总分： 94.37 分"
+  },
+  {
+   "title": "2026年度阳江市阳春市高标准农田建设项目2施工中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "水利管理业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/004462ea62196afe495cb4ceebcb6f73ef0b.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/004462ea62196afe495cb4ceebcb6f73ef0b.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "平凉市第六中学新建项目（设计）中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "甘肃省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/620000/0104/20261221/006273cc7bff932544249fb367d7257280ae.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/620000/0104/20261221/006273cc7bff932544249fb367d7257280ae.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "噶尔县热电联厂以东至环城路规划道路建设项目EPC总承包二次中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "西藏自治区",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/540000/0104/20261221/00541a65300fa1194cb7951e2aaa17cf85eb.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/540000/0104/20261221/00541a65300fa1194cb7951e2aaa17cf85eb.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "山西师范大学图文信息中心及配套附属工程机房工程项目中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "山西省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0104/20261221/00148a609b19a297c47301a2980fcb0808c0.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/140000/0104/20261221/00148a609b19a297c47301a2980fcb0808c0.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "甘肃黄羊抽水蓄能电站移民综合监理中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "甘肃省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/620000/0104/20261221/0062fb212451d22b4ac6afc622ce469b165a.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/620000/0104/20261221/0062fb212451d22b4ac6afc622ce469b165a.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "9处亟需开展的冰湖工程治理前期勘察设计项目二标段二次中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "西藏自治区",
+   "industryTypeText": "生态保护和环境治理业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/540000/0104/20261221/0054312fa2942ab846728ae9194f9d6d0567.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/540000/0104/20261221/0054312fa2942ab846728ae9194f9d6d0567.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "前锋区农产品批发市场建设项目-大佛寺段监理中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "四川省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0104/20261221/00512ec5137d186b4c85994111507eff6a41.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/510000/0104/20261221/00512ec5137d186b4c85994111507eff6a41.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人项目管理机构主要人员 职务 姓名 执业或职业资格 职称 证书名称 证书编号 职称专业 级别 项目负责人 龚继宏 监理工程师注册证书 50007718 / / 项目技术负责人 职务 姓名 执业或职业资格"
+  },
+  {
+   "title": "甘肃黄羊抽水蓄能电站移民综合设计中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "甘肃省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/620000/0104/20261221/0062c36b8e98a9bc4c96ad70eee0a72a193b.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/620000/0104/20261221/0062c36b8e98a9bc4c96ad70eee0a72a193b.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "东莞市麻涌镇大步消防站建设工程中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/00445ac9f6f92310439da3efa2f54b34a871.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/00445ac9f6f92310439da3efa2f54b34a871.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人：福建一建集团有限公司 913504001555807674、广东顺鹏建设工程有限公司 91441900MA53RPUJ07 评标得分97.32分; 第二中标候选人：中铁五局集团有限公司 915200"
+  },
+  {
+   "title": "水城区营盘乡兰花村光伏电站标段二67.7MWp 光伏区EPC总承包工程中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "贵州省",
+   "industryTypeText": "电力、热力生产和供应业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0104/20261221/00521faf6c68c747486f80d01a81b8793baa.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/520000/0104/20261221/00521faf6c68c747486f80d01a81b8793baa.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 1.基础信息 信息类别 具体内容 （1）中标候选人名称 中国安能集团第一工程局有限公司;湖南第一工业设计研究院有限公司 （2）中标候选人资质 设计资质：工程设计电力行业新能源发电专业乙级资质；施工资"
+  },
+  {
+   "title": "贵州省候鸟关键栖息地保护监测能力提升建设项目一标段中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "贵州省",
+   "industryTypeText": "农、林、牧、渔服务业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0104/20261221/00524aa17b57d6a44760a0ae14d55dee22de.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/520000/0104/20261221/00524aa17b57d6a44760a0ae14d55dee22de.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 1.基础信息 信息类别 具体内容 （1）中标候选人名称 贵州大数据产业集团有限公司 （2）中标候选人资质 / （3）投标报价（总价/单价/下浮率/其他） 27300001.36 （4）质量要求 符合"
+  },
+  {
+   "title": "黔南州都匀市明英片区历史遗留铅锌矿渣综合整治工程中标候选人公示更正",
+   "publishTime": "2026-12-21",
+   "provinceText": "贵州省",
+   "industryTypeText": "生态保护和环境治理业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0104/20261221/005256e1d1dc32c841b387f61d50bd6c105f.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/520000/0104/20261221/005256e1d1dc32c841b387f61d50bd6c105f.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 1.基础信息 信息类别 具体内容 （1）中标候选人名称 云南滇鹰生态建设有限公司 （2）中标候选人资质 环保工程专业承包一级 （3）投标报价（总价/单价/下浮率/其他） 10928991.51 （4"
+  },
+  {
+   "title": "水城区顺场乡营盘村光伏电站监理服务中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "贵州省",
+   "industryTypeText": "电力、热力生产和供应业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0104/20261221/0052c3e2a6817e4e49b9b0bf40976d1e4afe.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/520000/0104/20261221/0052c3e2a6817e4e49b9b0bf40976d1e4afe.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 1.基础信息 信息类别 具体内容 （1）中标候选人名称 中天顺韵建设管理有限公司 （2）中标候选人资质 工程监理综合资质 （3）投标报价（总价/单价/下浮率/其他） 936300.00 （4）质量要"
+  },
+  {
+   "title": "水城区顺场乡营盘村光伏电站标段二71MWp光伏区EPC总承包工程中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "贵州省",
+   "industryTypeText": "电力、热力生产和供应业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0104/20261221/0052be0e0cd378de46398bb9a40fe182d4e3.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/520000/0104/20261221/0052be0e0cd378de46398bb9a40fe182d4e3.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 1.基础信息 信息类别 具体内容 （1）中标候选人名称 中国电建集团山东电力建设第一工程有限公司 （2）中标候选人资质 设计资质：工程设计电力行业甲级资质；施工资质：电力工程施工总承包特级； （3）"
+  },
+  {
+   "title": "平度田庄蓝莓设施农业建设项目工程总承包不分标段中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "山东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/370000/0104/20261221/003740283b86a29802cf01a2980b32200019.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/370000/0104/20261221/003740283b86a29802cf01a2980b32200019.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "东莞市桐昌纸业有限公司增资扩产项目中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/0044a900b58d5e4c4d0f9f7d3996594de3d3.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/0044a900b58d5e4c4d0f9f7d3996594de3d3.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人：广东省源天工程有限公司 914400001903224486 评标得分96.44分; 第二中标候选人：广州协安建设工程有限公司 91440101190511230T 评标得分96.89分; 第三中标"
+  },
+  {
+   "title": "河南省太康县大新沟张车岗闸除险加固工程1标段中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "河南省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/410000/0104/20261221/0041b6f3180c18bd471a82639a94d2be788f.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/410000/0104/20261221/00417f9bd6870d2e4db8a26f06bac58df54e.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "河南省太康县大新沟张车岗闸除险加固工程2标段中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "河南省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/410000/0104/20261221/00417f9bd6870d2e4db8a26f06bac58df54e.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/410000/0104/20261221/00417f9bd6870d2e4db8a26f06bac58df54e.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "平度市2026年城区供热设施配套工程工程总承包不分标段中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "山东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/370000/0104/20261221/003740283b86a2975c6201a297fd75f8154a.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/370000/0104/20261221/003740283b86a2975c6201a297fd75f8154a.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "南中城际岐江新城站TOD综合开发项目（1号地）施工中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/0044fa4d4466a20a420b85fdeabc6cad6d72.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/0044fa4d4466a20a420b85fdeabc6cad6d72.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "甘肃民族师范学院高原体育综合训练馆建设项目中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "甘肃省",
+   "industryTypeText": "农业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/620000/0104/20261221/00629b2d3b980f924b47b08874f243bbb55c.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/620000/0104/20261221/00629b2d3b980f924b47b08874f243bbb55c.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "遂溪县农村生活污水治理提质增效项目（一期）监理中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": null,
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/00445db76dae11ff4706a9e15fba7d6e8c8b.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/00445db76dae11ff4706a9e15fba7d6e8c8b.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  },
+  {
+   "title": "贵阳开磷化肥有限公司2×75t/h锅炉节能提效改造项目（锅炉采购）中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "贵州省",
+   "industryTypeText": "建筑装饰和其他建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0104/20261221/0052fbbff85909b5451c838d801131517e25.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/520000/0104/20261221/0052fbbff85909b5451c838d801131517e25.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人：太原锅炉集团有限公司 投标价（元） 74600000.00元 工期（天） 270天日历天 项目管理机构人员 职务 施工员 姓名 卢亮星 身份证号 1409**********0032 社会保险证号 "
+  },
+  {
+   "title": "东莞市凤岗高级中学项目（暂定名）勘察设计中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "广东省",
+   "industryTypeText": "房屋建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261221/00446a16552fe5684bd7a87eb224508be33c.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/440000/0104/20261221/00446a16552fe5684bd7a87eb224508be33c.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人：广东华南建筑设计研究院有限公司 914400007993651814、广东核力工程勘察院 91440114732978055B ; 第二中标候选人：深圳市东大国际工程设计有限公司 914403007"
+  },
+  {
+   "title": "威宁县东风镇文明社区、拱桥村、草坪村、黄泥村小型集中供水工程中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "贵州省",
+   "industryTypeText": "水利管理业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0104/20261221/0052fddd55c1023a4ef9b6683264b09d37f0.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/520000/0104/20261221/0052fddd55c1023a4ef9b6683264b09d37f0.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 1.基础信息 信息类别 具体内容 （1）中标候选人名称 广西彰毅建设工程有限公司 （2）中标候选人资质 水利水电工程施工总承包二级 （3）投标报价（总价/单价/下浮率/其他） 4617346.65 "
+  },
+  {
+   "title": "赤水河流域取用水监测计量能力提升重点项目（毕节市）（二次）中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "贵州省",
+   "industryTypeText": "水利管理业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0104/20261221/0052aaa7809eac9144d19f6cd9077609e6bf.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/520000/0104/20261221/0052aaa7809eac9144d19f6cd9077609e6bf.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": "第一中标候选人 1.基础信息 信息类别 具体内容 （1）中标候选人名称 中国电建集团贵阳勘测设计研究院有限公司 （2）中标候选人资质 水利水电工程施工总承包一级 （3）投标报价（总价/单价/下浮率/其他） 4503"
+  },
+  {
+   "title": "日照市东港区2019-2024年高标准农田建设面积不足补建项目(一）中标候选人公示",
+   "publishTime": "2026-12-21",
+   "provinceText": "山东省",
+   "industryTypeText": "建筑装饰和其他建筑业",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/370000/0104/20261221/003740283b86a2975c6201a297efba491535.html",
+   "b_url": "https://www.ggzy.gov.cn/information/deal/html/b/370000/0104/20261221/003740283b86a2975c6201a297efba491535.html",
+   "bidder_count": 0,
+   "bidders": [],
+   "first_candidate_text": ""
+  }
+ ]
+}

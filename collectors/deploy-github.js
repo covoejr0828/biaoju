@@ -67,7 +67,7 @@ const INCLUDE = [
   'index.html', 'README.md', 'LICENSE',
   'assets/style.css', 'assets/app.js', 'assets/data.js', 'assets/regions-full.js',
   'assets/sources.js', 'assets/real-data.js', 'assets/back-arrow.png',
-  'assets/favicon.ico', 'assets/favicon.png', 'assets/clause-data.js', 'collectors/build-clause-data.js', 'docs/CLAUSE_EVAL.md',
+  'assets/favicon.ico', 'assets/favicon.png', 'assets/clause-data.js', 'assets/award-data.js', 'collectors/build-award-data.js', 'collectors/ggzy_bidders.js', 'collectors/ggzy_extract_llm.js', 'data/linked/ggzy_bidders_llm_v1.json', 'data/linked/ggzy_bidders_v1.json', 'collectors/build-clause-data.js', 'docs/CLAUSE_EVAL.md',
   'collectors/README.md', 'collectors/merge-real.js', 'collectors/deploy-github.js', 'collectors/deploy-gitee.js',
   '.github/workflows/update-tenders.yml', '实时更新.md', '发布到公网.md', '发布到码云.md',
   'collectors/ccgp.js', 'collectors/ccgp-city.js', 'collectors/hubei-xy.js',
