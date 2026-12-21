@@ -1,0 +1,4 @@
+﻿scheme,n,parse_ok,type_agree_weak,rules_returned,rule_valid_rate,evidence_substring_rate,veto_recall,avg_seconds
+A,18,18,0.889,9,1.0,0.944,1.0,1.47
+B,18,18,1.0,9,1.0,0.944,1.0,1.65
+C,18,18,1.0,9,1.0,1.0,1.0,2.4

@@ -1,0 +1,35 @@
+{
+ "meta": "weak gold = rule-based labels; NOT human gold",
+ "summary": [
+  {
+   "scheme": "A",
+   "n": 1461,
+   "parse_ok": 1461,
+   "type_agree_weak": 0.859,
+   "rules_returned": 991,
+   "rule_valid_rate": 0.992,
+   "evidence_checked": 1461,
+   "evidence_substring_rate": 0.848
+  },
+  {
+   "scheme": "B",
+   "n": 1461,
+   "parse_ok": 1461,
+   "type_agree_weak": 0.869,
+   "rules_returned": 1024,
+   "rule_valid_rate": 0.994,
+   "evidence_checked": 1461,
+   "evidence_substring_rate": 0.854
+  },
+  {
+   "scheme": "C",
+   "n": 1461,
+   "parse_ok": 1461,
+   "type_agree_weak": 0.864,
+   "rules_returned": 1022,
+   "rule_valid_rate": 1.0,
+   "evidence_checked": 1461,
+   "evidence_substring_rate": 1.0
+  }
+ ]
+}

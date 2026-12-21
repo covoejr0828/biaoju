@@ -1,0 +1,4 @@
+﻿scheme,n,parse_ok,type_agree_weak,rules_returned,rule_valid_rate,evidence_checked,evidence_substring_rate
+A,1461,1461,0.859,991,0.992,1461,0.848
+B,1461,1461,0.869,1024,0.994,1461,0.854
+C,1461,1461,0.864,1022,1.0,1461,1.0
