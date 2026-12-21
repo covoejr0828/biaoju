@@ -79,7 +79,7 @@ const INCLUDE = [
   'docs/STAGE1_REPORT.md', 'docs/DATA_SCOPE.md', 'collectors/link_notices.js', 'algorithms/graph/build_graph.py',
   'algorithms/features/make_asof_snapshot.py',
   'docs/STAGE2_REPORT.md', 'experiments/clause/metrics.csv', 'algorithms/doc/parse_pdf.py', 'algorithms/doc/split_clauses.py',
-  'algorithms/rules/dsl.py', 'algorithms/rules/extract_rules.py', 'tests/test_rule_dsl.py', 'experiments/clause/run_compare_full.py', 'experiments/clause/aggregate_full.py', 'experiments/clause/full_metrics.csv', 'experiments/clause/full_summary.json', 'docs/CLAUSE_EVAL_PLAN.md', 'experiments/clause/run_compare.py', 'experiments/clause/pilot_metrics.csv',
+  'algorithms/rules/dsl.py', 'algorithms/rules/extract_rules.py', 'tests/test_rule_dsl.py', 'experiments/clause/run_compare_full.py', 'experiments/clause/aggregate_full.py', 'experiments/clause/full_metrics.csv', 'experiments/clause/full_summary.json', 'docs/CLAUSE_EVAL_PLAN.md', 'docs/CLAUSE_EVAL.md', 'experiments/clause/make_gold.py', 'experiments/clause/evaluate_gold.py', 'experiments/clause/gold_metrics.csv', 'experiments/clause/gold_eval.json', 'data/gold/clauses_v1.json', 'experiments/clause/run_compare.py', 'experiments/clause/pilot_metrics.csv',
   'dist/标局.html'
 ];
 

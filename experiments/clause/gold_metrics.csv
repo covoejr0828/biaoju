@@ -1,0 +1,4 @@
+﻿scheme,n,type_accuracy,ci_low,ci_high,macro_f1,veto_recall,veto_precision,missed_veto_rate,evidence_substring_rate,no_evidence_rate,rules_returned,rule_valid_rate
+A,223,0.883,0.839,0.924,0.894,0.974,0.514,0.026,0.83,0.17,137,0.985
+B,223,0.879,0.834,0.919,0.887,0.974,0.617,0.026,0.852,0.148,155,1.0
+C,223,0.883,0.839,0.924,0.89,1.0,0.585,0.0,1.0,0.0,156,1.0

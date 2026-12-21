@@ -1,0 +1,3880 @@
+{
+ "meta": {
+  "version": "clauses_v1",
+  "n": 223,
+  "model": "deepseek-v4.1-flash-1214",
+  "seed": 42,
+  "annotation": "AI预标注 + 规则校验复核（非人工双人金标，无κ）",
+  "created": "2026-12-21 20:40:39"
+ },
+ "stats": {
+  "type_changed": 24,
+  "veto_overridden": 3,
+  "rule_null": 177,
+  "ev_fixed": 18
+ },
+ "type_vs_weak": 0.892,
+ "clauses": [
+  {
+   "clause_id": "5d540132-1-C0475",
+   "doc_id": "5d540132-1",
+   "page": 3,
+   "quote": "式详见招标公告附件）。重大违法记录，是指供应商因违法经营受到刑事处罚或者责令停产停业、吊销许可证或者执照、较大",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "重大违法记录，是指供应商因违法经营受到刑事处罚或者责令停产停业、吊销许可证或者执照、较大",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0906",
+   "doc_id": "6ce0d776-7",
+   "page": 28,
+   "quote": "检测资质的第三⽅检测机构出具的报告）",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "检测资质的第三⽅检测机构出具的报告",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0779",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "1、企业（银行、保险、石油石化、电力、电信等行业除外）、事业单位和社会团体法人的“单位负责人”指法定代表人，即与实际提交的“营业执照等证明文件”载明的一致。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "企业（银行、保险、石油石化、电力、电信等行业除外）、事业单位和社会团体法人的“单位负责人”指法定代表人",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1078",
+   "doc_id": "90a4c462",
+   "page": 68,
+   "quote": "资格考试的试卷印刷项目原则Z上应当在符合有关资质的监狱企业范",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "资格考试的试卷印刷项目原则Z上应当在符合有关资质的监狱企业范",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1084",
+   "doc_id": "90a4c462",
+   "page": 77,
+   "quote": "2.生产厂名与厂址应与生产厂营业执照载明的相关信息保持一致。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "生产厂名与厂址应与生产厂营业执照载明的相关信息保持一致。",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0010",
+   "doc_id": "2e7a957f-6",
+   "page": 9,
+   "quote": "由市场监管部⻔吊销营业执照，构成犯罪的，依法追究刑事责任”和政府采购法律法规有关规定处理。",
+   "gold_type": "否决项",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "由市场监管部⻔吊销营业执照，构成犯罪的，依法追究刑事责任",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "类型与弱标签不同：资质→否决项"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1292",
+   "doc_id": "dfa5f1a3-1",
+   "page": 50,
+   "quote": "资质的检测机构进行检验测试，检测时间按检测机构相关流程执行，检测报告出具后10个工作日内送达双方。经检测或最终验收认定货物不合格的，乙方",
+   "gold_type": "否决项",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "经检测或最终验收认定货物不合格的，乙方",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "类型与弱标签不同：资质→否决项"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0030",
+   "doc_id": "2e7a957f-6",
+   "page": 19,
+   "quote": "①投标⼈为企业的，提供有效的营业执照复印件；投标⼈为",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "营业执照"
+   },
+   "gold_evidence_quote": "①投标⼈为企业的，提供有效的营业执照复印件；投标⼈为",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1033",
+   "doc_id": "90a4c462",
+   "page": 12,
+   "quote": "政策落实 品目清单和认证证书实施政府强制采购。投标人提供的",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "品目清单和认证证书实施政府强制采购。",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0138",
+   "doc_id": "2e7a957f-6",
+   "page": 77,
+   "quote": "2、投标⼈为企业的，提供有效的营业执照复印件；投标⼈为事业单位的，提供有效的事业单位法⼈证书复印件；投标⼈",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "OR",
+    "children": [
+     {
+      "op": "HAS_CERT",
+      "value": "营业执照"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "事业单位法人证书"
+     }
+    ]
+   },
+   "gold_evidence_quote": "2、投标⼈为企业的，提供有效的营业执照复印件；投标⼈为事业单位的，提供有效的事业单位法⼈证书复印件；投标⼈",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1083",
+   "doc_id": "90a4c462",
+   "page": 75,
+   "quote": "购信息发布、供应商资格条件确定和资格审查、评审标准等方面，要对各类经营",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "供应商资格条件确定和资格审查、评审标准等方面，要对各类经营",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0268",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "1.中标人应当按照合同约定履行义务，完成中标项目的工作。本项目不接受挂靠，也不得转包、分包给他人（采购人明确要求中标人必须委托有资质的第三方维保机构除外，如空调维保、楼宇防雷设施检测等），一经发现，采购人有权立即终止合同，没收履约保证金，并承担给采购人造成的一切损失。投标人须每年为本项目所有人员（每人）购买保额不少于 50 万的意外伤害保险或雇主责任险，进场两周内购买到位，保险合同（协议）复印件交采购方备案。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "AND",
+    "children": [
+     {
+      "op": "FACT",
+      "key": "为所有项目人员每人购买意外伤害保险或雇主责任险"
+     },
+     {
+      "op": "AMOUNT_GE",
+      "metric": "人员意外伤害保险保额",
+      "threshold": 50
+     },
+     {
+      "op": "FACT",
+      "key": "进场两周内购买到位并交采购方备案"
+     }
+    ]
+   },
+   "gold_evidence_quote": "投标人须每年为本项目所有人员（每人）购买保额不少于 50 万的意外伤害保险或雇主责任险",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "类型与弱标签不同：资质→人员"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0134",
+   "doc_id": "2e7a957f-6",
+   "page": 75,
+   "quote": "交的“营业执照等证明⽂件”载明的⼀致。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "投标人名称与营业执照等证明文件载明一致"
+   },
+   "gold_evidence_quote": "交的“营业执照等证明⽂件”载明的⼀致。",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0303",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "2.2投标截止时间的当月成立的投标人，视同满足本项资格条件要求。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "2.2投标截止时间的当月成立的投标人，视同满足本项资格条件要求。",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5a1bf5ea-C0464",
+   "doc_id": "5a1bf5ea",
+   "page": 15,
+   "quote": "3.乙方首次送货时必须提供具有国家行业标准资质认证机构",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "乙方首次送货时必须提供具有国家行业标准资质认证机构",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0940",
+   "doc_id": "6ce0d776-7",
+   "page": 58,
+   "quote": "为社会团体的，提供有效的社会团体法⼈登记证书复印件；投标⼈为合伙企业、个体⼯商⼾的，提供有效的营业执照复印件；",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "OR",
+    "children": [
+     {
+      "op": "HAS_CERT",
+      "value": "社会团体法人登记证书"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "营业执照"
+     }
+    ]
+   },
+   "gold_evidence_quote": "为社会团体的，提供有效的社会团体法⼈登记证书复印件；投标⼈为合伙企业、个体⼯商⼾的，提供有效的营业执照复印件；",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1293",
+   "doc_id": "dfa5f1a3-1",
+   "page": 50,
+   "quote": "4.第三方检测：甲方对货物有异议时，委托第三方有资质的检测机构进行检验测试，以确认货物是否符合合同规定。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "甲方对货物有异议时，委托第三方有资质的检测机构进行检验测试，以确认货物是否符合合同规定。",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0117",
+   "doc_id": "2e7a957f-6",
+   "page": 61,
+   "quote": "或根据有资质的第三⽅机构认定损失⾦额按责任⽐例赔偿，并负相应责任。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "或根据有资质的第三⽅机构认定损失⾦额按责任⽐例赔偿",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0570",
+   "doc_id": "5d540132-1",
+   "page": 50,
+   "quote": "师事务所要提供执业许可证等证明文件；如投标人是个体工商户，要提供有效的“个体工商户营业执照”；如投标人是自然人，",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "OR",
+    "children": [
+     {
+      "op": "HAS_CERT",
+      "value": "执业许可证"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "个体工商户营业执照"
+     }
+    ]
+   },
+   "gold_evidence_quote": "师事务所要提供执业许可证等证明文件；如投标人是个体工商户，要提供有效的“个体工商户营业执照”",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0505",
+   "doc_id": "5d540132-1",
+   "page": 31,
+   "quote": "若原件属于非中文描述，应提供具有翻译资质的机构翻译的中文译本。前述翻译机构应为中国翻译协会成员单位，翻译的中文",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "中国翻译协会成员单位"
+   },
+   "gold_evidence_quote": "前述翻译机构应为中国翻译协会成员单位",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "32a9ad80-C0363",
+   "doc_id": "32a9ad80",
+   "page": 2,
+   "quote": "证机构官⽅⽹站查询的认证信息截图，可以享受优先采购政策。具体要求详⻅第五章规定。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "证机构官⽅⽹站查询的认证信息截图，可以享受优先采购政策。具体要求详⻅第五章规定。",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0678",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "2.“节能产品、环境标志产品”须填写认证证书编号，并在对应“节能产品”、“环境标志产品”栏中勾选，同时提供有效期内的证书复印件（加盖投标人公章）",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "AND",
+    "children": [
+     {
+      "op": "HAS_CERT",
+      "value": "节能产品认证证书"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "环境标志产品认证证书"
+     }
+    ]
+   },
+   "gold_evidence_quote": "2.“节能产品、环境标志产品”须填写认证证书编号，并在对应“节能产品”、“环境标志产品”栏中勾选，同时提供有效期内的证书",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a0ddcd71-C1159",
+   "doc_id": "a0ddcd71",
+   "page": 10,
+   "quote": "①、供应商需具有独⽴承担⺠事责任能⼒的法⼈、其他组织或⾃然⼈。企业法⼈应提供合法有效的统⼀社会信⽤代码的营业执照副本",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "营业执照"
+   },
+   "gold_evidence_quote": "企业法⼈应提供合法有效的统⼀社会信⽤代码的营业执照副本",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a5392a46-C1180",
+   "doc_id": "a5392a46",
+   "page": 2,
+   "quote": "认证认可信息公共服务平台”（http://cx.cnca.cn）的认证信息截图或认证机构官方网站查询",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "认证信息截图或认证机构官方网站查询",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0667",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "法人包括企业法人、机关法人、事业单位法人和社会团体法人；其他组织主要包括合伙企业、非企业专业服务机构、个体工商户、农村承包经营户；自然人是指《中华人民共和国民法典》（以下简称《民法典》）规定的具有完全民事行为能力、能够承担民事责任和义务的公民。如投标人是企业（包括合伙企业），要提供在工商部门注册的有效“企业法人营业执照”或“营业执照”；如投标人是事业单位，要提供有效的“事业单位法人证书”；投标人是非企业专业服务机构的，如律师事务所，会计师事务所要提供执业许可证等证明文件；如投标人是个体工商户，要提供有效的“个体工商户营业执照”；如投标人是自然人，要提供有效的自然人身份证明。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "OR",
+    "children": [
+     {
+      "op": "HAS_CERT",
+      "value": "企业法人营业执照"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "营业执照"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "事业单位法人证书"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "执业许可证"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "个体工商户营业执照"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "自然人身份证明"
+     }
+    ]
+   },
+   "gold_evidence_quote": "如投标人是企业（包括合伙企业），要提供在工商部门注册的有效“企业法人营业执照”或“营业执照”",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1410",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "2.拆箱核对：拆箱后，甲方应在5个工作日内对全部产品、零件、配件、资料、用户许可证和介质造册登记等与装箱单对比，如有出入立即书面记录并在当日通知乙方，由乙方负责解决，影响安装的按合同条款处理（时限合理，不影响后续安装调试进度）。",
+   "gold_type": "否决项",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "拆箱后，甲方应在5个工作日内对全部产品、零件、配件、资料、用户许可证和介质造册登记等与装箱单对比",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "类型与弱标签不同：资质→否决项"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0378",
+   "doc_id": "541017ea",
+   "page": 16,
+   "quote": "用代码的营业执照；2）提供2024年度或2025年度的财务",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "OR",
+    "children": [
+     {
+      "op": "FACT",
+      "key": "提供2024年度财务报表"
+     },
+     {
+      "op": "FACT",
+      "key": "提供2025年度财务报表"
+     }
+    ]
+   },
+   "gold_evidence_quote": "提供2024年度或2025年度的财务",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "类型与弱标签不同：资质→财务"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a5392a46-C1185",
+   "doc_id": "a5392a46",
+   "page": 2,
+   "quote": "息公共服务平台”（http://cx.cnca.cn）的认证信息截图或认证机构官方网站查询的认证信息",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "的认证信息截图或认证机构官方网站查询的认证信息",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0568",
+   "doc_id": "5d540132-1",
+   "page": 50,
+   "quote": "1.法人或者其他组织的营业执照等证明文件，自然人的身份证明：",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "OR",
+    "children": [
+     {
+      "op": "HAS_CERT",
+      "value": "营业执照"
+     },
+     {
+      "op": "FACT",
+      "key": "自然人身份证明"
+     }
+    ]
+   },
+   "gold_evidence_quote": "法人或者其他组织的营业执照等证明文件，自然人的身份证明",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0885",
+   "doc_id": "6ce0d776-7",
+   "page": 21,
+   "quote": "间的当⽉成⽴的投标⼈，视同满⾜本项资格条件要求。 c.若",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "当⽉成⽴的投标⼈，视同满⾜本项资格条件要求",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "9e814e8a-C1125",
+   "doc_id": "9e814e8a",
+   "page": 2,
+   "quote": "定提供《资格条件承诺函》（格式见附件），无需提交上述证明材料。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "提供《资格条件承诺函》（格式见附件），无需提交上述证明材料。",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0428",
+   "doc_id": "541017ea",
+   "page": 86,
+   "quote": "Z 统一社会信用代码",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "统一社会信用代码",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0315",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "参加采购活动前三年内，我方在经营活动中没有重大违法记录，即没有因违法经营受到刑事处罚或责令停产停业、吊销许可证或执照、较大数额罚款等行政处罚。否则产生不利后果由我方承担责任。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "FACT",
+     "key": "前三年内存在重大违法记录"
+    }
+   },
+   "gold_evidence_quote": "参加采购活动前三年内，我方在经营活动中没有重大违法记录",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a5392a46-C1179",
+   "doc_id": "a5392a46",
+   "page": 2,
+   "quote": "提供由国家确定的认证机构出具的、处于有效期之内的节能产品认证证书的原件扫描件或“全国",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "节能产品认证证书"
+   },
+   "gold_evidence_quote": "提供由国家确定的认证机构出具的、处于有效期之内的节能产品认证证书的原件扫描件",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0262",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "（6）未按规定流程私自给超载跳闸的运动员宿舍恢复供电，每例扣减服务费1000元。因此造成事故损失的，通过协商或根据有资质的第三方机构认定损失金额按责任比例赔偿，并负相应责任。",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "未按规定流程私自给超载跳闸的运动员宿舍恢复供电，每例扣减服务费1000元",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "类型与弱标签不同：资质→财务"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "742508ea-C1009",
+   "doc_id": "742508ea",
+   "page": 11,
+   "quote": "及）交采购⼈查验：国家强制性产品3C认证证书、有效期内的⽆线电发射设备型号核",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "AND",
+    "children": [
+     {
+      "op": "HAS_CERT",
+      "value": "国家强制性产品3C认证证书"
+     },
+     {
+      "op": "HAS_CERT",
+      "value": "无线电发射设备型号核准证"
+     }
+    ]
+   },
+   "gold_evidence_quote": "交采购⼈查验：国家强制性产品3C认证证书、有效期内的⽆线电发射设备型号核",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "742508ea-C1005",
+   "doc_id": "742508ea",
+   "page": 5,
+   "quote": "注：响应产品属于《环境标志产品政府采购品⽬清单》中的产品，投标⼈提供由国家确定的认证机构出具的、处于有效期",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "环境标志产品认证证书"
+   },
+   "gold_evidence_quote": "响应产品属于《环境标志产品政府采购品⽬清单》中的产品，投标⼈提供由国家确定的认证机构出具的、处于有效期",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1210",
+   "doc_id": "dfa5f1a3-1",
+   "page": 10,
+   "quote": "的工作计量器具目录》内的，需提供计量合格证；（3）货物包装与资质：原",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "计量合格证"
+   },
+   "gold_evidence_quote": "的工作计量器具目录》内的，需提供计量合格证",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1273",
+   "doc_id": "dfa5f1a3-1",
+   "page": 41,
+   "quote": "）授权的，总公司（总所）取得的相关资质证书对分支机构有效，法律法规或者行",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "总公司（总所）取得的相关资质证书对分支机构有效",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0558",
+   "doc_id": "5d540132-1",
+   "page": 45,
+   "quote": "内的环境管理体系认证证书，得2分； 3、具有在有效期内的职业健康安全",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "内的环境管理体系认证证书，得2分； 3、具有在有效期内的职业健康安全",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0764",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "（5）“分包”系指中标（成交）供应商按采购文件、投标（响应）文件的规定，根据分包意向协议，将中标（成交）项目中的部分履约内容，分给具有相应资质条件的供应商履行合同的行为。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "将中标（成交）项目中的部分履约内容，分给具有相应资质条件的供应商履行合同的行为",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "742508ea-C1001",
+   "doc_id": "742508ea",
+   "page": 4,
+   "quote": "息截图或认证机构官⽅⽹站查询的认证信息截图，否则作⽆效投标处理。具体要求详⻅第五章符合性审查表。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "认证机构官⽅⽹站查询的认证信息截图，否则作⽆效投标处理",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "类型与弱标签不同：资质→否决项"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "58cee99a-C0461",
+   "doc_id": "58cee99a",
+   "page": 1,
+   "quote": "我方对上述承诺的真实性、合法性、有效性负责。在采购项目评审（评标）环节结束后，自愿接受采购单位（采购代理机构）的检查核验，配合提供相关证明材料，证明符合《中华人民共和国政府采购法》规定的供应商基本资格条件。如有虚假，我方愿依法承担相应法律责任。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "配合提供相关证明材料，证明符合《中华人民共和国政府采购法》规定的供应商基本资格条件。",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1399",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "相关认证机构和获证产品信息以市场监管总局组织建立的节能产品、环境标志产品认证结果信息发布平台公布为准。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "相关认证机构和获证产品信息以市场监管总局组织建立的节能产品、环境标志产品认证结果信息发布平台公布为准",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0991",
+   "doc_id": "6ce0d776-7",
+   "page": 76,
+   "quote": "3.1同⼀品⽬中各认证证书不重复计算价格扣除。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "同⼀品⽬中各认证证书不重复计算价格扣除。",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1054",
+   "doc_id": "90a4c462",
+   "page": 27,
+   "quote": "(2)由同一专业的单位组成的联合体，按照资质等级较低的单位确定资质等级；",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "由同一专业的单位组成的联合体，按照资质等级较低的单位确定资质等级",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "类型与弱标签不同：资质→联合体"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1280",
+   "doc_id": "dfa5f1a3-1",
+   "page": 42,
+   "quote": "的医疗器械经营许可证；投标人为所投产品生产企业的，且所投产品含有第二类或",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "医疗器械经营许可证"
+   },
+   "gold_evidence_quote": "的医疗器械经营许可证；投标人为所投产品生产企业的，且所投产品含有第二类或",
+   "difficulty": "中",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0969",
+   "doc_id": "6ce0d776-7",
+   "page": 61,
+   "quote": "视同满⾜本项资格条件要求。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "视同满⾜本项资格条件要求。",
+   "difficulty": "难",
+   "weak_label": "资质",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "8dc7f3bb-C1015",
+   "doc_id": "8dc7f3bb",
+   "page": 2,
+   "quote": "处于有效期之内的节能产品认证证书的原件扫描件或“全国认证认可信息公共服务平台”（http://cx.cnca.cn）的认证信息截图或",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "节能产品认证证书"
+   },
+   "gold_evidence_quote": "处于有效期之内的节能产品认证证书的原件扫描件",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0254",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "（5）委托有资质的电梯公司对电梯进行定期专业性保养，每次检修保养完成进行验收确认，电梯维保、年检费用由中标人承担。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "委托有资质的电梯公司对电梯进行定期专业性保养",
+   "difficulty": "易",
+   "weak_label": "资质",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0567",
+   "doc_id": "5d540132-1",
+   "page": 45,
+   "quote": "供不得分。同一项目不同年份的合同按一份业绩计算，不重复计算分数。",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "同一项目不同年份的合同按一份业绩计算，不重复计算分数。",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0566",
+   "doc_id": "5d540132-1",
+   "page": 45,
+   "quote": "2023年1月1日以来的项目（必须为以上业绩情况中有效计分的业绩，须",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "2023年1月1日以来的项目（必须为以上业绩情况中有效计分的业绩",
+   "difficulty": "中",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1071",
+   "doc_id": "90a4c462",
+   "page": 44,
+   "quote": "供应商具有类似项目供货业绩，每",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "供应商具有类似项目供货业绩，每",
+   "difficulty": "中",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1080",
+   "doc_id": "90a4c462",
+   "page": 70,
+   "quote": "采购人应当根据实际工作需要，综6合考虑同类项目中标（成交）",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "采购人应当根据实际工作需要，综6合考虑同类项目中标（成交）",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0914",
+   "doc_id": "6ce0d776-7",
+   "page": 29,
+   "quote": "须同时提供该业绩项⽬的①中标或成交公告（提供相",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "业绩项目须同时提供中标或成交公告"
+   },
+   "gold_evidence_quote": "须同时提供该业绩项⽬的①中标或成交公告",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0672",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "十六、投标人业绩情况表",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "十六、投标人业绩情况表",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0422",
+   "doc_id": "541017ea",
+   "page": 72,
+   "quote": "评审委员会依据专业经验，参考同类项目中标（成交）价格、类",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "评审委员会依据专业经验，参考同类项目中标（成交）价格、类",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0241",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "采购人、采购代理机构应当为评审委员会在评审现场及时获取同类项目中标（成交）价格、类似产品市场价格水平、行业人工费用标准、国家有关部门指导行业协会发布的行业平均成本等相关信息资料提供便利。评审委员会借助互联网等渠道查询相关信息的，应当严格遵守评审工作纪律，不得实施影响评审公正的行为。",
+   "gold_type": "否决项",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "评审委员会借助互联网等渠道查询相关信息的，应当严格遵守评审工作纪律，不得实施影响评审公正的行为。",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "类型与弱标签不同：业绩→否决项"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0615",
+   "doc_id": "5d540132-1",
+   "page": 74,
+   "quote": "根据上述业绩情况，按招标文件要求附销售或服务合同复印件及评审标准要求的证明材料。",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "根据上述业绩情况，按招标文件要求附销售或服务合同复印件及评审标准要求的证明材料",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0912",
+   "doc_id": "6ce0d776-7",
+   "page": 29,
+   "quote": "品业绩情况进⾏打分，合同标的包含轮式⼈形机器⼈",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "合同标的包含轮式人形机器人"
+   },
+   "gold_evidence_quote": "品业绩情况进⾏打分，合同标的包含轮式⼈形机器⼈",
+   "difficulty": "中",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0565",
+   "doc_id": "5d540132-1",
+   "page": 45,
+   "quote": "合同按一份业绩计算，不重复计算分数。同一业主在同一招标/采购项目中",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "合同按一份业绩计算，不重复计算分数。",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0563",
+   "doc_id": "5d540132-1",
+   "page": 45,
+   "quote": "项目业绩，每提供一份业绩证明文件的，得1分，最高得8分。 【注：该项",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "项目业绩，每提供一份业绩证明文件的，得1分，最高得8分。",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1073",
+   "doc_id": "90a4c462",
+   "page": 47,
+   "quote": "评审委C员会依据专业经验，参考同类项目中标（成交",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "评审委C员会依据专业经验，参考同类项目中标（成交",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0106",
+   "doc_id": "2e7a957f-6",
+   "page": 37,
+   "quote": "提供的项⽬与“业绩”评分项不得重复，否则所涉及项",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "提供的项⽬与“业绩”评分项不得重复，否则所涉及项",
+   "difficulty": "中",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1200",
+   "doc_id": "dfa5f1a3-1",
+   "page": 5,
+   "quote": "超声系统））项目业绩（该业绩针对产品本身，不限定供货方身份是否为投标人本身），提供合同关键页（含项目内容、签署双方单位名称、签署日期",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "项目业绩（该业绩针对产品本身，不限定供货方身份是否为投标人本身），提供合同关键页",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1349",
+   "doc_id": "dfa5f1a3-1",
+   "page": 81,
+   "quote": "投投标标人人业业绩绩情情况况表表",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投投标标人人业业绩绩情情况况表表",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0703",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "投标人业绩情况表",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投标人业绩情况表",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0383",
+   "doc_id": "541017ea",
+   "page": 22,
+   "quote": "评审委员会C依据专业经验，参考同类项目中标（成交",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "评审委员会C依据专业经验，参考同类项目中标（成交",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0104",
+   "doc_id": "2e7a957f-6",
+   "page": 36,
+   "quote": "2.业绩 4.00 是 址）；②中标（成交）通知书复印件；③采购合同或",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "2.业绩 4.00 是 址）；②中标（成交）通知书复印件；③采购合同或",
+   "difficulty": "难",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0913",
+   "doc_id": "6ce0d776-7",
+   "page": 29,
+   "quote": "⼀份合格的业绩得0.5分，满分2.0分。【注：投标⼈",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "⼀份合格的业绩得0.5分，满分2.0分。",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "8dc7f3bb-C1025",
+   "doc_id": "8dc7f3bb",
+   "page": 7,
+   "quote": "1.供应商提供2023年1⽉1⽇（含1⽇）⾄提交投标⽂件截⽌⽇的类似项⽬业绩；",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "供应商提供2023年1⽉1⽇（含1⽇）⾄提交投标⽂件截⽌⽇的类似项⽬业绩",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1287",
+   "doc_id": "dfa5f1a3-1",
+   "page": 44,
+   "quote": "号产品（每份业绩至少包含核心产品超声机（便携式彩色多普勒超声系统",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "每份业绩至少包含核心产品超声机（便携式彩色多普勒超声系统）"
+   },
+   "gold_evidence_quote": "每份业绩至少包含核心产品超声机（便携式彩色多普勒超声系统",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1201",
+   "doc_id": "dfa5f1a3-1",
+   "page": 6,
+   "quote": "评审委员会依据专业经验，参考同类项目中标（成交）价格、类似产品市场价格水平、行业人工费用标准、国家有关部门指导行业协会发布的行业平",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "评审委员会依据专业经验，参考同类项目中标（成交）价格、类似产品市场价格水平、行业人工费用标准",
+   "difficulty": "难",
+   "weak_label": "业绩",
+   "review_notes": [
+    "类型与弱标签不同：业绩→财务"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1288",
+   "doc_id": "dfa5f1a3-1",
+   "page": 44,
+   "quote": "同类项目经验 (5.0分) ））项目业绩（该业绩针对产品本身，不限定供货方身份是否为投标人本",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "项目业绩（该业绩针对产品本身，不限定供货方身份是否为投标人本",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1365",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "（3）投标人提供2023年1月1日（以合同签订日期为准）以来所投同品牌同型号产品（每份业绩至少包含核心产品超声机（便携式彩色多普勒超声系统））项目业绩（该业绩针对产品本身，不限定供货方身份是否为投标人本身），提供合同关键页（含项目内容、签署双方单位名称、签署日期等内容）的复印件。",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投标人提供2023年1月1日（以合同签订日期为准）以来所投同品牌同型号产品",
+   "difficulty": "中",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0105",
+   "doc_id": "2e7a957f-6",
+   "page": 36,
+   "quote": "合同期限、服务内容、签章⻚）；④能够证明该业绩",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "合同期限、服务内容、签章⻚）；④能够证明该业绩",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a5392a46-C1186",
+   "doc_id": "a5392a46",
+   "page": 3,
+   "quote": "3 ★ 业绩要求 供应商提供自2023年1月1日以来2个类似项目履约经验。",
+   "gold_type": "业绩",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "COUNT_GE",
+    "metric": "同类业绩",
+    "threshold": 2,
+    "window_months": 36
+   },
+   "gold_evidence_quote": "自2023年1月1日以来2个类似项目履约经验",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0119",
+   "doc_id": "2e7a957f-6",
+   "page": 62,
+   "quote": "5.投投标标⼈⼈须须承承诺诺，，中中标标后后提提供供投投标标⽂⽂件件中中所所响响应应的的业业绩绩、、满满意意度度评评价价有有关关佐佐证证材材料料原原件件，，包包含含但但不不限限于于中中标标公公告告及及下下载载⽹⽹",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "中标后提供响应业绩及满意度评价佐证材料原件"
+   },
+   "gold_evidence_quote": "中中标标后后提提供供投投标标⽂⽂件件中中所所响响应应的的业业绩绩、、满满意意度度评评价价",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0103",
+   "doc_id": "2e7a957f-6",
+   "page": 36,
+   "quote": "以下证明材料：①该业绩项⽬的中标（成交）公告（",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "以下证明材料：①该业绩项⽬的中标（成交）公告（",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0915",
+   "doc_id": "6ce0d776-7",
+   "page": 29,
+   "quote": "能够证明该业绩项⽬已经采购⼈验收合格的相关证明",
+   "gold_type": "业绩",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "能够证明该业绩项⽬已经采购⼈验收合格的相关证明",
+   "difficulty": "易",
+   "weak_label": "业绩",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0442",
+   "doc_id": "541017ea",
+   "page": 115,
+   "quote": "3.具有依法缴纳税收和社会保障资金的良好6记录；",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "3.具有依法缴纳税收和社会保障资金的良好6记录；",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0821",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "1.（标的名称），属于（采购文件中明确的所属行业）；承建（承接）企业为（企业名称），从业人员 人，营业收入为 万元，资产总额为 万元¹，属于（中型企业、小型企业、微型企业）；",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "从业人员 人，营业收入为 万元，资产总额为 万元¹，属于（中型企业、小型企业、微型企业）",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0158",
+   "doc_id": "2e7a957f-6",
+   "page": 80,
+   "quote": "1、依法缴纳社会保障资⾦的投标⼈",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "依法缴纳社会保障资⾦的投标⼈",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0299",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "※无法按照本格式第2.1、2.2条规定提供财务报告复印件的投标人（包括但不限于：成立年限满1年及以上的投标人、成立年限满半年但不足1年的投标人、成立年限不足半年的投标人），应按照本格式的要求选择提供资信证明复印件。",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "无法按照本格式第2.1、2.2条规定提供财务报告复印件的投标人",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a0ddcd71-C1145",
+   "doc_id": "a0ddcd71",
+   "page": 9,
+   "quote": "财务报表；其他组织或⾃然⼈提供银⾏出具的资信证明或财务报表；",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "财务报表；其他组织或⾃然⼈提供银⾏出具的资信证明或财务报表；",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0597",
+   "doc_id": "5d540132-1",
+   "page": 70,
+   "quote": "__________________人，营业收入为__________________万元，资产总额为__________________万元",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "营业收入为__________________万元，资产总额为__________________万元",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0350",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "1、从业人员、营业收入、资产总额填报上一年度数据，无上一年度数据的新成立企业可不填报。",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "从业人员、营业收入、资产总额填报上一年度数据，无上一年度数据的新成立企业可不填报。",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a0ddcd71-C1135",
+   "doc_id": "a0ddcd71",
+   "page": 8,
+   "quote": "gov.cn/）报备的财务审计报告，可查询，并提供⽹⻚查询截图）或其基本存款账⼾开⼾银⾏近三个⽉内出具的银⾏资信证明，成⽴",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "gov.cn/）报备的财务审计报告，可查询，并提供⽹⻚查询截图）或其基本存款账⼾开⼾银⾏近三个⽉内出具的银⾏资信证明，成",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0822",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "2.（标的名称），属于（采购文件中明确的所属行业）；承建（承接）企业为（企业名称），从业人员 人，营业收入为 万元，资产总额为 万元，属于（中型企业、小型企业、微型企业）；",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "从业人员 人，营业收入为 万元，资产总额为 万元，属于（中型企业、小型企业、微型企业）",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0882",
+   "doc_id": "6ce0d776-7",
+   "page": 20,
+   "quote": "、b项规定提供财务报告复印件的投标⼈（包括但不限于：",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "b项规定提供财务报告复印件的投标⼈（包括但不限于：",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0379",
+   "doc_id": "541017ea",
+   "page": 16,
+   "quote": "审计报告或基本开户银行出具的资信证明；3）提供具有",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "审计报告或基本开户银行出具的资信证明",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0532",
+   "doc_id": "5d540132-1",
+   "page": 41,
+   "quote": "如依法免税或不需要缴纳社会保障资金的，提供相应证明材料。",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "如依法免税或不需要缴纳社会保障资金的，提供相应证明材料。",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5a1bf5ea-C0465",
+   "doc_id": "5a1bf5ea",
+   "page": 16,
+   "quote": "所购物资的票据及附件资料汇总上交采购人财务部门审核",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "所购物资的票据及附件资料汇总上交采购人财务部门审核",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a0ddcd71-C1139",
+   "doc_id": "a0ddcd71",
+   "page": 8,
+   "quote": "缴费情况证明。依法不需要缴纳社会保障资⾦的应提供相关证明材料；",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "缴费情况证明。依法不需要缴纳社会保障资⾦的应提供相关证明材料",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→资质"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a0ddcd71-C1143",
+   "doc_id": "a0ddcd71",
+   "page": 9,
+   "quote": "②、财务状况报告：提供经审计后完整有效且赋码的2025年度财务审计报告（须在注册会计师⾏业统⼀监管平台（http://acc.mof.",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "提供经审计、完整有效且赋码的2025年度财务审计报告"
+   },
+   "gold_evidence_quote": "提供经审计后完整有效且赋码的2025年度财务审计报告",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1274",
+   "doc_id": "dfa5f1a3-1",
+   "page": 41,
+   "quote": "有依法缴纳税收和社会保障",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "有依法缴纳税收和社会保障",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0150",
+   "doc_id": "2e7a957f-6",
+   "page": 78,
+   "quote": "2.1成⽴年限满1年及以上的投标⼈，提供经审计的招标⽂件规定的年度财务报告。",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "AND",
+    "children": [
+     {
+      "op": "NUM_GE",
+      "metric": "成立年限",
+      "threshold": 1
+     },
+     {
+      "op": "FACT",
+      "key": "提供经审计的年度财务报告"
+     }
+    ]
+   },
+   "gold_evidence_quote": "2.1成⽴年限满1年及以上的投标⼈，提供经审计的招标⽂件规定的年度财务报告。",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0095",
+   "doc_id": "2e7a957f-6",
+   "page": 35,
+   "quote": "投标⼈为其缴纳社保（包含养⽼、⼯伤、失业、医保",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投标⼈为其缴纳社保（包含养⽼、⼯伤、失业、医保",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→人员"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0797",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "依法缴纳税收证明材料",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "依法缴纳税收证明材料",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0136",
+   "doc_id": "2e7a957f-6",
+   "page": 76,
+   "quote": "4.有依法缴纳税收和社会保障资⾦的良好记录;",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "4.有依法缴纳税收和社会保障资⾦的良好记录;",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0795",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "2.2成立年限满半年但不足1年的投标人，提供该半年度中任一季度的季度财务报告或该半年度的半年度财务报告。",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "成立年限满半年但不足1年的投标人，提供该半年度中任一季度的季度财务报告",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0271",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "8.7乙方完全遵守《中华人民共和国劳动合同法》有关规定和《中华人民共和国妇女权益保障法》中关于“劳动和社会保障权益”的有关要求。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "乙方完全遵守《中华人民共和国劳动合同法》有关规定和《中华人民共和国妇女权益保障法》",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→资质"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a0ddcd71-C1173",
+   "doc_id": "a0ddcd71",
+   "page": 11,
+   "quote": "③、税收缴纳证明：提供2025年6⽉1⽇⾄今已缴存的任意⼀个⽉的纳税证明或完税证明，时间以税款所属时期为准（纳税证明或完",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "提供2025年6月1日至今任意一个月纳税证明或完税证明"
+   },
+   "gold_evidence_quote": "③、税收缴纳证明：提供2025年6⽉1⽇⾄今已缴存的任意⼀个⽉的纳税证明或完税证明，时间以税款所属时期为准（纳税证明或完",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0308",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "自 年 月 日至 年 月 日我方缴纳的社会保险凭据（限：税务机关/社会保障资金管理机关的专用收据或社会保险缴纳清单，或社会保险的银行缴款收讫凭证）复印件，上述证明材料真实有效，否则我方负全部责任。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "社会保险凭据（限：税务机关/社会保障资金管理机关的专用收据或社会保险缴纳清单，或社会保险的银行缴款收讫凭证）复印件",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→人员"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1065",
+   "doc_id": "90a4c462",
+   "page": 33,
+   "quote": "材料）和缴纳社会保障金的证明材料；5）提供参加政府采购活动前3年内在经营活动中",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "缴纳社会保障金的证明材料；5）提供参加政府采购活动前3年内在经营活动中",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→资质"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0162",
+   "doc_id": "2e7a957f-6",
+   "page": 80,
+   "quote": "（ ）现附上我⽅依法不需要缴纳或暂缓缴纳社会保障资⾦证明材料复印件，上述证明材料真实有效，否则我⽅负全部责",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "（ ）现附上我⽅依法不需要缴纳或暂缓缴纳社会保障资⾦证明材料复印件，上述证明材料真实有效，否则我⽅负全部责",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0543",
+   "doc_id": "5d540132-1",
+   "page": 44,
+   "quote": "一个月的个人社保证明；如供应商为新成立单位且成立时间不足一个月或",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "一个月的个人社保证明；如供应商为新成立单位且成立时间不足一个月或",
+   "difficulty": "中",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→人员"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0782",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "2.具有良好的商业信誉和健全的财务会计制度;",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "具有良好的商业信誉和健全的财务会计制度",
+   "difficulty": "中",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0320",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "2. （标的名称） ，属于（采购文件中明确的所属行业）行业；制造商为（企业名称），从业人员 人，营业收入为 万元，资产总额为 万元，属于（中型企业、小型企业、微型企业）；",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "从业人员 人，营业收入为 万元，资产总额为 万元，属于（中型企业、小型企业、微型企业）",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1039",
+   "doc_id": "90a4c462",
+   "page": 16,
+   "quote": "税收证明材料(免税企业提供证明材料）和缴纳社会保障",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "税收证明材料(免税企业提供证明材料）和缴纳社会保障",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0688",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "1：从业人员、营业收入、资产总额填报上一年度数据，无上一年度数据的新成立企业可不填报。",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "从业人员、营业收入、资产总额填报上一年度数据",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1277",
+   "doc_id": "dfa5f1a3-1",
+   "page": 41,
+   "quote": "具有良好的商业信誉和健全 商中标后提供2025年度有效的财务报表（告）或投标截止日前6个月内任意1个月",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "中标后提供2025年度有效的财务报表（告）或投标截止日前6个月内任意1个月",
+   "difficulty": "中",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0481",
+   "doc_id": "5d540132-1",
+   "page": 19,
+   "quote": "商应自用工之日起办理参保手续，暂未取得缴费凭证的须提交社保申报回执，后续及时补",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "商应自用工之日起办理参保手续，暂未取得缴费凭证的须提交社保申报回执，后续及时补",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→人员"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1030",
+   "doc_id": "90a4c462",
+   "page": 7,
+   "quote": "缴纳税收证明材料(免税企业提供证明材料）和缴纳社会保障金的证明材料；5）提供参",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "缴纳税收证明材料(免税企业提供证明材料）和缴纳社会保障金的证明材料",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0542",
+   "doc_id": "5d540132-1",
+   "page": 44,
+   "quote": "人） (4.0分) 位缴纳的载有社保部门或税务部门公章的近三个月（含投标当月）内任意",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "位缴纳的载有社保部门或税务部门公章的近三个月（含投标当月）内任意",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→人员"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1322",
+   "doc_id": "dfa5f1a3-1",
+   "page": 76,
+   "quote": "营业收入为__________________万元，资产总额为__________________万元",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "营业收入为__________________万元，资产总额为__________________万元",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0889",
+   "doc_id": "6ce0d776-7",
+   "page": 21,
+   "quote": "不含投标截⽌时间的当⽉）中任⼀⽉份的社会保障资⾦缴纳",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "不含投标截⽌时间的当⽉）中任⼀⽉份的社会保障资⾦缴纳",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→人员"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0954",
+   "doc_id": "6ce0d776-7",
+   "page": 60,
+   "quote": "依依法法缴缴纳纳税税收收证证明明材材料料",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "依依法法缴缴纳纳税税收收证证明明材材料料",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0955",
+   "doc_id": "6ce0d776-7",
+   "page": 60,
+   "quote": "1、依法缴纳税收的投标⼈",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "1、依法缴纳税收的投标⼈",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0370",
+   "doc_id": "541017ea",
+   "page": 7,
+   "quote": "25年度的财务审计报告或基本开户银行出具的资信证明；3）提供具有履行合同所必需的",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "25年度的财务审计报告或基本开户银行出具的资信证明",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0452",
+   "doc_id": "541017ea",
+   "page": 118,
+   "quote": "___________人，营业收入为___________万元，资产总额为___________万",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "人，营业收入为___________万元，资产总额为___________万",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0942",
+   "doc_id": "6ce0d776-7",
+   "page": 59,
+   "quote": "财财务务状状况况报报告告（（财财务务报报告告、、或或资资信信证证明明））",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "提供财务状况报告（财务报告或资信证明）"
+   },
+   "gold_evidence_quote": "财财务务状状况况报报告告（（财财务务报报告告、、或或资资信信证证明明））",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0626",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "2）有依法缴纳税收和社会保障资金的良好记录：供应商承诺有依法缴纳税收和社会保障资金的良好记录，提供《政府采购供应商资格信用承诺函》（格式详见招标公告附件）。供应商未提供资格信用承诺的，应当按照《中华人民共和国政府采购法》及其实施条例的相关规定提供相应的证明材料，提供投标截止日前6个月内任意1个月依法缴纳税收和社会保障资金的相关材料，如依法免税或不需要缴纳社会保障资金的，提供相应证明材料。",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "提供资格信用承诺函，或投标截止日前6个月内任意1个月纳税及社保证明材料"
+   },
+   "gold_evidence_quote": "供应商承诺有依法缴纳税收和社会保障资金的良好记录，提供《政府采购供应商资格信用承诺函》",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1118",
+   "doc_id": "90a4c462",
+   "page": 130,
+   "quote": "___________人，营业收入为-___________万元，资产总额为___________万",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "人，营业收入为-___________万元，资产总额为___________万",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1194",
+   "doc_id": "dfa5f1a3-1",
+   "page": 3,
+   "quote": "3）具有良好的商业信誉和健全的财务会计制度：投标文件中提供《茂名市政府采购供应商资格信用承诺函》，详见附件",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "具有良好的商业信誉和健全的财务会计制度：投标文件中提供《茂名市政府采购供应商资格信用承诺函》",
+   "difficulty": "易",
+   "weak_label": "财务",
+   "review_notes": [
+    "类型与弱标签不同：财务→资质"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0480",
+   "doc_id": "5d540132-1",
+   "page": 11,
+   "quote": "利。其中，项目负责人应当具有物业管理项目负责人工作经验不少于5年（含）。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "NUM_GE",
+    "metric": "项目负责人物业管理项目负责人工作经验（年）",
+    "threshold": 5
+   },
+   "gold_evidence_quote": "项目负责人应当具有物业管理项目负责人工作经验不少于5年（含）",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0545",
+   "doc_id": "5d540132-1",
+   "page": 44,
+   "quote": "投标人对本项目拟派的秩序维护主管须具有大专或以上学历的得2分；持",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "拟派秩序维护主管学历为大专及以上"
+   },
+   "gold_evidence_quote": "拟派的秩序维护主管须具有大专或以上学历的得2分",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0066",
+   "doc_id": "2e7a957f-6",
+   "page": 29,
+   "quote": "复印件（拟派⼈员⾝份证信息与招标⽂件第五章要求",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "复印件（拟派⼈员⾝份证信息与招标⽂件第五章要求",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0086",
+   "doc_id": "2e7a957f-6",
+   "page": 33,
+   "quote": "（拟派⼈员⾝份证信息与招标⽂件第五章要求提供的",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "拟派⼈员⾝份证信息与招标⽂件第五章要求提供的",
+   "difficulty": "难",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0436",
+   "doc_id": "541017ea",
+   "page": 88,
+   "quote": "5.1 签署合同后，乙方应确定项目负责人（或项目联系人），负责与本合同有关的事",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "签署合同后，乙方应确定项目负责人（或项目联系人），负责与本合同有关的事",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0093",
+   "doc_id": "2e7a957f-6",
+   "page": 35,
+   "quote": "全的不得分。投标⼈另须提供拟派⼈员⾝份证复印件",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "全的不得分。投标⼈另须提供拟派⼈员⾝份证复印件",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1110",
+   "doc_id": "90a4c462",
+   "page": 118,
+   "quote": "件中明确的所属行业）；制造商为___________（企业名称），从业人员",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "制造商为___________（企业名称），从业人员",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0767",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "5.1 签署合同后，乙方应确定项目负责人（或项目联系人），负责与本合同有关的事务。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "乙方应确定项目负责人（或项目联系人），负责与本合同有关的事务。",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0078",
+   "doc_id": "2e7a957f-6",
+   "page": 31,
+   "quote": "分。投标⼈另须提供拟派⼈员⾝份证复印件（拟派⼈",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投标⼈另须提供拟派⼈员⾝份证复印件（拟派⼈",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0065",
+   "doc_id": "2e7a957f-6",
+   "page": 29,
+   "quote": "料不⻬全的不得分。投标⼈另须提供拟派⼈员⾝份证",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "提供拟派人员身份证"
+   },
+   "gold_evidence_quote": "料不⻬全的不得分。投标⼈另须提供拟派⼈员⾝份证",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0250",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "2.7.1 全面负责基地运动员公寓（宿舍）的物业管理工作，在项目经理领导下统筹入住分配、日常巡查、卫生监督、安全管理和服务保障，是宿舍区域物业管理服务的直接责任人。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "全面负责基地运动员公寓（宿舍）的物业管理工作，在项目经理领导下统筹入住分配、日常巡查、卫生监督、安全管理和服务保障",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0539",
+   "doc_id": "5d540132-1",
+   "page": 44,
+   "quote": "学历得1分；具有人社主管部门颁发的与本项目相关的中级或以上职称证",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "HAS_CERT",
+    "value": "人社主管部门颁发的与本项目相关的中级或以上职称证"
+   },
+   "gold_evidence_quote": "学历得1分；具有人社主管部门颁发的与本项目相关的中级或以上职称证",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0247",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "2.6.5熟悉责任区域内消防水源（室内外消火栓、消防水池、水泵接合器）、消防安全重点部位及消防设施器材的分布和状态，建立健全消防设施台账、隐患整改台账、值班台账和培训演练档案，每月向项目经理和采购人报送消防安全情况。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "建立健全消防设施台账、隐患整改台账、值班台账和培训演练档案，每月向项目经理和采购人报送消防安全情况。",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0270",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "投标人在填报《中小企业声明函》时，其从业人员数应包括在岗职工、劳务派遣人员及其他从业人员。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投标人在填报《中小企业声明函》时，其从业人员数应包括在岗职工、劳务派遣人员及其他从业人员。",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0253",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "2.8.9遇突发事件按应急预案做好人员疏散引导和现场秩序维护；完成项目经理及采购人交办的其他会务工作。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "遇突发事件按应急预案做好人员疏散引导和现场秩序维护；完成项目经理及采购人交办的其他会务工作",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0588",
+   "doc_id": "5d540132-1",
+   "page": 69,
+   "quote": "2.（标的名称），属于（采购文件中明确的所属行业）行业；制造商为（企业名称），从业人员__________________人，",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "制造商为（企业名称），从业人员__________________人，",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1329",
+   "doc_id": "dfa5f1a3-1",
+   "page": 77,
+   "quote": "1.（标的名称），属于（采购文件中明确的所属行业）行业；承建（承接）企业为（企业名称），从业人员",
+   "gold_type": "财务",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "属于（采购文件中明确的所属行业）行业；承建（承接）企业为（企业名称），从业人员",
+   "difficulty": "中",
+   "weak_label": "人员",
+   "review_notes": [
+    "类型与弱标签不同：人员→财务"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1331",
+   "doc_id": "dfa5f1a3-1",
+   "page": 77,
+   "quote": "2.（标的名称），属于（采购文件中明确的所属行业）行业；承建（承接）企业为（企业名称），从业人员",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "承建（承接）企业为（企业名称），从业人员",
+   "difficulty": "中",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0746",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "③在服务采购项目中，服务由中小企业承接，即提供服务的人员为中小企业依照《中华人民共和国劳动合同法》订立劳动合同的从业人员。",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "服务由中小企业承接，即提供服务的人员为中小企业依照《中华人民共和国劳动合同法》订立劳动合同的从业人员",
+   "difficulty": "中",
+   "weak_label": "人员",
+   "review_notes": [
+    "类型与弱标签不同：人员→资质"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1415",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "1.签署合同后，乙方应确定项目负责人（或项目联系人），负责与本合同有关的事务。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "乙方应确定项目负责人（或项目联系人），负责与本合同有关的事务",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0246",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "2.6.3对消防报警信号实行“接警必核”，接到火警或故障信号后3分钟内到达现场核实，属误报的复位并记录，属真实火警立即按预案处置并同步报告项目经理和采购人。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "接到火警或故障信号后3分钟内到达现场核实",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1298",
+   "doc_id": "dfa5f1a3-1",
+   "page": 51,
+   "quote": "1.签署合同后，甲方应确定项目负责人（或项目联系人），负责与本合同有关的事务。甲方有权对乙方的履约行为进行检查，并在两个工作日内确认",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "签署合同后，甲方应确定项目负责人（或项目联系人），负责与本合同有关的事务。",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1414",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "1.签署合同后，甲方应确定项目负责人（或项目联系人），负责与本合同有关的事务。甲方有权对乙方的履约行为进行检查，并在两个工作日内确认乙方提交的事项。甲方应当配合乙方完成相关项目实施工作。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "甲方应确定项目负责人（或项目联系人），负责与本合同有关的事务",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1094",
+   "doc_id": "90a4c462",
+   "page": 88,
+   "quote": "4.1 签署合同后，甲方应确定项目负责人（或项目3联系人），负责与本合同有关的事",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "签署合同后，甲方应确定项目负责人（或项目3联系人），负责与本合同有关的事",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0766",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "4.1 签署合同后，甲方应确定项目负责人（或项目联系人），负责与本合同有关的事务。甲方有权对乙方的履约行为进行检查，并及时确认乙方提交的事项。甲方应当配合乙方完成相关项目实施工作。",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "甲方应确定项目负责人（或项目联系人），负责与本合同有关的事务",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0538",
+   "doc_id": "5d540132-1",
+   "page": 44,
+   "quote": "投标人对本项目拟派的项目负责人须具有本科或以上学历，得2分，大专",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投标人对本项目拟派的项目负责人须具有本科或以上学历，得2分，大专",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1321",
+   "doc_id": "dfa5f1a3-1",
+   "page": 76,
+   "quote": "1.（标的名称），属于（采购文件中明确的所属行业）行业；制造商为（企业名称），从业人员__________________人，",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "制造商为（企业名称），从业人员__________________人，",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "8dc7f3bb-C1024",
+   "doc_id": "8dc7f3bb",
+   "page": 7,
+   "quote": "2、投标人中标后签订合同前，提供拟派运输司机有效的危险货物运输驾驶员从业资格证、拟派押运员有效的道路",
+   "gold_type": "人员",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投标人中标后签订合同前，提供拟派运输司机有效的危险货物运输驾驶员从业资格证、拟派押运员有效的道路",
+   "difficulty": "易",
+   "weak_label": "人员",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0692",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "（甲公司全称）、（乙公司全称）、（……公司全称）共同组成一个联合体，以一个投标人的身份共同参加本项目的响应。（甲公司全称）、（乙公司全称）、（……公司全称）作为联合体成员，若中标，联合体各方共同与（采购人）签订政府采购合同。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "共同组成一个联合体，以一个投标人的身份共同参加本项目的响应",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0624",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "本采购包不接受联合体投标",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "FACT",
+     "key": "接受联合体投标"
+    }
+   },
+   "gold_evidence_quote": "本采购包不接受联合体投标",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1097",
+   "doc_id": "90a4c462",
+   "page": 94,
+   "quote": "业预留合同。其中，要求以联合体形式参加采购活动或者合同分包的，须将联合协议或者分",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "要求以联合体形式参加采购活动或者合同分包的，须将联合协议或者分",
+   "difficulty": "中",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0272",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "（1）不接受联合体投标的，指投标人的全称。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "FACT",
+     "key": "联合体投标"
+    }
+   },
+   "gold_evidence_quote": "不接受联合体投标的，指投标人的全称",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0691",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "一、联合体各方关系",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "一、联合体各方关系",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0198",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "6.3是否接受联合体投标：",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "6.3是否接受联合体投标：",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1342",
+   "doc_id": "dfa5f1a3-1",
+   "page": 80,
+   "quote": "4.如中标，联合体各方共同与（采购人）签订合同书，并就中标项目向采购人负责有连带的和各自的法律责任；",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "如中标，联合体各方共同与（采购人）签订合同书，并就中标项目向采购人负责有连带的和各自的法律责任",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0771",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "（1）不接受联合体投标的，指加盖投标人的单位公章。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "不接受联合体投标的，指加盖投标人的单位公章。",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0330",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "兹有（填写“联合体中各方的全称”，各方的全称之间请用“、”分割）自愿组成联合体，共同参加（填写“项目名称”） 项目（项目编号： ）的投标。现就联合体参加本项目投标的有关事宜达成下列协议：",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "自愿组成联合体，共同参加（填写“项目名称”） 项目（项目编号： ）的投标",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0186",
+   "doc_id": "2e7a957f-6",
+   "page": 87,
+   "quote": "六、本协议⼀式（填写具体份数）份，联合体各⽅各执⼀份，电⼦投标⽂件中提交⼀份。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "本协议⼀式（填写具体份数）份，联合体各⽅各执⼀份，电⼦投标⽂件中提交⼀份。",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0721",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "3.2若本项目接受联合体投标且投标人为联合体，则联合体各方应遵守本章第3.1条规定，同时还应遵守下列规定：",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "若本项目接受联合体投标且投标人为联合体，则联合体各方应遵守本章第3.1条规定，同时还应遵守下列规定：",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0050",
+   "doc_id": "2e7a957f-6",
+   "page": 21,
+   "quote": "①招标⽂件接受联合体投标且投标⼈为联合体的，投标⼈应",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "①招标⽂件接受联合体投标且投标⼈为联合体的，投标⼈应",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1328",
+   "doc_id": "dfa5f1a3-1",
+   "page": 77,
+   "quote": "符合政策要求的中小企业承接）。相关企业（含联合体中的中小企业、签订分包意向协议的中小企业）的具体情况如下：",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "相关企业（含联合体中的中小企业、签订分包意向协议的中小企业）的具体情况如下",
+   "difficulty": "中",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0431",
+   "doc_id": "541017ea",
+   "page": 87,
+   "quote": "（6）“联合体”系指由两个以上的自然人、法人或者非法人组织组成，以一个供应商",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "“联合体”系指由两个以上的自然人、法人或者非法人组织组成，以一个供应商",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0049",
+   "doc_id": "2e7a957f-6",
+   "page": 21,
+   "quote": "联合体形式落实中⼩企业预留份额时，还需提供《联合体协",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "联合体形式落实中⼩企业预留份额时，还需提供《联合体协",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0774",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "（2）接受联合体投标且投标人为联合体的，指由联合体牵头方的单位负责人或其授权的委托代理人签字，由委托代理人签字的，应提供“单位授权书”。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "接受联合体投标且投标人为联合体的，指由联合体牵头方的单位负责人或其授权的委托代理人签字",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0584",
+   "doc_id": "5d540132-1",
+   "page": 69,
+   "quote": "本公司（联合体）郑重声明，根据《政府采购促进中小企业发展管理办法》（财库﹝2020﹞46 号）的规定，本公司",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "本公司（联合体）郑重声明，根据《政府采购促进中小企业发展管理办法》",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0835",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "六、本协议一式（填写具体份数）份，联合体各方各执一份，电子投标文件中提交一份。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "本协议一式（填写具体份数）份，联合体各方各执一份，电子投标文件中提交一份。",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1234",
+   "doc_id": "dfa5f1a3-1",
+   "page": 30,
+   "quote": "各方签订共同投标协议书后，不得再以自己名义单独在同一项目（采购包）中投标，也不得组成新的联合体参加同一项目（采",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "OR",
+     "children": [
+      {
+       "op": "FACT",
+       "key": "联合体成员以自己名义单独在同一项目投标"
+      },
+      {
+       "op": "FACT",
+       "key": "联合体成员组成新联合体参加同一项目"
+      }
+     ]
+    }
+   },
+   "gold_evidence_quote": "各方签订共同投标协议书后，不得再以自己名义单独在同一项目（采购包）中投标，也不得组成新的联合体参加同一项目",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1346",
+   "doc_id": "dfa5f1a3-1",
+   "page": 80,
+   "quote": "四、联合体如因违约过失责任而导致采购人经济损失或被索赔时，本联合体任何一方均同意无条件优先清偿采购人的一切",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "联合体如因违约过失责任而导致采购人经济损失或被索赔时，本联合体任何一方均同意无条件优先清偿采购人的一切",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0601",
+   "doc_id": "5d540132-1",
+   "page": 73,
+   "quote": "（甲公司全称）、（乙公司全称）、（……公司全称）共同组成一个联合体，以一个投标人的身份共同参加本项目的响",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "共同组成一个联合体，以一个投标人的身份共同参加本项目的响",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1237",
+   "doc_id": "dfa5f1a3-1",
+   "page": 31,
+   "quote": "使用成员单位的电子印章进行联投确认，联合体名称需与共同投标协议书签署方一致。对于需交投标保证金的，以牵头方名义",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "使用成员单位的电子印章进行联投确认，联合体名称需与共同投标协议书签署方一致",
+   "difficulty": "中",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-10-C0711",
+   "doc_id": "6ce0d776-10",
+   "page": 1,
+   "quote": "定，本公司（联合体）参加 {采购单位名称} 的 {项目名称} 采购活动，提供的货物全部由符合政策要求的中",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "本公司（联合体）参加 {采购单位名称} 的 {项目名称} 采购活动",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0229",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "以联合体形式参加政府采购活动，联合体各方均为中小企业的，联合体视同中小企业。其中，联合体各方均为小微企业的，联合体视同小微企业。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "联合体各方均为中小企业的，联合体视同中小企业",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0604",
+   "doc_id": "5d540132-1",
+   "page": 73,
+   "quote": "1.（甲公司全称）作为联合体的牵头单位，代表联合体双方负责投标和合同实施阶段的主办、协调工作。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "作为联合体的牵头单位，代表联合体双方负责投标和合同实施阶段的主办、协调工作",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0273",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "（2）接受联合体投标且投标人为联合体的，指牵头方的全称并加注（联合体牵头方），即应表述为：“牵头方的全称（联合体牵头方）”。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "接受联合体投标且投标人为联合体的，指牵头方的全称并加注（联合体牵头方）",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0393",
+   "doc_id": "541017ea",
+   "page": 27,
+   "quote": "1.4.2 投标人须知前附表规定接受联合体投标的，联合体除应符合本章第1.4.1项和投标人",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "投标人须知前附表规定接受联合体投标的",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0995",
+   "doc_id": "6ce0d776-7",
+   "page": 78,
+   "quote": "联合体）参加（单位名称）的（项⽬名称）采购活动，⼯程的施⼯单位全部为符合政策要求的中⼩企业（或者：服务全部由符",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "联合体）参加（单位名称）的（项⽬名称）采购活动，⼯程的施⼯单位全部为符合政策要求的中⼩企业（或者：服务全部由符",
+   "difficulty": "中",
+   "weak_label": "联合体",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0437",
+   "doc_id": "541017ea",
+   "page": 94,
+   "quote": "要求以联合体形式参加或者合同分包等措施签订的采购合同，应当明确标注本合同为中小企",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "要求以联合体形式参加或者合同分包等措施签订的采购合同，应当明确标注本合同为中小企",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "a0ddcd71-C1128",
+   "doc_id": "a0ddcd71",
+   "page": 3,
+   "quote": "本合同包不接受联合体投标",
+   "gold_type": "联合体",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "不接受联合体投标"
+   },
+   "gold_evidence_quote": "本合同包不接受联合体投标",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0863",
+   "doc_id": "6ce0d776-7",
+   "page": 10,
+   "quote": "（5）联合体⼀⽅放弃中标的，视为联合体整体放弃中标，联合体各⽅承担连带责任。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "联合体⼀⽅放弃中标的，视为联合体整体放弃中标，联合体各⽅承担连带责任。",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0836",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "1、招标文件接受联合体投标且投标人为联合体的，投标人应提供本协议；否则无须提供。",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "招标文件接受联合体投标且投标人为联合体的，投标人应提供本协议；否则无须提供。",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1105",
+   "doc_id": "90a4c462",
+   "page": 118,
+   "quote": "本公司（联合体）郑重声明，根据《政府采购促进中小企业发展管理",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "本公司（联合体）郑重声明，根据《政府采购促进中小企业发展管理",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "类型与弱标签不同：联合体→资质"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0976",
+   "doc_id": "6ce0d776-7",
+   "page": 68,
+   "quote": "兹有（填写“联合体中各⽅的全称”，各⽅的全称之间请⽤“、”分割）⾃愿组成联合体，共同参加（填写“项⽬名称”） 项",
+   "gold_type": "联合体",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "⾃愿组成联合体，共同参加（填写“项⽬名称”）",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0172",
+   "doc_id": "2e7a957f-6",
+   "page": 85,
+   "quote": "本公司（联合体）郑重声明，根据《政府采购促进中⼩企业发展管理办法》（财库﹝2020﹞46 号）的规定，本公司（",
+   "gold_type": "资质",
+   "gold_veto": false,
+   "gold_rule": null,
+   "gold_evidence_quote": "本公司（联合体）郑重声明，根据《政府采购促进中⼩企业发展管理办法》（财库﹝2020﹞46 号）的规定",
+   "difficulty": "易",
+   "weak_label": "联合体",
+   "review_notes": [
+    "类型与弱标签不同：联合体→资质"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0346",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "2、投标人须按招标文件中明确的所属行业填列，多品目项目中须按上表要求逐条填列，否则，其提供的中小企业声明将被判定为无效声明函，由此造成的后果由投标人自行承担（涉及资格的按无效投标处理；涉及价格评审优惠的，不予认定）。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "否则，其提供的中小企业声明将被判定为无效声明函，由此造成的后果由投标人自行承担（涉及资格的按无效投标处理",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0902",
+   "doc_id": "6ce0d776-7",
+   "page": 26,
+   "quote": "（2）有关法律、法规和规章规定废标的情形。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "有关法律、法规和规章规定废标的情形。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1384",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "到达开标时间后，投标人需携带并使用制作该投标文件的同一数字证书参加开标解密，投标人须在采购代理机构规定的时间内完成投标文件解密，投标人未携带数字证书或其他非系统原因导致的逾期未解密投标文件，将作无效投标处理。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "FACT",
+     "key": "按时代理机构规定时间完成投标文件解密"
+    }
+   },
+   "gold_evidence_quote": "投标人未携带数字证书或其他非系统原因导致的逾期未解密投标文件，将作无效投标处理",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0677",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "（十六）以上内容如有虚假或与事实不符的，评标委员会可将我方做无效投标处理，我方愿意承担相应的法律责任。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "以上内容如有虚假或与事实不符的，评标委员会可将我方做无效投标处理",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0280",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "2.1我方具备招标文件第一章载明的“投标人的资格要求”且符合招标文件第三章载明的“二、投标人”之规定，否则投标无效。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "具备招标文件第一章载明的“投标人的资格要求”且符合招标文件第三章载明的“二、投标人”之规定，否则投标无效。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0729",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "9.3投标人代表只能接受一个投标人的授权参加投标，否则投标无效。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "NUM_GE",
+     "metric": "投标人代表接受授权的投标人数",
+     "threshold": 2
+    }
+   },
+   "gold_evidence_quote": "投标人代表只能接受一个投标人的授权参加投标，否则投标无效",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1385",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "9.除招标文件另有规定外，有下列情形之一的，投标无效：",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "除招标文件另有规定外，有下列情形之一的，投标无效",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1215",
+   "doc_id": "dfa5f1a3-1",
+   "page": 19,
+   "quote": "不满足，不作为无效投标条款。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "不满足，不作为无效投标条款。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "veto强规则覆盖"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1227",
+   "doc_id": "dfa5f1a3-1",
+   "page": 28,
+   "quote": "式投递送达将导致投标无效。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "式投递送达将导致投标无效。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1257",
+   "doc_id": "dfa5f1a3-1",
+   "page": 38,
+   "quote": "说明：在评标过程中发现投标人有上述情形的，评标委员会应当认定其投标无效。同时，项目评审时被认定为串通投标",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "在评标过程中发现投标人有上述情形的，评标委员会应当认定其投标无效",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1392",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "4.有下列情形之一的，视为投标人串通投标，其投标无效；",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "有下列情形之一的，视为投标人串通投标，其投标无效；",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1249",
+   "doc_id": "dfa5f1a3-1",
+   "page": 33,
+   "quote": "间内完成投标文件解密，投标人未携带数字证书或其他非系统原因导致的逾期未解密投标文件，将作无效投标处理。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "投标文件未在规定时间内完成解密（未携带数字证书或非系统原因）"
+   },
+   "gold_evidence_quote": "投标人未携带数字证书或其他非系统原因导致的逾期未解密投标文件，将作无效投标处理",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-1-C1284",
+   "doc_id": "dfa5f1a3-1",
+   "page": 43,
+   "quote": "定的其他无效投标条款的；",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "定的其他无效投标条款的",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-8-C0357",
+   "doc_id": "2e7a957f-8",
+   "page": 1,
+   "quote": "小企业声明将被判定为无效声明函，由此造成的后果由投标人自行承担（涉及资格的按无效投标处理；涉及价格",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "小企业声明将被判定为无效声明函，由此造成的后果由投标人自行承担（涉及资格的按无效投标处理",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0213",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "9.5为本项目提供整体设计、规范编制或项目管理、监理、检测等服务的供应商，不得参加本项目除整体设计、规范编制和项目管理、监理、检测等服务外的采购活动，否则投标无效。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "FACT",
+     "key": "为本项目提供整体设计、规范编制、项目管理、监理、检测等服务的供应商"
+    }
+   },
+   "gold_evidence_quote": "为本项目提供整体设计、规范编制或项目管理、监理、检测等服务的供应商，不得参加本项目",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1461",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "注：投标人完成本项目需要采购人配合或提供的条件必须在上表列出，否则将视为投标人同意按现有条件完成本项目。如上表所列附加条件含有采购人不能接受的，将被视为投标无效。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "如上表所列附加条件含有采购人不能接受的，将被视为投标无效。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0852",
+   "doc_id": "6ce0d776-7",
+   "page": 3,
+   "quote": "⽂件(请根据项⽬所在地，登录对应的福建省政府采购⽹上公开信息系统(即省本级⽹址/地市分⽹))，否则投标将被拒绝。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "已按要求登录项目所在地对应的福建省政府采购网上公开信息系统获取招标文件"
+   },
+   "gold_evidence_quote": "⽂件(请根据项⽬所在地，登录对应的福建省政府采购⽹上公开信息系统(即省本级⽹址/地市分⽹))，否则投标将被拒绝。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "evidence非原文子串→截取原文"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0740",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "（2）投标人以电子保函形式提交投标保证金的，保函的有效期应等于或长于电子投标文件承诺的投标有效期，否则投标无效。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "FACT",
+     "key": "电子保函有效期不短于投标有效期"
+    }
+   },
+   "gold_evidence_quote": "投标人以电子保函形式提交投标保证金的，保函的有效期应等于或长于电子投标文件承诺的投标有效期，否则投标无效。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0504",
+   "doc_id": "5d540132-1",
+   "page": 31,
+   "quote": "加任何影响都可能导致其投标无效。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "加任何影响都可能导致其投标无效。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0423",
+   "doc_id": "541017ea",
+   "page": 72,
+   "quote": "料不能证明其报价合理性的，评审委员会应当将其作为无效投标（响",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "料不能证明其报价合理性的，评审委员会应当将其作为无效投标",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0225",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "④针对质疑事项提出的明确请求，前述明确请求指质疑人提出质疑的目的以及希望 福建省公共资源交易中心 对其质疑作出的处理结果，如：暂停招标投标活动、修改招标文件、停止或纠正违法违规行为、中标结果无效、废标、重新招标等；",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "针对质疑事项提出的明确请求，前述明确请求指质疑人提出质疑的目的以及希望福建省公共资源交易中心对其质疑作出的处理结果",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "veto强规则覆盖"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-7-C0234",
+   "doc_id": "2e7a957f-7",
+   "page": 1,
+   "quote": "④开标记录和评标情况及说明，包括无效投标人名单及原因；",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "开标记录和评标情况及说明，包括无效投标人名单及原因",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "veto强规则覆盖"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0650",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "项目废标后，采购人或采购代理机构将在中国政府采购网(www.ccgp.gov.cn)、广东省政府采购网(https://gdgpo.czt.gd.gov.cn/)、上发布终止公告，终止公告的公告期限为1个工作日。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "项目废标后，采购人或采购代理机构将在中国政府采购网(www.ccgp.gov.cn)",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "dfa5f1a3-2-C1402",
+   "doc_id": "dfa5f1a3-2",
+   "page": 1,
+   "quote": "对各投标人进行资格审查和符合性审查过程中，对初步被认定为无效投标者，由评标委员会组长或采购人代表将集体意见及时告知投标当事人。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "对初步被认定为无效投标者，由评标委员会组长或采购人代表将集体意见及时告知投标当事人",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0708",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "3. 参数性质栏目按招标文件有标注的“★”、“▲”号条款进行填写，打“★”号条款为实质性条款，若有任何一条负偏离或不满足则导致投标无效。打“▲”号条款为重要技术参数（如有），若有部分“▲”条款未响应或不满足，将根据评审要求影响其得分，但不作为无效投标条款。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "FACT",
+    "key": "★号条款存在负偏离或不满足"
+   },
+   "gold_evidence_quote": "打“★”号条款为实质性条款，若有任何一条负偏离或不满足则导致投标无效",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0644",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "3.3出现下述情形之一，属于未成功提交投标文件，按无效投标处理：",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "出现下述情形之一，属于未成功提交投标文件，按无效投标处理",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0758",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "评审委员会依据专业经验，参考同类项目中标（成交）价格、类似产品市场价格水平、行业人工费用标准、国家有关部门指导行业协会发布的行业平均成本等情况，对报价合理性进行判断。投标（响应）供应商不能提供书面说明、证明材料，或者提供的书面说明、证明材料不能证明其报价合理性的，评审委员会应当将其作为无效投标（响应）处理。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "FACT",
+     "key": "提供报价合理性书面说明及证明材料"
+    }
+   },
+   "gold_evidence_quote": "提供的书面说明、证明材料不能证明其报价合理性的，评审委员会应当将其作为无效投标（响应）处理",
+   "difficulty": "难",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-6-C0751",
+   "doc_id": "6ce0d776-6",
+   "page": 1,
+   "quote": "b.招标文件未规定的，采取随机抽取方式确定，其他投标无效。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "招标文件未规定的，采取随机抽取方式确定，其他投标无效。",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-2-C0639",
+   "doc_id": "5d540132-2",
+   "page": 1,
+   "quote": "6.1 对于不接受联合体投标的采购项目（采购包）：法定代表人或单位负责人为同一个人或者存在直接控股、管理关系的不同供应商，不得同时参加同一项目或同一采购包的投标。如同时参加，则其投标将被拒绝。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": {
+    "op": "NOT",
+    "child": {
+     "op": "FACT",
+     "key": "法定代表人或单位负责人为同一人、或存在直接控股、管理关系的不同供应商同时参加同一采购包投标"
+    }
+   },
+   "gold_evidence_quote": "法定代表人或单位负责人为同一个人或者存在直接控股、管理关系的不同供应商，不得同时参加同一项目或同一采购包的投标",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "541017ea-C0398",
+   "doc_id": "541017ea",
+   "page": 28,
+   "quote": "被视为实质上不响应招标文件的要求和条件，其投标将被否决。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "被视为实质上不响应招标文件的要求和条件，其投标将被否决。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "90a4c462-C1045",
+   "doc_id": "90a4c462",
+   "page": 24,
+   "quote": "件 作出满足性或更有利于采购人的响应，否则，投标人的投标将被否决。实质性要求和",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "作出满足性或更有利于采购人的响应，否则，投标人的投标将被否决。",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0512",
+   "doc_id": "5d540132-1",
+   "page": 35,
+   "quote": "1.4开标时出现下列情况的，视为投标无效处理：",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "1.4开标时出现下列情况的，视为投标无效处理：",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "2e7a957f-6-C0005",
+   "doc_id": "2e7a957f-6",
+   "page": 3,
+   "quote": "省政府采购⽹上公开信息系统，否则投标将被拒绝。",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "省政府采购⽹上公开信息系统，否则投标将被拒绝。",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "5d540132-1-C0477",
+   "doc_id": "5d540132-1",
+   "page": 6,
+   "quote": "明材料，或者提供的书面说明、证明材料不能证明其报价合理性的，评审委员会应当将其作为无效投标（响",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "或者提供的书面说明、证明材料不能证明其报价合理性的，评审委员会应当将其作为无效投标",
+   "difficulty": "中",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  },
+  {
+   "clause_id": "6ce0d776-7-C0869",
+   "doc_id": "6ce0d776-7",
+   "page": 16,
+   "quote": "的处理结果，如：暂停招标投标活动、修改招标⽂件、停⽌或纠正违法违规⾏为、中标结果⽆效、废标、重新招标等；",
+   "gold_type": "否决项",
+   "gold_veto": true,
+   "gold_rule": null,
+   "gold_evidence_quote": "暂停招标投标活动、修改招标⽂件、停⽌或纠正违法违规⾏为、中标结果⽆效、废标、重新招标等",
+   "difficulty": "易",
+   "weak_label": "否决项",
+   "review_notes": [
+    "自动校验通过（无人工复核）"
+   ],
+   "annotation_method": "AI pre-annotation (deepseek-v4.1-flash) + rule-based review; NOT human double-annotated"
+  }
+ ]
+}

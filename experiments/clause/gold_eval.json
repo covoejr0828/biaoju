@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "gold_version": "clauses_v1",
+  "gold_annotation": "AI pre-annotation + rule review, NOT human double-annotated",
+  "model": "qwen-plus",
+  "n": 223
+ },
+ "rows": [
+  {
+   "scheme": "A",
+   "n": 223,
+   "type_accuracy": 0.883,
+   "ci_low": 0.839,
+   "ci_high": 0.924,
+   "macro_f1": 0.894,
+   "veto_recall": 0.974,
+   "veto_precision": 0.514,
+   "missed_veto_rate": 0.026,
+   "evidence_substring_rate": 0.83,
+   "no_evidence_rate": 0.17,
+   "rules_returned": 137,
+   "rule_valid_rate": 0.985
+  },
+  {
+   "scheme": "B",
+   "n": 223,
+   "type_accuracy": 0.879,
+   "ci_low": 0.834,
+   "ci_high": 0.919,
+   "macro_f1": 0.887,
+   "veto_recall": 0.974,
+   "veto_precision": 0.617,
+   "missed_veto_rate": 0.026,
+   "evidence_substring_rate": 0.852,
+   "no_evidence_rate": 0.148,
+   "rules_returned": 155,
+   "rule_valid_rate": 1.0
+  },
+  {
+   "scheme": "C",
+   "n": 223,
+   "type_accuracy": 0.883,
+   "ci_low": 0.839,
+   "ci_high": 0.924,
+   "macro_f1": 0.89,
+   "veto_recall": 1.0,
+   "veto_precision": 0.585,
+   "missed_veto_rate": 0.0,
+   "evidence_substring_rate": 1.0,
+   "no_evidence_rate": 0.0,
+   "rules_returned": 156,
+   "rule_valid_rate": 1.0
+  }
+ ],
+ "mcnemar_C_vs_B": [
+  3,
+  2,
+  1.0
+ ],
+ "mcnemar_B_vs_A": [
+  5,
+  6,
+  1.0
+ ]
+}
