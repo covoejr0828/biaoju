@@ -1,0 +1,618 @@
+{
+ "meta": {
+  "source": "collectors/notice_zbgg.csv",
+  "date": "2026-12-21",
+  "notice_count": 40
+ },
+ "results": [
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920091.htm",
+   "notice_title": "盐边县林业局攀枝花市盐边县2026年第二批“天府森林四库”（生态安全）项目中标（成交）结果公告",
+   "project_code": "N5104222026000108",
+   "buyer": "盐边县林业局",
+   "publish_date": "2026-12-21",
+   "budget": 966,
+   "awards": [
+    {
+     "supplier": "中国移动通信集团四川有限公司攀枝花分公司",
+     "address": "攀枝花市东区机场路118号钢城大厦21楼",
+     "amount_text": "9,660,000.00元",
+     "score": "99.20"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920076.htm",
+   "notice_title": "安陆市分类化解农房宅基地历史遗留问题确权登记项目中标(成交)结果公告",
+   "project_code": "",
+   "buyer": "安陆市自然资源和规划局本级",
+   "publish_date": "2026-12-21",
+   "budget": 103,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920064.htm",
+   "notice_title": "淮安市洪泽区档案馆服务民生、重大项目、重点部门电子档案在线归档系统项目中标公告",
+   "project_code": "",
+   "buyer": "淮安市洪泽区档案馆",
+   "publish_date": "2026-12-21",
+   "budget": 223,
+   "awards": [
+    {
+     "supplier": "追溯云信息发展股份有限公司",
+     "address": "沪青平公路3938弄72号楼2层B区253室",
+     "amount_text": "990000元",
+     "score": "100"
+    },
+    {
+     "supplier": "江苏中电建筑智能化工程有限公司",
+     "address": "淮安经济技术开发区南马厂街道王桂路8号",
+     "amount_text": "1235000元",
+     "score": "71.54"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920063.htm",
+   "notice_title": "福州市市政工程中心2026年破路修复项目施工服务（第二批）结果公告（采购包1、2、3）",
+   "project_code": "",
+   "buyer": "福州市市政工程中心",
+   "publish_date": "2026-12-21",
+   "budget": 3675,
+   "awards": [
+    {
+     "supplier": "福建熙菱建设工程有限公司",
+     "address": "福建省福州保税区综合大楼15层A区-1948（自贸试验区内）",
+     "amount_text": "15,375,000.00元",
+     "score": "98.39"
+    },
+    {
+     "supplier": "福建怡鹭工程有限公司(联合体成员：福州左海市政工程有限责任公司)",
+     "address": "厦门市翔安区莲亭路802号201",
+     "amount_text": "10,823,000.00元",
+     "score": "98.86"
+    },
+    {
+     "supplier": "杭州市路桥集团有限公司",
+     "address": "杭州市拱墅区半山街道北秀街701号",
+     "amount_text": "10,549,000.00元",
+     "score": "96.92"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920058.htm",
+   "notice_title": "中华人民共和国新疆出入境边防检查总站全区公安网主备链路租赁服务采购项目中标结果公告",
+   "project_code": "XJYHZB2026-290",
+   "buyer": "中华人民共和国新疆出入境边防检查总站",
+   "publish_date": "2026-12-21",
+   "budget": 1719,
+   "awards": [
+    {
+     "supplier": "中国电信股份有限公司新疆分公司",
+     "address": "乌鲁木齐市西虹西路140号",
+     "amount_text": "投标报价 （合计）：17190000（元），单项报价：全区公安网主用链路及公安网容灾备份链路：17090000（元），单项报价：总站机关互联网链路：100000（元）",
+     "score": "99.75"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920052.htm",
+   "notice_title": "赣州市景鹏招标代理有限公司关于江西省会昌县林业局会昌县2025年度中央财政油茶产业发展示范...",
+   "project_code": "GZJP2026-HC-G008）",
+   "buyer": "会昌县林业局",
+   "publish_date": "2026-12-21",
+   "budget": 228,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920048.htm",
+   "notice_title": "宁波中基国际招标有限公司关于2027-2028年生活垃圾处置精细化监管项目中标(成交)结果公告",
+   "project_code": "CBNB-20266474G",
+   "buyer": "宁波市市容环境卫生指导中心",
+   "publish_date": "2026-12-21",
+   "budget": 335,
+   "awards": [
+    {
+     "supplier": "宁波博升环境技术有限公司",
+     "address": "宁波市鄞州区 首南街道锦悦湾花苑4幢10号303号",
+     "amount_text": "投标总价（元/年）：3346420（元）",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920044.htm",
+   "notice_title": "襄垣县自然资源局竞争性磋商襄垣县2026年度一体化调查监测工作项目结果公告",
+   "project_code": "1404232026CCS00256",
+   "buyer": "襄垣县自然资源局",
+   "publish_date": "2026-12-21",
+   "budget": 67,
+   "awards": [
+    {
+     "supplier": "山西太行矿业工程技术有限公司",
+     "address": "长治市英雄南路117号金山国际广场1号楼1单元5层505号",
+     "amount_text": "总价：671800（元）",
+     "score": "87.83"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920038.htm",
+   "notice_title": "宁安市自然资源局宁安市地籍数据库建设和编制地籍图工作项目中标（成交）结果公告",
+   "project_code": "",
+   "buyer": "宁安市自然资源局",
+   "publish_date": "2026-12-21",
+   "budget": 380,
+   "awards": [
+    {
+     "supplier": "北京国图规划设计有限公司",
+     "address": "北京市海淀区西直门北大街32号院2号楼16层1802",
+     "amount_text": "3,795,000.00元",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920033.htm",
+   "notice_title": "湖北大学球差电镜平台设备升级货物采购项目中标结果公告",
+   "project_code": "",
+   "buyer": "湖北大学",
+   "publish_date": "2026-12-21",
+   "budget": 0,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920030.htm",
+   "notice_title": "［江西省公共资源交易平台］江西省机电设备招标有限公司关于江西传媒职业学院家具采购项目（...",
+   "project_code": "JXTC2026200463C1）",
+   "buyer": "江西传媒职业学院",
+   "publish_date": "2026-12-21",
+   "budget": 43,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920026.htm",
+   "notice_title": "武汉市中西医结合医院房屋结构安全鉴定中标结果公告",
+   "project_code": "",
+   "buyer": "武汉市中西医结合医院",
+   "publish_date": "2026-12-21",
+   "budget": 0,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920022.htm",
+   "notice_title": "河间市2026年城市体检、城市更新资源调查摸底项目竞争性磋商中标公告",
+   "project_code": "HBLZ-2026-032",
+   "buyer": "河间市住房和城乡建设局（本级）",
+   "publish_date": "2026-12-21",
+   "budget": 61,
+   "awards": [
+    {
+     "supplier": "河北省城乡规划设计研究院有限公司",
+     "address": "河北省石家庄高新区祁连街88号盛和广场A座",
+     "amount_text": "",
+     "score": ""
+    },
+    {
+     "supplier": "河北省城乡规划设计研究院有限公司",
+     "address": "",
+     "amount_text": "602500",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920016.htm",
+   "notice_title": "河间市殡仪馆平板炉火化机（含标准净化设备）采购项目公开招标中标公告",
+   "project_code": "Z1309842600642001",
+   "buyer": "河间市民政局（本级）",
+   "publish_date": "2026-12-21",
+   "budget": 62.8,
+   "awards": [
+    {
+     "supplier": "郯城大华制冷设备有限公司",
+     "address": "山东省临沂市郯城县红花镇红花工业区 02 幢厂房",
+     "amount_text": "",
+     "score": ""
+    },
+    {
+     "supplier": "郯城大华制冷设备有限公司",
+     "address": "",
+     "amount_text": "429000",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920015.htm",
+   "notice_title": "襄垣县自然资源局公开招标7座煤矿越界非法采矿验证钻探工程和InSAR系统监测及调查报告项目结...",
+   "project_code": "1404232026CGK00232",
+   "buyer": "襄垣县自然资源局",
+   "publish_date": "2026-12-21",
+   "budget": 1709,
+   "awards": [
+    {
+     "supplier": "山西地宝能源有限公司",
+     "address": "山西省太原市迎泽区朝阳街75号",
+     "amount_text": "投标报价：17085800（元）",
+     "score": "93.29"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920013.htm",
+   "notice_title": "广州市南沙区珠江街道中心幼儿园2027年保教辅助及后勤服务采购项目结果公告",
+   "project_code": "YLZB-2026-109",
+   "buyer": "广州市南沙区人民政府珠江街道办事处",
+   "publish_date": "2026-12-21",
+   "budget": 1242,
+   "awards": [
+    {
+     "supplier": "广州南沙人力资源发展有限公司",
+     "address": "广州市南沙区南沙街兴沙路6号2505房之一",
+     "amount_text": "12,423,000.00元",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920007.htm",
+   "notice_title": "浙江中基正采管理咨询有限公司关于宁海县中医医院食堂餐饮外包服务项目（2027-2029年）（重）...",
+   "project_code": "CBZJ-20266137G-2",
+   "buyer": "宁海县中医医院",
+   "publish_date": "2026-12-21",
+   "budget": 146,
+   "awards": [
+    {
+     "supplier": "牵头供应商：宁波京扬餐饮管理有限公司 投标联合体：宁波京扬餐饮管理有限公司、宁波谷豆嘉汇商贸有限公司",
+     "address": "浙江省宁波市宁海县桃源街道355号",
+     "amount_text": "（1）食堂委托管理服务投标单价（元/年）：1455900（元），（2）原材料投标单价（元/年）：3090000（元），年度投标报价（元/年）=（1）+（2）：4545900（元），三年投标总价（元/三年）：13637700（元），干货类投标折扣系数：85（%），调味品类投标折扣系数：78（%），乳制品和饮料类投标折扣系数：85（%），其他农副产品投标折扣系数：80（%），肉类投标折扣系数：85（%），禽蛋类投标折扣系数：85（%），蔬菜类投标折扣系数：65（%），豆制品类投标折扣系数：75（%），水产类投标折扣系数：76（%），粮油类投标折扣系数：85（%），米粉类投标折扣系数：85（%）",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27920006.htm",
+   "notice_title": "竹山县行政事业单位2026-2027年度政府集中采购服务类开放式框架协议采购（第二批）入围结果公告",
+   "project_code": "",
+   "buyer": "竹山县公共资源交易中心本级",
+   "publish_date": "2026-12-21",
+   "budget": 0,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919994.htm",
+   "notice_title": "锦屏镇卫生院采购中医理疗设备项目中标公告",
+   "project_code": "PEZC2026-G1-01474-YNDC-0011",
+   "buyer": "景东彝族自治县锦屏镇卫生院",
+   "publish_date": "2026-12-21",
+   "budget": 34,
+   "awards": [
+    {
+     "supplier": "景东景润医疗科技有限公司",
+     "address": "云南省普洱市景东彝族自治县南部区幼儿园以南",
+     "amount_text": "投标总价：108580（元）",
+     "score": "97.8"
+    },
+    {
+     "supplier": "触真(云南)科技有限公司",
+     "address": "云南省昆明高新技术产业开发区马金铺街道办事处高登街保税物流园一期 项目商务大厦 A 栋 2001 室",
+     "amount_text": "投标总价：235600（元）",
+     "score": "97.3"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919992.htm",
+   "notice_title": "昭鲁大中心城市详细规划前期项目中标公告",
+   "project_code": "ZTZC2026-G3-01744-YNJS-0018",
+   "buyer": "昭通市自然资源和规划局",
+   "publish_date": "2026-12-21",
+   "budget": 492,
+   "awards": [
+    {
+     "supplier": "云南省设计院集团有限公司",
+     "address": "云南省昆明市西山区拥金路1号",
+     "amount_text": "报价：2185000（元）",
+     "score": "83.8"
+    },
+    {
+     "supplier": "牵头供应商：昆明理工泛亚设计集团有限公司 投标联合体：昆明理工泛亚设计集团有限公司、寰球孪生科技昆明有限公司",
+     "address": "江东丽景园",
+     "amount_text": "报价：2182000（元）",
+     "score": "83.2"
+    },
+    {
+     "supplier": "云南万城空间地理信息有限公司",
+     "address": "云南省昆明市官渡区双桥路201号银海尚御小区1幢写字楼13层1301-1307室",
+     "amount_text": "报价：556000（元）",
+     "score": "80.2"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919968.htm",
+   "notice_title": "成都中医药大学第二附属医院2026年第四批医疗设备采购项目中标（成交）结果公告",
+   "project_code": "N5100012026004068",
+   "buyer": "成都中医药大学第二附属医院",
+   "publish_date": "2026-12-21",
+   "budget": 81.6,
+   "awards": [
+    {
+     "supplier": "成都中领智能医疗产业发展股份有限公司",
+     "address": "中国(四川)自由贸易试验区双流区西南航空港经济开发区西航港大道中四段1093号12栋2单元1号",
+     "amount_text": "802,900.00元",
+     "score": "98.04"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919962.htm",
+   "notice_title": "沈阳急救中心2026年涉水救护车（第二次）结果公告",
+   "project_code": "",
+   "buyer": "沈阳急救中心",
+   "publish_date": "2026-12-21",
+   "budget": 349,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919964.htm",
+   "notice_title": "2026年公立医院改革与高质量发展示范项目结果公告",
+   "project_code": "",
+   "buyer": "法库县中心医院",
+   "publish_date": "2026-12-21",
+   "budget": 0,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919956.htm",
+   "notice_title": "武汉市硚口区城市管理执法局（武汉市硚口区交通运输局）2027常年法律顾问服务项目结果公告",
+   "project_code": "",
+   "buyer": "武汉市硚口区城市管理执法局（武汉市硚口区交通运输局）",
+   "publish_date": "2026-12-21",
+   "budget": 0,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919946.htm",
+   "notice_title": "常州市钟楼区北港街道办事处物业服务项目中标公告(二)",
+   "project_code": "",
+   "buyer": "常州市钟楼区北港街道办事处",
+   "publish_date": "2026-12-21",
+   "budget": 535,
+   "awards": [
+    {
+     "supplier": "常州中房物业有限公司",
+     "address": "常州市关河西路40号",
+     "amount_text": "5349000.24元",
+     "score": "95.89（均分制）"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919948.htm",
+   "notice_title": "襄垣县自然资源局农村乱占耕地建非住宅类房屋专项整治工作地质灾害危险性评估报告编制项目竞...",
+   "project_code": "1404232026CCS00253",
+   "buyer": "襄垣县自然资源局",
+   "publish_date": "2026-12-21",
+   "budget": 114,
+   "awards": [
+    {
+     "supplier": "长平工程有限公司",
+     "address": "太原市杏花岭区迎春街58号金林雅苑6号楼二层",
+     "amount_text": "总报价（元）：1137600（元）",
+     "score": "90.0"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919945.htm",
+   "notice_title": "四川铁道职业学院铁路云视域综合监控平台(二次)中标（成交）结果公告",
+   "project_code": "N5100012026002947",
+   "buyer": "四川铁道职业学院",
+   "publish_date": "2026-12-21",
+   "budget": 35,
+   "awards": [
+    {
+     "supplier": "中国移动通信集团四川有限公司成都分公司",
+     "address": "成都市高新区天府大道天府软件园B-4号",
+     "amount_text": "345,900.00元",
+     "score": "100.00"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919942.htm",
+   "notice_title": "耿马自治县2024年高标准农田建设有机肥采购项目中标公告",
+   "project_code": "LCZC2026-G1-01014-YNJZ-0026",
+   "buyer": "耿马傣族佤族自治县农业农村局",
+   "publish_date": "2026-12-21",
+   "budget": 75,
+   "awards": [
+    {
+     "supplier": "云南普丹红农业科技有限公司",
+     "address": "中国(云南)自由贸易试验区昆明片区经开区洛羊街道办事处银河T-PARK科技园K栋6楼609室",
+     "amount_text": "投标总报价：746900（元）",
+     "score": "92.6"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919937.htm",
+   "notice_title": "云南民族中学数码照相机、数码摄像机采购中标公告",
+   "project_code": "YNZC2026-G1-07379-YNGH-0489",
+   "buyer": "云南民族中学",
+   "publish_date": "2026-12-21",
+   "budget": 12,
+   "awards": [
+    {
+     "supplier": "云南龙鳞商贸有限公司",
+     "address": "云南省昆明市五华区莲华街道办事处龙泉路与二环北路交叉口万彩城市花园（A1地块）1幢1层商铺104",
+     "amount_text": "投标报价：116613（元）",
+     "score": "90.4"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919932.htm",
+   "notice_title": "武汉市排水泵站管理处市属泵站水域渣物清理（2026-2027年度）项目中标（成交）结果公告",
+   "project_code": "",
+   "buyer": "武汉市排水泵站管理处",
+   "publish_date": "2026-12-21",
+   "budget": 0,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919904.htm",
+   "notice_title": "西南医科大学附属医院2026年检验项目外送第三方检测服务采购项目中标（成交）结果公告",
+   "project_code": "N5100012026003294",
+   "buyer": "西南医科大学附属医院",
+   "publish_date": "2026-12-21",
+   "budget": 0,
+   "awards": [
+    {
+     "supplier": "武汉康圣达医学检验所有限公司",
+     "address": "武汉市东湖新技术开发区高新大道666号光谷生物城生物创新园D2-1栋",
+     "amount_text": "5,000,000.00元",
+     "score": "95.56"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919902.htm",
+   "notice_title": "洪湖市公路事业发展中心老湾综合运输服务站（服务区）项目中标(成交)结果公告",
+   "project_code": "",
+   "buyer": "洪湖市公路事业发展中心",
+   "publish_date": "2026-12-21",
+   "budget": 325,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919912.htm",
+   "notice_title": "昆明医科大学消防设施设备更新维修采购项目中标结果公告",
+   "project_code": "YNZC2026-G1-07423-YNZZ-0815",
+   "buyer": "昆明医科大学",
+   "publish_date": "2026-12-21",
+   "budget": 2,
+   "awards": [
+    {
+     "supplier": "昆明天安消防设备有限公司",
+     "address": "云南省昆明市官渡区巫家坝中国铁建西派国际中心10楼1007号",
+     "amount_text": "投标总报价（元）：1100000（元），单价报价之和（元）：39433.8（元）",
+     "score": "89.8"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919884.htm",
+   "notice_title": "中慧力祥项目管理有限公司关于长春大冬会冰球比赛场地界墙变更尺寸增加配件项目的成交结果公告",
+   "project_code": "JM-2026-12-12876-ZHLX-JLGS-2612-04",
+   "buyer": "长春市体育运动学校",
+   "publish_date": "2026-12-21",
+   "budget": 14,
+   "awards": [
+    {
+     "supplier": "哈尔滨市品舜机械设备有限公司",
+     "address": "哈尔滨市阿城区交界镇1委3组",
+     "amount_text": "总价：143500（元）",
+     "score": "95.25"
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919883.htm",
+   "notice_title": "宁波中基国际招标有限公司关于2027年宁波市春节联欢晚会项目中标(成交)结果公告",
+   "project_code": "CBNB-20263461G",
+   "buyer": "中共宁波市委宣传部",
+   "publish_date": "2026-12-21",
+   "budget": 468,
+   "awards": [
+    {
+     "supplier": "宁波市邹建红舞台艺术工作室",
+     "address": "宁波高新区扬帆广场8、20、32号14-30-368",
+     "amount_text": "投标报价：1495000（元）",
+     "score": ""
+    },
+    {
+     "supplier": "宁波宁聚传媒科技有限公司",
+     "address": "宁波市鄞州区凤竹路5号",
+     "amount_text": "投标报价：697000（元）",
+     "score": ""
+    },
+    {
+     "supplier": "宁波市演艺集团有限公司",
+     "address": "浙江省宁波市鄞州区朝晖路295号",
+     "amount_text": "投标报价：2487500（元）",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919894.htm",
+   "notice_title": "宁波名诚招标代理有限公司关于宁波市第三次全国土壤普查样本库和剖面标本展示库展陈服务项目...",
+   "project_code": "NBMC-20261128",
+   "buyer": "宁波市农业农村局本级",
+   "publish_date": "2026-12-21",
+   "budget": 358,
+   "awards": [
+    {
+     "supplier": "牵头供应商：浙江省海洋资源发展有限公司 投标联合体：浙江省海洋资源发展有限公司、宁波市惠渔农产品展销有限公司",
+     "address": "浙江省宁波市海曙区气象路288号",
+     "amount_text": "报价：3580000",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919893.htm",
+   "notice_title": "宁波国际投资咨询有限公司关于宁波北仑明港高级中学历史学科教室建设信息化项目采购中标(成交...",
+   "project_code": "NBGODOZB126103",
+   "buyer": "宁波市北仑明港高级中学",
+   "publish_date": "2026-12-21",
+   "budget": 40,
+   "awards": [
+    {
+     "supplier": "宁波汉兴智能科技有限公司",
+     "address": "浙江省宁波市北仑区新大路1069号40幢1号301室",
+     "amount_text": "投标总价：395000（元）",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919892.htm",
+   "notice_title": "浙江联达工程项目管理有限公司关于宁波市鄞州区卫生健康局下属医疗卫生单位工程运管服务项目...",
+   "project_code": "ZJLD-2026048",
+   "buyer": "宁波市中西医结合医院",
+   "publish_date": "2026-12-21",
+   "budget": 420,
+   "awards": [
+    {
+     "supplier": "浙江申永达设备安装有限公司",
+     "address": "浙江省宁波市海曙区望春工业园区156号",
+     "amount_text": "工程运管年投标报价：4196317（元）",
+     "score": ""
+    }
+   ]
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919888.htm",
+   "notice_title": "湖北洪湖国家级自然保护区管理局洪湖湿地养护与生态修复综合治理工程成交结果公告",
+   "project_code": "",
+   "buyer": "湖北洪湖国家级自然保护区管理局本级",
+   "publish_date": "2026-12-21",
+   "budget": 0,
+   "awards": []
+  },
+  {
+   "notice_url": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261221_27919867.htm",
+   "notice_title": "罗平县各级各类学校校方综合保障保险服务采购项目第二年度中标结果公告",
+   "project_code": "QJZC2025-G3-01762-YNHF-0020",
+   "buyer": "罗平县腊山街道新村小学",
+   "publish_date": "2026-12-21",
+   "budget": 247,
+   "awards": []
+  }
+ ]
+}
