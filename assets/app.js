@@ -29,7 +29,7 @@
   };
 
   /* ---------------------------------------------------------- 返回栈 */
-  var BUILD = '2026-12-21b';
+  var BUILD = '2026-12-21c';
   var navStack = [];
   var pendingBack = false;
   var curHash = null;
@@ -1239,17 +1239,27 @@
     document.body.style.overflow = '';
   }
 
-  function openCompanyPicker() {
+  function coPickListHTML(q) {
     var list = DB.companies.slice().sort(function (a, b) { return b.awards.length - a.awards.length; });
+    if (q && q.trim()) {
+      var k = q.trim().toLowerCase();
+      list = list.filter(function (c) { return (c.name + c.short + (c.city || '') + (c.id || '')).toLowerCase().indexOf(k) >= 0; });
+    }
+    if (!list.length) return '<div class="empty" style="padding:24px">没有匹配的企业，换个关键词试试</div>';
+    return list.map(function (c) {
+      return '<div class="co-pick ' + (c.id === S.companyId ? 'on' : '') + '" data-act="setCo" data-id="' + c.id + '">' +
+        '<span class="av">' + esc(c.short.slice(0, 2)) + '</span>' +
+        '<div style="flex:1;min-width:0"><div class="nm">' + esc(c.name) + '</div><div class="sb">' + esc(c.city) + ' · 中标 ' + c.awards.length + ' 项 · 胜率 ' + pct(A.fingerprint(c.id).winRate) + '</div></div>' +
+        (c.id === S.companyId ? '<span class="tag tag-green">当前</span>' : '') + '</div>';
+    }).join('');
+  }
+
+  function openCompanyPicker() {
     openModal(
       '<div class="modal-head"><h3>切换演示身份</h3><button class="modal-close" data-act="close-modal">✕</button></div>' +
       '<div class="modal-body" style="max-height:66vh"><div style="font-size:12.5px;color:#6E7E8E;margin-bottom:12px;line-height:1.8">切换后，全站标讯的胜率灯、资格自测、竞争圈都会以该企业视角重新计算——这正是本平台“场景嵌入式背调”的核心。</div>' +
-      list.map(function (c) {
-        return '<div class="co-pick ' + (c.id === S.companyId ? 'on' : '') + '" data-act="setCo" data-id="' + c.id + '">' +
-          '<span class="av">' + esc(c.short.slice(0, 2)) + '</span>' +
-          '<div style="flex:1;min-width:0"><div class="nm">' + esc(c.name) + '</div><div class="sb">' + esc(c.city) + ' · 中标 ' + c.awards.length + ' 项 · 胜率 ' + pct(A.fingerprint(c.id).winRate) + '</div></div>' +
-          (c.id === S.companyId ? '<span class="tag tag-green">当前</span>' : '') + '</div>';
-      }).join('') + '</div>'
+      '<input class="input" id="coSearch" placeholder="搜索企业：名称 / 简称 / 城市" autocomplete="off" style="margin-bottom:12px" />' +
+      '<div id="coPickList">' + coPickListHTML('') + '</div></div>'
     );
   }
 
@@ -1574,7 +1584,7 @@
 
   function syncIdentity() {
     var c = DB.companyById[S.companyId];
-    $('#identityBtn').innerHTML = '<span class="dot"></span>' + esc(c.short) + '<span class="caret">▼</span>';
+    $('#identityBtn').innerHTML = '<span class="dot"></span>' + esc(c.short);
   }
 
   /* ---------------------------------------------------------- 事件 */
@@ -1702,6 +1712,7 @@
   document.addEventListener('input', function (e) {
     if (e.target.id === 'qInput') { S.q = e.target.value; rerenderResults(); }
     if (e.target.id === 'exclInput') { S.excl = e.target.value; rerenderResults(); }
+    if (e.target.id === 'coSearch') { var box = document.getElementById('coPickList'); if (box) box.innerHTML = coPickListHTML(e.target.value); }
   });
 
   document.addEventListener('keydown', function (e) {

@@ -108,7 +108,6 @@ input,select{font-family:inherit;font-size:inherit;color:inherit}
 }
 .identity:hover{background:rgba(255,255,255,.12)}
 .identity .dot{width:6px;height:6px;border-radius:50%;background:#6FC79A;box-shadow:0 0 0 3px rgba(111,199,154,.18)}
-.identity .caret{color:#7C8C9B;font-size:10px}
 .clock{font-size:11.5px;color:#7F8F9E;font-family:var(--mono);letter-spacing:.04em}
 
 /* ---------------------------------- 布局 */
