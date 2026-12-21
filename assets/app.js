@@ -1382,6 +1382,65 @@
     return h >>> 0;
   }
 
+
+  /* ---------------------------------------------------------- 条款审查（阶段 2） */
+  function renderClauses() {
+    var D = window.CLAUSE_DATA;
+    if (!D) { html('<div class="empty">条款审查数据未加载</div>'); return; }
+    var m = D.meta;
+    var order = ['资质', '业绩', '财务', '人员', '联合体', '否决项'];
+    var maxT = Math.max.apply(null, order.map(function (t) { return D.byType[t] || 0; }));
+    var evalRows = (D.eval || []).map(function (e) {
+      return '<tr><td>' + e.scheme + '</td><td class="num">' + e.type_accuracy + '</td><td class="num">' + e.macro_f1 + '</td><td class="num">' + e.veto_recall + '</td><td class="num">' + e.evidence_substring_rate + '</td><td class="num">' + e.no_evidence_rate + '</td><td class="num">' + e.rule_valid_rate + '</td></tr>';
+    }).join('');
+    var scRows = order.length ? ['A', 'B', 'C'].map(function (k) {
+      var x = D.scenario[k] || {};
+      return '<tr><td>' + k + '</td><td class="num">' + (x.scenario_evals || '-') + '</td><td class="num">' + (x.agree == null ? '-' : x.agree) + '</td><td class="num">' + (x.fp_pass_rate == null ? '-' : x.fp_pass_rate) + '</td><td class="num">' + (x.fn_rate == null ? '-' : x.fn_rate) + '</td></tr>';
+    }).join('') : '';
+    var samples = (D.samples || []).map(function (s, i) {
+      return '<div class="card" style="margin-top:12px"><div class="card-head"><h3>' + esc((s.doc || '').slice(0, 44) || ('条款 ' + s.clause_id)) + '</h3>' +
+        '<span class="hint">第 ' + s.page + ' 页 · ' + esc(s.type) + ' · 置信 ' + s.confidence + '</span></div>' +
+        '<div class="card-pad"><div style="font-size:12.5px;line-height:1.8;color:#28394A">' + esc(s.quote) + '</div>' +
+        '<pre style="margin-top:8px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11.5px;overflow:auto">' + esc(JSON.stringify(s.rule)) + '</pre>' +
+        '<div style="font-size:11px;color:#93A1AE">证据：第 ' + s.page + ' 页 · ' + esc(s.clause_id) + '</div></div></div>';
+    }).join('');
+
+    html(
+      '<div class="page-head"><div><h1 class="page-title">条款审查<span class="accent"> · </span>招标文件 → 可执行规则</h1>' +
+      '<p class="page-desc">阶段 2 · 中国政府采购网公开附件 ' + m.files + ' 个 → 解析 ' + m.parsed + ' 份文档、' + m.pages + ' 页、' + n(m.chars) + ' 字 · 规则版预标注，未经人工双轮标注</p></div>' +
+      '<div class="page-head-right"><span class="tag tag-ink">阶段 2 · 证据链</span></div></div>' +
+
+      '<div class="grid g-4">' +
+      kpi('k-blue', '解析文档', m.parsed + '<small>份</small>', m.files + ' 个附件 · ' + m.pages + ' 页') +
+      kpi('k-amber', '候选条款', n(m.clauses) + '<small>条</small>', '六类：资质/业绩/财务/人员/联合体/否决项') +
+      kpi('k-green', '抽取规则', m.rules + '<small>条</small>', '带页码+原文片段证据') +
+      kpi('k-red', 'AI 复核金标', m.gold + '<small>条</small>', 'deepseek 预标注 + 规则校验复核') +
+      '</div>' +
+
+      '<div class="grid g-2" style="margin-top:16px">' +
+      '<div class="card"><div class="card-head"><h3>条款类型分布</h3><span class="hint">规则版切分 · ' + n(m.clauses) + ' 条</span></div><div class="card-pad">' +
+      order.map(function (t) {
+        var v = D.byType[t] || 0;
+        return '<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:52px;font-size:12px">' + t + '</span>' +
+          '<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:' + (v / maxT * 100) + '%;background:#2A527A"></div></div><span class="num" style="width:48px;text-align:right;font-size:12px">' + v + '</span></div>';
+      }).join('') + '</div></div>' +
+
+      '<div class="card"><div class="card-head"><h3>三方案对照（qwen-plus）</h3><span class="hint">金标 223 条 · AI 预标注+规则复核（非人工）</span></div><div class="card-pad">' +
+      '<table class="table"><thead><tr><th>方案</th><th class="num">类型准确率</th><th class="num">宏 F1</th><th class="num">否决召回</th><th class="num">证据子串率</th><th class="num">无证据率</th><th class="num">规则合法率</th></tr></thead><tbody>' + evalRows + '</tbody></table>' +
+      '<div style="font-size:11.5px;color:#93A1AE;margin-top:8px;line-height:1.8">A 纯 LLM · B 检索增强(RAG) · C RAG+规则校验。准确率与宏 F1 对 AI 复核金标；三方案类型准确率差异不显著（McNemar p=1.0）。</div></div></div>' +
+      '</div>' +
+
+      '<div class="card" style="margin-top:16px"><div class="card-head"><h3>资格场景模拟 · 误判为通过率（近似）</h3><span class="hint">46 条金标规则 · 合成资格上下文</span></div><div class="card-pad">' +
+      '<table class="table"><thead><tr><th>方案</th><th class="num">场景数</th><th class="num">一致率</th><th class="num">误判为通过率</th><th class="num">误判为不通过率</th></tr></thead><tbody>' + scRows + '</tbody></table>' +
+      '<div style="font-size:11.5px;color:#93A1AE;margin-top:8px;line-height:1.8">误判为通过率：金标判"不满足"的场景中，方案却判"通过"的比例。场景由 gold DSL 规则生成，非真实企业资质档案。</div></div></div>' +
+
+      '<div class="section" style="margin-top:18px"><div class="section-head"><h2>规则与证据示例</h2><span class="hint" style="font-size:12px;color:#93A1AE">摘自 data/clauses/rules_v1.json · 共 ' + m.rules + ' 条</span></div>' +
+      samples +
+      '</div>' +
+      '<div class="app-foot" style="margin-top:20px">说明：本页数据来自阶段 2 的规则版抽取（pdfplumber 解析 → 关键词切分 → DSL 规则），不是人工金标结论；"AI 复核金标" 为 deepseek 预标注加规则校验的结果。</div>'
+    );
+  }
+
   function parseHash() {
     var h = location.hash.replace(/^#/, '') || '/board';
     var parts = h.split('/').filter(Boolean);
@@ -1409,6 +1468,7 @@
     if (r.path === 'project') { if (r.tab) S.tab = r.tab; renderProject(r.arg); }
     else if (r.path === 'company') { S.coPick = r.arg; renderCompany(r.arg || S.companyId); }
     else if (r.path === 'search') renderSearch();
+    else if (r.path === 'clauses') renderClauses();
     else renderBoard();
     window.scrollTo(0, 0);
     syncNav(r.path);
