@@ -11,6 +11,7 @@
 | code | string | 是 | 项目编号（公告原文载明才填） | 缺失为空，`code_missing=true`，不编造 |
 | buyerName | string | 是 | 采购人名称 | 缺失为空，`buyer=null`，不拼接区县名 |
 | budget | number | 是 | 预算（万元） | 缺失为 0，`budget_missing=true`，禁用规模适配/报价/期望收益 |
+| amount_class（派生，不落库） | object | 否 | 按 `budget` 分 A–G 七档（含下限、不含上限）+「未载明」；由 `assets/amount-class.js` 的 `AmountClass.classify()` 计算 | 预算为 0/空/非正数 → `na`「未载明」，不补值、不参与分档 |
 | publishDate | string | 是 | 发布日期 YYYY-MM-DD | 缺失为空，不进入时间筛选/as-of 特征 |
 | deadline | string | 是 | 开标/截止日期 YYYY-MM-DD | 缺失为空，`daysLeft=null`，不排序为"即将开标" |
 | deadline_missing / publishDate 缺失 | bool | — | 缺失标记 | 同上 |
@@ -38,7 +39,7 @@
 
 ## 三、缺失字段处理规则（阶段 0 起生效）
 
-1. 预算缺失 → 不使用预算做任何计算（排序/推荐/报价/期望收益）。
+1. 预算缺失 → 不使用预算做任何计算（排序/推荐/报价/期望收益），金额分类归「未载明」；详见 `docs/AMOUNT_CLASSIFICATION.md`。
 2. 开标时间缺失 → daysLeft=null，不按"未开标"或"已开标"处理，排序沉底。
 3. 采购人缺失 → 不创建采购方画像，不评估付款。
 4. 编号缺失 → 不生成仿真的"项目编号"；按 标题+来源+日期 去重，置信度 low。

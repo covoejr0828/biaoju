@@ -17,7 +17,6 @@
     sources: [],
     moreOpen: false,
     srcOpen: false,
-    onlyReal: false,
     regionId: null,
     time: 'all',
     amt: 'all',
@@ -30,7 +29,7 @@
   };
 
   /* ---------------------------------------------------------- 返回栈 */
-  var BUILD = '2026-12-21a';
+  var BUILD = '2026-12-21b';
   var navStack = [];
   var pendingBack = false;
   var curHash = null;
@@ -246,12 +245,12 @@
   }
 
   /* ---------------------------------------------------------- 金额分类 */
-  function amtCell(c, count, total) {
+  function amtCell(c, count, total, activeKey) {
     var share = total ? count / total * 100 : 0;
     var missing = c.key === 'na';
     var tip = missing ? '预算未载明：不补值、不参与分档' :
       '金额分类 ' + c.code + ' 类 · ' + c.name + '：预算 ' + c.range + '（含下限、不含上限）';
-    return '<button type="button" class="amt-cell' + (missing ? ' amt-na' : '') + (S.amt === c.key ? ' on' : '') +
+    return '<button type="button" class="amt-cell' + (missing ? ' amt-na' : '') + (activeKey === c.key ? ' on' : '') +
       '" data-act="amt" data-v="' + c.key + '" title="' + esc(tip) + '">' +
       '<span class="amt-cell-top"><i class="amt-code">' + esc(c.code) + '</i><span class="amt-cell-name">' + esc(c.name) + '</span></span>' +
       '<span class="amt-cell-range">' + esc(c.range) + '</span>' +
@@ -259,14 +258,15 @@
       '<span class="amt-bar"><i style="width:' + share.toFixed(2) + '%"></i></span></button>';
   }
 
-  function amountOverview(baseList, scopeLabel) {
+  function amountOverview(baseList, scopeLabel, activeKey) {
+    if (activeKey == null) activeKey = S.amt;
     var c = AMT.counts(baseList);
     var total = c.total;
-    var cells = AMT.classes.map(function (x) { return amtCell(x, c[x.key] || 0, total); }).join('') +
-      amtCell(AMT.missing, c[AMT.missing.key] || 0, total);
+    var cells = AMT.classes.map(function (x) { return amtCell(x, c[x.key] || 0, total, activeKey); }).join('') +
+      amtCell(AMT.missing, c[AMT.missing.key] || 0, total, activeKey);
     return '<div class="card amt-card">' +
       '<div class="amt-card-head"><div><b>金额分类</b><span>按采购预算（万元）分 7 档 · 含下限不含上限</span></div>' +
-      '<button type="button" class="amt-reset" data-act="amt" data-v="all"' + (S.amt === 'all' ? ' disabled' : '') + '>查看全部金额</button></div>' +
+      '<button type="button" class="amt-reset" data-act="amt" data-v="all"' + (activeKey === 'all' ? ' disabled' : '') + '>查看全部金额</button></div>' +
       '<div class="amt-grid">' + cells + '</div>' +
       '<div class="amt-note">' + esc(scopeLabel || '按当前筛选范围（不含金额条件）') + ' · 共 ' + n(total) +
       ' 条，其中预算未载明 ' + n(c[AMT.missing.key] || 0) + ' 条。缺失不补值，单列「未载明」；点击任一档可按该金额分类筛选。金额分档仅用于检索分层，不构成法定必须招标认定。</div>' +
@@ -276,7 +276,6 @@
   /* ---------------------------------------------------------- 筛选 */
   function filtered(skipAmt) {
     var list = DB.projects.filter(function (p) {
-      if (S.onlyReal && p.is_synthetic !== false) return false;
       if (S.regionId && S.regionId !== 'R0') {
         var r = DB.regionById[S.regionId];
         if (!r || p.regionPath.indexOf(r.fullName) !== 0) return false;
@@ -434,7 +433,7 @@
       kpi('k-green', '我的竞争圈', n(circle.length) + '<small>家</small>', '近 3 年同场 ≥ 3 次') +
       '</div>' +
 
-      '<div style="margin-top:16px">' + amountOverview(DB.projects, '全库（含演示样例）') + '</div>' +
+      '<div style="margin-top:16px">' + amountOverview(DB.projects, '全库（含演示样例）', 'all') + '</div>' +
 
       '<div class="grid g-2" style="margin-top:16px">' +
       '<div class="card"><div class="card-head"><h3>今日决策摘要</h3><span class="hint">由结构化数据生成 · 可溯源</span></div>' +
@@ -585,10 +584,6 @@
       '<div class="filter-body">' +
       '<div class="filter-group"><div class="fg-title">所在区域 <span>可逐级下钻</span></div>' +
       '<div class="tree" id="tree">' + treeHTML('R0', 0) + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">数据范围</div><div class="chips">' +
-      '<button class="chip ' + (!S.onlyReal ? 'on' : '') + '" data-act="scope" data-v="all">全部（含演示样例）</button>' +
-      '<button class="chip ' + (S.onlyReal ? 'on' : '') + '" data-act="scope" data-v="real">仅真实数据</button>' +
-      '</div></div>' +
       '<div class="filter-group"><div class="fg-title">所属行业' +
       '<button class="fg-reset" data-act="resetInd">重置</button></div>' +
       '<div class="chips">' + baseInds.map(function (ind) {
@@ -1628,7 +1623,6 @@
       return;
     }
     if (act === 'moreInd') { S.moreOpen = !S.moreOpen; renderSearch(); return; }
-    if (act === 'scope') { S.onlyReal = el.getAttribute('data-v') === 'real'; renderSearch(); return; }
     if (act === 'srcToggle') { S.srcOpen = !S.srcOpen; renderBoard(); return; }
     if (act === 'resetInd') { S.inds = []; renderSearch(); return; }
     if (act === 'source') {

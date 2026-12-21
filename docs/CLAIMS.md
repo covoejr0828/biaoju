@@ -22,6 +22,7 @@
 | C-15 | 单文件版体积 | 约 1.3 MB | `dist/标局.html` |
 | C-16 | 自动更新 | 本地 Windows 计划任务 `BiaojuAutoUpdate` | 任务计划程序 |
 | C-17 | 真实公告缺失字段 | 预算 35、开标 2、编号 202、省级 16、市级 261、区县 605 | `docs/DATA_QUALITY.md` 统计命令 |
+| C-18 | 金额分类（预算口径，A–G 七档 + 未载明） | 全库 4,215 = 有效预算 4,180 + 未载明 35；仅真实 1,314 = 有效 1,279 + 未载明 35；逐档条数见 docs | `docs/AMOUNT_CLASSIFICATION.md`、`data/stats/amount_class_stats.json`（`node experiments/amount_class_stats.js`） |
 
 ## 禁止使用的说法（阶段 0 口径纪律）
 

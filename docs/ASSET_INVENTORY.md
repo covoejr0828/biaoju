@@ -9,6 +9,7 @@
 | `index.html` | 唯一入口（多文件版），哈希路由 SPA | 页面 |
 | `assets/app.js` | 应用层：路由、看板/检索/详情/画像/导入、交互 | 前端脚本 |
 | `assets/data.js` | 合成数据生成 + 算法 API（goNoGo / overlap / fingerprint / abnormalScore / checkQualification / quoteTiers / predictBidders / finOf / payOf）+ importProjects | 数据层 |
+| `assets/amount-class.js` | 金额分类（预算口径）：A–G 七档 + 未载明；`AmountClass.classify/counts` | 口径模块 |
 | `assets/real-data.js` | 真实采集数据（window.REAL_TENDERS，当前 1,314 条） | 数据 |
 | `assets/regions-full.js` | 民政部四级行政区划（41,960 节点） | 数据 |
 | `assets/sources.js` | 178 个平台来源登记 | 数据 |
@@ -26,6 +27,10 @@
 | `collectors/platform-status.csv` | 218 个平台探测结果（153 可访问） |
 | `collectors/platform-status` | 探测脚本见 `probe-platforms.js` |
 | `tests/test_no_fabrication.js` | 阶段 0 防伪造单测（23 条断言） |
+| `tests/test_amount_class.js` | 金额分类边界 / 缺失值 / 库内计数一致性单测（16 条断言） |
+| `experiments/amount_class_stats.js` → `data/stats/amount_class_stats.json` | 金额分类统计脚本与 2026-12-21 快照 |
+| `docs/AMOUNT_CLASSIFICATION.md` | 金额分类口径、断点法规依据、分布与限制 |
+| `shots/amount_class_*.png` | 金额分类页面截图（看板 / 检索 / 详情 / 详情·未载明） |
 | `docs/*.md` | 阶段 0 文档（本目录） |
 | `shots/*.png` | 关键页面截图（本地） |
 
