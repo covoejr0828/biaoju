@@ -1,0 +1,35 @@
+{
+ "A": {
+  "gold_rule_clauses": 46,
+  "scenario_evals": 128,
+  "agree": 0.711,
+  "fp_pass_rate": 0.314,
+  "fn_rate": 0.273,
+  "tp": 56,
+  "fn": 21,
+  "fp": 16,
+  "tn": 35
+ },
+ "B": {
+  "gold_rule_clauses": 46,
+  "scenario_evals": 140,
+  "agree": 0.721,
+  "fp_pass_rate": 0.143,
+  "fn_rate": 0.369,
+  "tp": 53,
+  "fn": 31,
+  "fp": 8,
+  "tn": 48
+ },
+ "C": {
+  "gold_rule_clauses": 46,
+  "scenario_evals": 142,
+  "agree": 0.718,
+  "fp_pass_rate": 0.158,
+  "fn_rate": 0.365,
+  "tp": 54,
+  "fn": 31,
+  "fp": 9,
+  "tn": 48
+ }
+}
