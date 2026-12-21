@@ -1,0 +1,20 @@
+phase,item,value,note
+2.1,files_downloaded,20,data/raw/files 共 20 个附件（pdf/docx/doc/zip）
+2.1,docs_parsed,36,pdf/docx/zip 内条目解析为文本页
+2.1,doc_files_unsupported,2,旧版 .doc 两份无法直接解析
+2.1,pages,763,解析后的总页数
+2.1,chars,725270,解析出的总字符数
+2.2,docs_with_text,32,文本长度≥200 的文档
+2.2,clauses,1461,规则版切分并归入六类的条款数
+2.2,type_否决项,406,关键司命中的条款（含重复模板文字，未去重）
+2.2,type_联合体,355,
+2.2,type_资质,309,
+2.2,type_财务,267,
+2.2,type_人员,77,
+2.2,type_业绩,47,
+2.4,rules_extracted,35,规则版抽取（仅 HAS_CERT 一类模板）
+2.4,rules_veto,0,规则版未把否决类条款转成 veto 规则
+2.4,rules_with_evidence,35,带 clause_id + page + quote 的规则数（100%）
+2.3,dsl_tests_passed,14,14/14 通过（tests/test_rule_dsl.py）
+2.5,gold_clauses_human,0,未做人工金标集（无标注人力）
+2.6,schemes_compared,0,未做纯 LLM / RAG 三方案对比（无 LLM API 密钥）

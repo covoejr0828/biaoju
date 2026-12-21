@@ -78,6 +78,8 @@ const INCLUDE = [
   'tests/test_no_fabrication.js', 'tests/test_no_leakage.py', 'collectors/fetch_docs.js', 'docs/DOCS_COLLECTION.md', 'data/raw/docs_manifest.json',
   'docs/STAGE1_REPORT.md', 'docs/DATA_SCOPE.md', 'collectors/link_notices.js', 'algorithms/graph/build_graph.py',
   'algorithms/features/make_asof_snapshot.py',
+  'docs/STAGE2_REPORT.md', 'experiments/clause/metrics.csv', 'algorithms/doc/parse_pdf.py', 'algorithms/doc/split_clauses.py',
+  'algorithms/rules/dsl.py', 'algorithms/rules/extract_rules.py', 'tests/test_rule_dsl.py',
   'dist/标局.html'
 ];
 
