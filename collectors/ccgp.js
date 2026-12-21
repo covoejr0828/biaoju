@@ -39,7 +39,8 @@ const DELAY = Math.max(300, parseInt(args.delay || '800', 10));
 const LIMIT = args.limit ? parseInt(args.limit, 10) : Infinity;
 
 const BASE = 'https://www.ccgp.gov.cn';
-const LIST_URL = p => (p === 1 ? `${BASE}/cggg/dfgg/gkzb/index.htm` : `${BASE}/cggg/dfgg/gkzb/index_${p - 1}.htm`);
+const CHANNEL = args.channel || 'gkzb';   // gkzb=公开招标公告, zbgg=中标公告, gzgg=更正公告
+const LIST_URL = p => (p === 1 ? `${BASE}/cggg/dfgg/${CHANNEL}/index.htm` : `${BASE}/cggg/dfgg/${CHANNEL}/index_${p - 1}.htm`);
 
 /* ------------------------------------------------ HTTP */
 function request(url, redirects = 0) {
@@ -107,13 +108,15 @@ function parseList(html) {
     const a = block.match(/<a[^>]*href="([^"]+\.htm)"[^>]*?(?:title="([^"]*)")?[^>]*>([\s\S]*?)<\/a>/i);
     if (!a) continue;
     let href;
-    try { href = new URL(a[1], BASE + '/cggg/dfgg/gkzb/').href; } catch (e) { continue; }
+    try { href = new URL(a[1], BASE + '/cggg/dfgg/' + CHANNEL + '/').href; } catch (e) { continue; }
     if (href.indexOf('/cggg/') < 0) continue;
     let title = (a[2] || stripTags(a[3]) || '').trim();
     if (!title) continue;
-    // 只保留"招标类"公告，过滤中标/结果/更正/新闻
-    if (!/(招标|磋商|谈判|询价|比选|竞价|单一来源|采购)/.test(title)) continue;
-    if (/(中标|成交|结果|更正|终止|废标|合同|验收)/.test(title)) continue;
+    // 仅招标频道过滤"招标类"；中标/更正频道保留对应类型公告
+    if (CHANNEL === 'gkzb') {
+      if (!/(招标|磋商|谈判|询价|比选|竞价|单一来源|采购)/.test(title)) continue;
+      if (/(中标|成交|结果|更正|终止|废标|合同|验收)/.test(title)) continue;
+    }
     const d = block.match(/(\d{4}-\d{2}-\d{2})/) || href.match(/t(\d{4})(\d{2})(\d{2})_/);
     let date = '';
     if (d) date = d[0] && d[0].includes('-') ? d[0] : `${d[1]}-${d[2]}-${d[3]}`;

@@ -75,7 +75,9 @@ const INCLUDE = [
   'collectors/build-single.js', 'collectors/deploy-github.js', 'collectors/make-back-icon.py',
   'docs/STAGE0_REPORT.md', 'docs/STAGE_ROADMAP.md', 'docs/CLAIMS.md', 'docs/ASSET_INVENTORY.md',
   'docs/COMPLIANCE_CHECK.md', 'docs/DATA_DICT.md', 'docs/DATA_QUALITY.md', 'docs/ROUTE_DECISION.md',
-  'tests/test_no_fabrication.js', 'collectors/fetch_docs.js', 'docs/DOCS_COLLECTION.md', 'data/raw/docs_manifest.json',
+  'tests/test_no_fabrication.js', 'tests/test_no_leakage.py', 'collectors/fetch_docs.js', 'docs/DOCS_COLLECTION.md', 'data/raw/docs_manifest.json',
+  'docs/STAGE1_REPORT.md', 'docs/DATA_SCOPE.md', 'collectors/link_notices.js', 'algorithms/graph/build_graph.py',
+  'algorithms/features/make_asof_snapshot.py',
   'dist/标局.html'
 ];
 
