@@ -73,6 +73,9 @@ const INCLUDE = [
   'collectors/ccgp.js', 'collectors/ccgp-city.js', 'collectors/hubei-xy.js',
   'collectors/to-js.js', 'collectors/build-regions.py', 'collectors/build-sources.py',
   'collectors/build-single.js', 'collectors/deploy-github.js', 'collectors/make-back-icon.py',
+  'docs/STAGE0_REPORT.md', 'docs/STAGE_ROADMAP.md', 'docs/CLAIMS.md', 'docs/ASSET_INVENTORY.md',
+  'docs/COMPLIANCE_CHECK.md', 'docs/DATA_DICT.md', 'docs/DATA_QUALITY.md', 'docs/ROUTE_DECISION.md',
+  'tests/test_no_fabrication.js',
   'dist/标局.html'
 ];
 

@@ -777,7 +777,11 @@
       source: cfg.source || '省公共资源交易服务平台',
       tags: cfg.tags || [],
       views: ri(60, 4200),
-      isHero: !!cfg.isHero
+      isHero: !!cfg.isHero,
+      is_synthetic: true,
+      source_url: '',
+      collected_at: '',
+      confidence: null
     };
     p.code = nextCode(p);
     p.reqs = buildReqs(p.industry, p);
@@ -1458,6 +1462,7 @@
   }
 
   function competitorsOf(project, companyId) {
+    if (project.imported) return [];
     var pool = POOL_BY_IND[project.industry];
     return pool.filter(function (id) { return id !== companyId; }).map(function (id) {
       var c = companyById[id];
@@ -1476,6 +1481,15 @@
   }
 
   function goNoGo(project, companyId) {
+    // —— 数据不足拒判（阶段 0）：真实公告缺少历史投标明细、采购方合同与供应商数据，不做胜率推演
+    if (project.imported) {
+      return {
+        score: null, light: 'unknown', label: '数据不足，暂不判断', abstain: true,
+        abstainReason: '该标段来自公开公告采集或用户导入：缺少历史投标明细、采购方合同与供应商数据，系统不输出胜率分、竞对预测与报价建议。',
+        factors: [], comps: [], strongCount: 0,
+        qual: checkQualification(project, companyId)
+      };
+    }
     var buyer = project.buyer;
     var factors = [];
     var score = 100;
@@ -1554,6 +1568,7 @@
   }
 
   function quoteTiers(project) {
+    if (project.imported) return null;
     var buyer = project.buyer;
     var base = buyer ? buyer.avgDiscount : 8;
     var comps = competitorsOf(project, 'C05').slice(0, 4);
@@ -1570,6 +1585,7 @@
   }
 
   function predictBidders(project, companyId) {
+    if (project.imported) return [];
     var pool = POOL_BY_IND[project.industry];
     var buyerName = project.buyerName;
     var rows = pool.filter(function (id) { return id !== companyId; }).map(function (id) {
@@ -1743,13 +1759,14 @@
   function importProjects(rows) {
     var added = 0, dup = 0, bad = 0;
     var seen = {};
-    projects.forEach(function (p) { seen[(p.code || '') + '|' + p.title] = 1; });
+    projects.forEach(function (p) { seen[p.code ? (p.code + '|' + p.title) : ('T|' + p.title + '|' + (p.source || '') + '|' + (p.publishDate || ''))] = 1; });
 
     rows.forEach(function (row) {
       var title = String(row.title || '').trim();
       if (!title) { bad++; return; }
-      var code = String(row.code || '').trim() || ('IMP-' + ('0000' + (++importSeq)).slice(-4));
-      var key = code + '|' + title;
+      var code = String(row.code || '').trim();
+      // 无编号不编造编号：按「来源 + 标题 + 发布日期」生成去重键，并标记低置信度
+      var key = code ? (code + '|' + title) : ('T|' + title + '|' + (row.source || '') + '|' + (row.publishDate || ''));
       if (seen[key]) { dup++; return; }
       seen[key] = 1;
 
@@ -1768,14 +1785,13 @@
       var industry = String(row.industry || '').trim();
       if (INDUSTRIES.indexOf(industry) < 0) industry = guessIndustry(title + (row.buyer || ''));
 
+      // 缺失即置空：不随机补预算、不编发布日期、不推算开标时间
       var budget = parseBudget(row.budget);
-      if (!budget) budget = Math.round(rf(80, 1800));
+      var pub = normDate(row.publishDate) || '';
+      var dl = normDate(row.deadline) || '';
 
-      var pub = normDate(row.publishDate) || ds(new Date(TODAY_TS - Math.floor(rnd() * 20) * DAY));
-      var dl = normDate(row.deadline) || addDays(pub, 20);
-
-      var buyerName = String(row.buyer || '').trim() || (region.path[2] || '未标注采购人');
-      if (!buyers[buyerName]) {
+      var buyerName = String(row.buyer || '').trim();
+      if (buyerName && !buyers[buyerName]) {
         buyers[buyerName] = {
           id: 'BX' + (Object.keys(buyers).length + 1), name: buyerName,
           county: region.path[2] || '', industry: industry,
@@ -1793,13 +1809,21 @@
         regionPath: region.fullName,
         budget: budget, category: guessCategory(industry),
         buyerName: buyerName, agent: String(row.agent || '—'),
+        buyer: buyerName ? buyers[buyerName] : null,
         publishDate: pub, deadline: dl,
         source: String(row.source || '用户导入'), sources: [String(row.source || '用户导入')], sourceCount: 1,
         tags: row.real ? ['真实抓取'] : ['外部导入'], views: 0, imported: true, real: !!row.real, bidderIds: [],
         url: row.url || '',
-        buyer: buyers[buyerName]
+        is_synthetic: false,
+        source_url: row.url || '',
+        collected_at: row.collectedAt || row.collected_at || new Date().toISOString(),
+        confidence: (code && pub && dl && budget) ? 'high' : (code && pub ? 'medium' : 'low'),
+        code_missing: !code,
+        budget_missing: !budget,
+        deadline_missing: !dl,
+        buyer_missing: !buyerName
       };
-      p.daysLeft = Math.round((dp(p.deadline) - TODAY_TS) / DAY);
+      p.daysLeft = dl ? Math.round((dp(p.deadline) - TODAY_TS) / DAY) : null;
       p.reqs = buildReqs(p.industry, p);
       p.clauses = buildClauses(p, p.reqs);
 
