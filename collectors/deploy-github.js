@@ -67,7 +67,7 @@ const INCLUDE = [
   'index.html', 'README.md', 'LICENSE',
   'assets/style.css', 'assets/app.js', 'assets/data.js', 'assets/regions-full.js',
   'assets/sources.js', 'assets/real-data.js', 'assets/back-arrow.png',
-  'assets/favicon.ico', 'assets/favicon.png', 'assets/logo.svg', 'assets/logo-dark.svg', 'assets/logo-target.svg', 'assets/logo-letter.svg', 'assets/logo-v4.svg', 'assets/logo-v5.svg', 'assets/logo-v6.svg', 'assets/logo-v7.svg', 'assets/logo-v8.svg', 'assets/logo-512.png', 'assets/clause-data.js', 'assets/award-data.js', 'assets/amount-class.js', 'collectors/build-award-data.js', 'collectors/ggzy_bidders.js', 'collectors/ggzy_extract_llm.js', 'data/linked/ggzy_bidders_llm_v1.json', 'data/linked/ggzy_bidders_v1.json', 'collectors/build-clause-data.js', 'docs/CLAUSE_EVAL.md', 'docs/BRAND_ICON.md',
+  'assets/favicon.ico', 'assets/favicon.png', 'assets/logo.svg', 'assets/logo-dark.svg', 'assets/logo-target.svg', 'assets/logo-letter.svg', 'assets/logo-v4.svg', 'assets/logo-v5.svg', 'assets/logo-v6.svg', 'assets/logo-v7.svg', 'assets/logo-v8.svg', 'assets/logo-v9.svg', 'assets/logo-512.png', 'assets/clause-data.js', 'assets/award-data.js', 'assets/amount-class.js', 'collectors/build-award-data.js', 'collectors/ggzy_bidders.js', 'collectors/ggzy_extract_llm.js', 'data/linked/ggzy_bidders_llm_v1.json', 'data/linked/ggzy_bidders_v1.json', 'collectors/build-clause-data.js', 'docs/CLAUSE_EVAL.md', 'docs/BRAND_ICON.md',
   'collectors/README.md', 'collectors/merge-real.js', 'collectors/deploy-github.js', 'collectors/deploy-gitee.js',
   '.github/workflows/update-tenders.yml', '实时更新.md', '发布到公网.md', '发布到码云.md',
   'collectors/ccgp.js', 'collectors/ccgp-city.js', 'collectors/hubei-xy.js',
