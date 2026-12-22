@@ -2002,7 +2002,7 @@
     if (act === 'hmCard') { if (window.__hm) window.__hm.open(parseInt(el.getAttribute('data-idx'), 10)); return; }
     if (act === 'hmDetailBack') { if (window.__hm) window.__hm.close(); return; }
     if (act === 'hmDetailGo') { if (window.__hm) window.__hm.go(); return; }
-    if (act === 'dartLogin') { quickLogin('#/board'); return; }
+    if (act === 'dartLogin') { quickLogin('#/home'); return; }
     if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
     if (act === 'newsFilter') {
       S.hmNewsFilter = el.getAttribute('data-v') || '全部';
