@@ -2164,6 +2164,13 @@
   }
   window.addEventListener('resize', syncHomePlaceholder);
 
+  /* 回到顶部悬浮按钮：页面下滑后出现 */
+  function syncTopFab() {
+    var b = document.getElementById('topFab');
+    if (b) b.classList.toggle('show', window.scrollY > 220);
+  }
+  window.addEventListener('scroll', syncTopFab, { passive: true });
+
   function parseHash() {
     var h = location.hash.replace(/^#/, '') || '/board';
     var parts = h.split('/').filter(Boolean);
@@ -2210,6 +2217,7 @@
     syncIdentity();
     syncBack();
     syncHomePlaceholder();
+    syncTopFab();
   }
 
   function syncBack() {
@@ -2265,6 +2273,7 @@
     if (act === 'dartLogin') { quickLogin('#/home'); return; }
     if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
     if (act === 'aiAnalyze') { aiAnalyze(); return; }
+    if (act === 'scrollTop') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (act === 'aiSend') { var aiInp = document.getElementById('aiInput'); aiChat(aiInp ? aiInp.value : ''); return; }
     if (act === 'aiSug') { aiChat(el.getAttribute('data-q') || ''); return; }
     if (act === 'boardInd') {

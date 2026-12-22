@@ -1153,3 +1153,16 @@ body.menu-open .mobile-menu{display:block}
 /* 手机菜单文字：亮白（修正在首页浅色主题变量下文字发黑的问题） */
 .mobile-menu a,.mobile-menu button{color:#F4F7F6;font-weight:500}
 .mobile-menu a:active,.mobile-menu button:active{color:#ffffff;background:rgba(124,201,193,.14)}
+
+
+/* ================= 回到顶部悬浮按钮 ================= */
+.top-fab{display:none;position:fixed;right:22px;bottom:24px;z-index:79;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:52px;padding:5px 0 4px;border:1px solid rgba(124,201,193,.34);border-radius:4px;background:rgba(27,32,36,.86);color:#dceeed;font-size:11px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .2s ease,border-color .2s ease}
+.top-fab .top-fab-i{font-size:15px;line-height:1;color:#7cc9c1}
+.top-fab.show{display:flex}
+.top-fab:hover{border-color:rgba(124,201,193,.65);transform:translateY(-1px)}
+.top-fab:active{transform:translateY(0) scale(.97)}
+body.ai-page .top-fab{bottom:86px}
+@media(max-width:760px){
+  .top-fab{right:14px;bottom:18px;width:40px;height:48px;font-size:10px}
+  body.ai-page .top-fab{bottom:82px}
+}
