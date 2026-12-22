@@ -860,3 +860,12 @@ body.guest .auth-area{display:none!important}
 .hm.lamp-off .hm-focus-pool{opacity:0!important;animation:none}
 .hm-bar{left:34px;right:34px}
 .hm-foot{left:34px}
+
+
+/* ================= 卡牌纹样：三明治双线镂空 · 极淡金红 ================= */
+.hm-card-pat{position:absolute;left:0;right:0;top:34px;bottom:20px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}
+.hm-card-pat svg{width:100%;height:100%;display:block;opacity:.14;transition:opacity .45s ease}
+.hm-card > .hm-card-no,.hm-card > .hm-card-nm,.hm-card > .hm-card-ds{position:relative;z-index:1}
+.hm-card:hover .hm-card-pat svg{opacity:.19}
+.hm.is-spread .hm-card-pat svg{opacity:.19}
+.hm.is-detail .hm-card-pat svg{opacity:.06}
