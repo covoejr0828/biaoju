@@ -1529,7 +1529,7 @@
 
 
 
-  /* ---------------------------------------------------------- 首页：全灰极简 · 青亮细线推演台 */
+  /* ---------------------------------------------------------- 首页：全屏灰玻情报指挥台 */
   var heroRAF = 0;
   function heroSetOpen(v) {
     var stage = document.getElementById('heroStage'); if (!stage) return;
@@ -1540,21 +1540,106 @@
     var stage = document.getElementById('heroStage');
     if (!stage) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    var grid = stage.querySelector('.gz-grid'), f1 = stage.querySelector('.gz-fog.f1'), f2 = stage.querySelector('.gz-fog.f2');
-    var tx = 0, ty = 0, cx = 0, cy = 0;
+    var cvs = document.getElementById('gzCanvas');
+    if (!cvs || !cvs.getContext) return;
+    var ctx = cvs.getContext('2d');
+    var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var nodes = [], links = [], dust = [], flows = [], cx = 0, cy = 0, tx = 0, ty = 0;
+    var tt = 0, last = performance.now(), spd = 1;
+    function build() {
+      W = cvs.clientWidth; H = cvs.clientHeight;
+      cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      nodes = []; links = []; dust = []; flows = [];
+      var nn = Math.round(Math.max(14, Math.min(32, W * H / 42000)));
+      for (var i = 0; i < nn; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.5 + 1, ph: Math.random() * 6.28 });
+      for (var a = 0; a < nodes.length; a++) for (var b = a + 1; b < nodes.length; b++) {
+        var dx = nodes[a].x - nodes[b].x, dy = nodes[a].y - nodes[b].y;
+        if (dx * dx + dy * dy < 30000) links.push([a, b, Math.random() * 6.28]);
+      }
+      var nd = Math.round(Math.max(10, Math.min(26, W * H / 60000)));
+      for (var d = 0; d < nd; d++) dust.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + 0.6, vx: (Math.random() - 0.5) * 0.05, vy: -(Math.random() * 0.08 + 0.02), ph: Math.random() * 6.28 });
+      for (var f = 0; f < 6; f++) {
+        var side = f % 2, t = Math.random();
+        flows.push({ x0: side ? W * (0.1 + Math.random() * 0.2) : W * t, y0: side ? H * t : H * (0.06 + Math.random() * 0.2), ph: Math.random() * 6.28 });
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.save(); ctx.translate(cx * 5, cy * 4);
+      // 等高线
+      for (var k = 0; k < 9; k++) {
+        var y0 = H * (0.44 + k * 0.042), amp = 14 + k * 3;
+        ctx.beginPath();
+        for (var x = -10; x <= W + 10; x += 24) {
+          var y = y0 + Math.sin(x * 0.005 * (1 + k * 0.12) + tt * 0.00016 + k) * amp + Math.sin(x * 0.0023 - tt * 0.00009) * amp * 0.5;
+          if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(57,230,216,' + (0.035 + k * 0.004).toFixed(3) + ')';
+        ctx.lineWidth = 1; ctx.stroke();
+      }
+      // 雷达扫描 + 五维雷达轮廓
+      var rcx = W * 0.5, rcy = H * 0.45, R = Math.min(W, H) * 0.46;
+      ctx.strokeStyle = 'rgba(57,230,216,.045)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(rcx, rcy, R, 0, 6.283); ctx.stroke();
+      ctx.beginPath(); ctx.arc(rcx, rcy, R * 0.62, 0, 6.283); ctx.stroke();
+      var ang = tt * 0.00012;
+      if (ctx.createConicGradient) {
+        var g = ctx.createConicGradient(ang, rcx, rcy);
+        g.addColorStop(0, 'rgba(57,230,216,.075)'); g.addColorStop(0.09, 'rgba(57,230,216,0)'); g.addColorStop(1, 'rgba(57,230,216,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.arc(rcx, rcy, R, ang, ang + 0.62); ctx.closePath(); ctx.fill();
+      }
+      for (var ring = 0; ring < 4; ring++) {
+        ctx.beginPath();
+        for (var v = 0; v <= 5; v++) {
+          var a2 = -Math.PI / 2 + v * Math.PI * 2 / 5, rr = R * 0.17 * (ring + 1) * (ring === 3 ? 1 : 1);
+          var px = rcx + Math.cos(a2) * rr, py = rcy + Math.sin(a2) * rr;
+          if (v === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = 'rgba(57,230,216,.03)'; ctx.stroke();
+      }
+      // 节点网络
+      for (var l = 0; l < links.length; l++) {
+        var la = nodes[links[l][0]], lb = nodes[links[l][1]];
+        ctx.strokeStyle = 'rgba(57,230,216,' + (0.05 + 0.035 * Math.sin(tt * 0.0008 + links[l][2])).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(la.x, la.y); ctx.lineTo(lb.x, lb.y); ctx.stroke();
+      }
+      for (var n = 0; n < nodes.length; n++) {
+        var nd = nodes[n], al = 0.28 + 0.16 * Math.sin(tt * 0.0011 + nd.ph);
+        ctx.beginPath(); ctx.arc(nd.x, nd.y, nd.r, 0, 6.283);
+        ctx.fillStyle = 'rgba(57,230,216,' + al.toFixed(3) + ')'; ctx.fill();
+      }
+      // 数据流线
+      for (var f2 = 0; f2 < flows.length; f2++) {
+        var fl = flows[f2];
+        ctx.beginPath(); ctx.moveTo(fl.x0, fl.y0); ctx.quadraticCurveTo(W * 0.5 + (fl.x0 - W * 0.5) * 0.2, H * 0.42, rcx, rcy);
+        ctx.strokeStyle = 'rgba(57,230,216,.055)'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      // 稀疏微粒
+      for (var q = 0; q < dust.length; q++) {
+        var du = dust[q]; du.y += du.vy * spd; du.x += du.vx; if (du.y < 0) { du.y = H; du.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(du.x, du.y, du.r, 0, 6.283);
+        ctx.fillStyle = 'rgba(150,190,185,' + (0.1 + 0.08 * Math.sin(tt * 0.0016 + du.ph)).toFixed(3) + ')'; ctx.fill();
+      }
+      ctx.restore();
+    }
+    build();
+    window.addEventListener('resize', function () { if (!document.body.contains(stage)) return; build(); });
+    if (reduce) { draw(); return; }
     stage.addEventListener('pointermove', function (e) {
       var r = stage.getBoundingClientRect();
       tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
       ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
     });
     stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
-    function frame() {
+    function frame(now) {
       if (!document.body.contains(stage)) return;
+      var dt = Math.min(60, now - last); last = now;
+      var tgt = stage.classList.contains('open') ? 1.75 : 1;
+      spd += (tgt - spd) * 0.035;
+      tt += dt * spd;
       cx += (tx - cx) * 0.055; cy += (ty - cy) * 0.055;
-      if (grid) grid.style.transform = 'translate3d(' + (cx * 5).toFixed(2) + 'px,' + (cy * 4).toFixed(2) + 'px,0)';
-      if (f1) f1.style.transform = 'translate3d(' + (cx * -6).toFixed(2) + 'px,' + (cy * -5).toFixed(2) + 'px,0)';
-      if (f2) f2.style.transform = 'translate3d(' + (cx * 4).toFixed(2) + 'px,' + (cy * 3).toFixed(2) + 'px,0)';
+      draw();
       heroRAF = requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -1564,26 +1649,40 @@
   function renderHome() {
     var st = A.stats();
     var realN = (window.REAL_TENDERS || []).length;
+    var aw = (window.AWARD_DATA && window.AWARD_DATA.meta) || {};
+    var mods = [
+      { no: '01', en: 'BOARD', t: '情报看板', d: '今日摘要 · 高潜标段 · 三盏灯', href: '#/board', g: '<span class="gz-bars"><i style="--w:78%"></i><i style="--w:54%"></i><i style="--w:32%"></i></span>' },
+      { no: '02', en: 'SEARCH', t: '标讯检索', d: '四级区划穿透 · 关键词 · 排除词', href: '#/search', g: '<span class="gz-kpi"><b>' + n(st.total) + '</b><i>在库标讯</i></span>' },
+      { no: '03', en: 'RIVAL', t: '竞争画像', d: '对手网络 · 行为指纹 · 同场重叠', href: '#/company', g: '<span class="gz-radar"><svg viewBox="0 0 64 44"><polygon points="32,4 57,22 48,40 16,40 7,22" fill="none" stroke="rgba(57,230,216,.25)" stroke-width="1"/><polygon points="32,14 47,24 42,34 22,34 17,24" fill="rgba(57,230,216,.05)" stroke="rgba(57,230,216,.55)" stroke-width="1"/></svg></span>' },
+      { no: '04', en: 'CLAUSE', t: '条款审查', d: '条款抽取 · 规则 DSL · 原文证据', href: '#/clauses', g: '<span class="gz-kpi"><b>1,461</b><i>条条款</i></span>' },
+      { no: '05', en: 'AWARD', t: '中标结果', d: '中标候选人 · 报价 · 得分排名', href: '#/awards', g: '<span class="gz-kpi"><b>' + (aw.records || 69) + '</b><i>条公示</i></span>' }
+    ];
     html(
       '<div class="gz" id="heroStage">' +
-      '<div class="gz-bg"></div>' +
-      '<div class="gz-grid"></div>' +
-      '<div class="gz-fog f1"></div>' +
-      '<div class="gz-fog f2"></div>' +
-      '<button class="gz-hint" id="heroHint" type="button" data-act="openCurtain">轻点两侧幕帘 · 展开推演台</button>' +
-      '<div class="gz-curtain l" data-act="openCurtain" aria-hidden="true"></div>' +
-      '<div class="gz-curtain r" data-act="openCurtain" aria-hidden="true"></div>' +
-      '<section class="gz-stage" id="heroScroll" aria-hidden="true">' +
-      '<div class="gz-frame">' +
-      '<div class="gz-tag gz-item" style="--i:0">推演台 · 选择入口</div>' +
-      '<h1 class="gz-title gz-item" style="--i:1">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
-      '<p class="gz-sub gz-item" style="--i:2">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</p>' +
-      '<div class="gz-search gz-item" style="--i:3"><input id="homeSearch" class="gz-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词，例如：食堂、智慧化、道路" /><button class="gz-btn" data-act="homeSearch">搜索</button></div>' +
-      '<div class="gz-links gz-item" style="--i:4"><a href="#/board">情报看板</a><a href="#/search">标讯检索</a><a href="#/company">竞争画像</a><a href="#/clauses">条款审查</a><a href="#/awards">中标结果</a></div>' +
-      '<div class="gz-stats gz-item" style="--i:5"><span class="gz-lead">演示数据集 · 原型演示口径</span><span>在库标讯 <b>' + n(st.total) + '</b> 条</span><span class="k">真实抓取 <b>' + n(realN) + '</b> 条</span><span>平台来源 <b>' + st.sources + '</b> 个</span><span>区划节点 <b>' + n(st.regions) + '</b> 个</span></div>' +
-      '<button class="gz-close gz-item" data-act="closeCurtain" style="--i:6">收合</button>' +
+      '<canvas id="gzCanvas" class="gz-canvas" aria-hidden="true"></canvas>' +
+      '<div class="gz-veil"></div>' +
+      '<div class="gz-fog f1"></div><div class="gz-fog f2"></div>' +
+      '<div class="gz-core" id="heroScroll" aria-hidden="true">' +
+      '<div class="gz-head">' +
+      '<div class="gz-kicker"><span class="gz-dot"></span>标局 · 招投标情报推演系统<span class="gz-kicker-en">SIMULATION CONSOLE</span></div>' +
+      '<h1 class="gz-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
+      '<p class="gz-sub">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</p>' +
+      '<div class="gz-search-wrap"><div class="gz-search"><input id="homeSearch" class="gz-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词，例如：食堂、智慧化、道路" /><button class="gz-btn" data-act="homeSearch">搜索</button></div></div>' +
       '</div>' +
-      '</section>' +
+      '<section class="gz-mods">' + mods.map(function (m, i) {
+        return '<a class="gz-mod gz-item" style="--i:' + (i + 3) + '" href="' + m.href + '">' +
+          '<span class="gz-mod-top"><span class="gz-mod-no">' + m.no + ' / ' + m.en + '</span><span class="gz-mod-st"><i></i>LIVE</span></span>' +
+          '<span class="gz-mod-name">' + m.t + '</span>' +
+          '<span class="gz-mod-desc">' + m.d + '</span>' +
+          '<span class="gz-mod-gfx">' + m.g + '</span>' +
+          '</a>';
+      }).join('') + '</section>' +
+      '<div class="gz-telemetry gz-item" style="--i:8"><span class="gz-lead">演示数据集 · 原型演示口径</span><span>在库标讯 <b>' + n(st.total) + '</b> 条</span><span class="k">真实抓取 <b>' + n(realN) + '</b> 条</span><span>平台来源 <b>' + st.sources + '</b> 个</span><span>区划节点 <b>' + n(st.regions) + '</b> 个</span></div>' +
+      '</div>' +
+      '<button class="gz-hint" id="heroHint" type="button" data-act="openCurtain">轻点玻璃幕 · 展开推演台</button>' +
+      '<div class="gz-curtain l" data-act="openCurtain" aria-hidden="true"><i class="gz-scan"></i><i class="gz-cross"></i></div>' +
+      '<div class="gz-curtain r" data-act="openCurtain" aria-hidden="true"><i class="gz-scan"></i><i class="gz-cross"></i></div>' +
+      '<button class="gz-collapse" type="button" data-act="closeCurtain">收合玻璃幕</button>' +
       '<div class="gz-foot">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>' +
       '</div>'
     );
