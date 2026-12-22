@@ -18,6 +18,7 @@
 | `assets/logo.svg` / `logo-512.png` | 标局品牌图标「B·标心」左侧竖干置顶版（v10，几何同 v6）：左侧 13×88 圆头竖胶囊置顶 + 上/下圆盘 + 两枚菱形字腔（矢量 / 512 位图） | 图片 |
 | `assets/logo-v9.svg` / `logo-v8.svg` / `logo-v7.svg` / `logo-v6.svg` / `logo-v5.svg` / `logo-v4.svg` / `logo-letter.svg` / `logo-target.svg` / `logo-dark.svg` | 前序版本：右竖干（v9）/ 切边无竖干（v8）/ 中缝留白（v7）/ 竖干置顶（v6）/ 半幅竖干（v5）/ 全宽竖干（v4）/ 字标版（v3）/ 金印靶心（v2）/ 墨底金靶（v1），保留备选 | 图片 |
 | `assets/favicon.ico` / `favicon.png` | 站点图标（B·标心 左侧竖干置顶版 v10，由 `make-favicon.py` 生成） | 图片 |
+| `assets/fengshui-bg-1920.jpg` / `fengshui-bg-2560.jpg` / `fengshui-bg-2560.png` | 新中式风水招财网站背景（招财进宝 · 山水聚宝盆）；详见 `docs/FENGSHUI_BG.md` | 背景图 |
 | `dist/标局.html` | 单文件离线版（内联 CSS/JS/数据/图标） | 产物 |
 
 ## 二、数据与证据文件
@@ -34,6 +35,8 @@
 | `docs/AMOUNT_CLASSIFICATION.md` | 金额分类口径、断点法规依据、分布与限制 |
 | `docs/BRAND_ICON.md` | B·标心 左侧竖干置顶版（v10）图标方案、几何颜色、文件与使用约定 |
 | `shots/brand-icon-preview.png` | B·标心 左侧竖干置顶版标识预览板（含 v9→v10 对比） |
+| `shots/fengshui-bg-preview.png` / `fengshui-bg-demo.png` | 招财风水背景 1280 预览 / 网站文字叠加排版演示 |
+| `docs/FENGSHUI_BG.md` | 招财风水背景图说明、寓意与网站使用建议 |
 | `shots/amount_class_*.png` | 金额分类页面截图（看板 / 检索 / 详情 / 详情·未载明） |
 | `docs/*.md` | 阶段 0 文档（本目录） |
 | `shots/*.png` | 关键页面截图（本地） |

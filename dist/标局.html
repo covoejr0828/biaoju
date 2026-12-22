@@ -5959,9 +5959,9 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       var pts = samplePoints(SLOGANS[idx]);
       for (var k = 0; k < pts.length; k++) {
         var p = particles[k];
-        if (!p) p = particles[k] = { x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, s: Math.random() * 1.1 + 1.1, c: Math.random() < 0.25 ? '#ffffff' : '#e6c88a' };
+        if (!p) p = particles[k] = { x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, s: Math.random() * 0.8 + 0.55, c: Math.random() < 0.25 ? '#ffffff' : '#e6c88a' };
         p.tx = pts[k][0]; p.ty = pts[k][1]; p.active = true;
-        p.vx += (Math.random() - 0.5) * 5; p.vy += (Math.random() - 0.5) * 5;
+        p.vx += (Math.random() - 0.5) * 3; p.vy += (Math.random() - 0.5) * 3;
       }
       for (var k2 = pts.length; k2 < particles.length; k2++) { particles[k2].active = false; }
       lastSwitch = performance.now();
@@ -5977,7 +5977,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
     }
     function frame(ts) {
       if (!document.body.contains(canvas)) return;
-      if (ts - lastSwitch > 5200) setText(idx + 1);
+      if (ts - lastSwitch > 8000) setText(idx + 1);
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < stars.length; i++) {
         var st = stars[i]; st.p += 0.02; st.y += st.v * 0.15; if (st.y > H) st.y = 0;
@@ -5985,10 +5985,10 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       }
       for (var j = 0; j < particles.length; j++) {
         var p = particles[j]; if (!p.active) continue;
-        p.vx += (p.tx - p.x) * 0.022; p.vy += (p.ty - p.y) * 0.022;
+        p.vx += (p.tx - p.x) * 0.011; p.vy += (p.ty - p.y) * 0.011;
         var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
         if (md < 90 && md > 0.1) { p.vx += mx / md * 2.2; p.vy += my / md * 2.2; }
-        p.vx *= 0.86; p.vy *= 0.86; p.x += p.vx; p.y += p.vy;
+        p.vx *= 0.9; p.vy *= 0.9; p.x += p.vx; p.y += p.vy;
         ctx.globalAlpha = 0.72 + 0.28 * Math.sin((ts || 0) * 0.003 + j);
         ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s);
       }
