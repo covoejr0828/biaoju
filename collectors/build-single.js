@@ -17,6 +17,12 @@ html = html.replace(/<link rel="stylesheet" href="([^"]+)" \/>/g, (m, href) => {
   return '<style>\n' + css + '\n</style>';
 });
 
+// 1.5) 首页青绿山水背景图 → 内联为 data URI（单文件可离线查看）
+if (html.indexOf('url(qinglv-hero.webp)') >= 0) {
+  const heroB64 = 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'assets/qinglv-hero.webp')).toString('base64');
+  html = html.replace(/url\((['"]?)qinglv-hero\.webp\1\)/g, () => 'url(' + heroB64 + ')');
+}
+
 // 2) 内联 JS（保持顺序）
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
   const js = read(src.split('?')[0]);
