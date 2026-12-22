@@ -1551,8 +1551,8 @@
       if (w > maxW) { size = Math.floor(size * maxW / w); octx.font = font(size); }
       octx.fillText(text, W / 2, Math.round(H * 0.40));
       var img = octx.getImageData(0, 0, W, H).data; var pts = [];
-      for (var y = 0; y < H; y += 3) for (var x = 0; x < W; x += 3) { if (img[(y * W + x) * 4 + 3] > 140) pts.push([x, y]); }
-      if (pts.length > 4600) { var step = pts.length / 4600, out = []; for (var i = 0; i < 4600; i++) out.push(pts[Math.floor(i * step)]); return out; }
+      for (var y = 0; y < H; y += 2) for (var x = 0; x < W; x += 2) { if (img[(y * W + x) * 4 + 3] > 140) pts.push([x, y]); }
+      if (pts.length > 9000) { var step = pts.length / 9000, out = []; for (var i = 0; i < 9000; i++) out.push(pts[Math.floor(i * step)]); return out; }
       return pts;
     }
     function setText(i) {
@@ -1575,7 +1575,7 @@
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = []; var ns = Math.round(W * H / 14000);
+      stars = []; var ns = Math.round(W * H / 9000);
       for (var i = 0; i < ns; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + 0.3, a: Math.random() * 0.6 + 0.15, p: Math.random() * 6.28, v: Math.random() * 0.4 + 0.05 });
       particles = []; setText(idx);
     }
