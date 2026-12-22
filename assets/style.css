@@ -912,3 +912,28 @@ body.guest .auth-area{display:none!important}
 @media(max-width:760px){.hm-news-head{align-items:flex-start}.hm-nw-time{flex-basis:40px}.hm-nw-dot{display:none}.hm-nw{padding:12px 2px}.hm-news-panel{padding:4px 12px;max-height:420px}.hm-nw-meta em{margin-left:0}}
 
 .hm.hm-authed .hm-inner{margin:0 auto}
+
+
+/* ================= 标讯检索：筛选条件置顶横排 ================= */
+.filters-top{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:16px;overflow:hidden;box-shadow:0 1px 0 rgba(31,46,58,.03)}
+.ft-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid var(--line-2);background:#FAFBFA}
+.ft-head strong{font-size:13px;letter-spacing:.06em;color:var(--ink)}
+.ft-picked{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted);flex:1;min-width:0}
+.ft-picked-lbl{white-space:nowrap}
+.ft-pick{display:inline-flex;align-items:center;gap:5px;padding:2px 6px 2px 8px;border:1px solid #E3C7A0;border-radius:3px;color:#96602E;background:#FBF3E5;font-size:12px;line-height:1.5}
+.ft-pick button{border:0;background:none;color:#96602E;cursor:pointer;font-size:12px;padding:0 2px;line-height:1}
+.ft-pick button:hover{color:#C4472D}
+.ft-none{color:var(--muted-2)}
+.ft-clear{margin-left:auto;font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;padding:2px 4px}
+.ft-clear:hover{color:#C4472D}
+.ft-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;padding:9px 16px;border-bottom:1px dashed var(--line-2)}
+.ft-row:last-child{border-bottom:0}
+.ft-label{font-size:12.5px;font-weight:600;color:var(--ink-2);padding-top:5px;letter-spacing:.02em}
+.ft-label span{display:block;font-size:10.5px;font-weight:400;color:var(--muted-2);letter-spacing:0;margin-top:2px}
+.ft-opts{min-width:0}
+.ft-opts .chips{gap:6px}
+.filters-top .tree{max-height:132px;overflow-y:auto;border:1px solid var(--line-2);border-radius:6px;padding:4px 8px;background:#FAFBFA}
+.ft-kw{display:flex;gap:8px;flex-wrap:wrap}
+.ft-kw .input{flex:1 1 240px;min-width:0}
+.search-results{min-width:0}
+@media(max-width:760px){.ft-row{grid-template-columns:1fr;gap:4px;padding:8px 12px}.ft-label{padding-top:0}.ft-head{padding:8px 12px}.filters-top .tree{max-height:160px}}

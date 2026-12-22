@@ -571,6 +571,13 @@
     var amtChips = [['all', '不限']].concat(AMT.classes.map(function (x) {
       return [x.key, x.code + ' ' + x.name + ' ' + x.range];
     }), [[AMT.missing.key, '未载明']]);
+    var picked = [];
+    S.inds.forEach(function (ind) { picked.push('<span class="ft-pick">' + esc(ind) + '<button type="button" data-act="ind" data-ind="' + esc(ind) + '" aria-label="移除">✕</button></span>'); });
+    if (S.time !== 'all') picked.push('<span class="ft-pick">' + ({ '7': '近 7 天', '30': '近 30 天', '90': '近 90 天' }[S.time] || S.time) + '<button type="button" data-act="time" data-v="all" aria-label="移除">✕</button></span>');
+    if (S.amt !== 'all') { var am = amtChips.filter(function (x) { return x[0] === S.amt; })[0]; picked.push('<span class="ft-pick">' + esc(am ? am[1] : S.amt) + '<button type="button" data-act="amt" data-v="all" aria-label="移除">✕</button></span>'); }
+    if (S.status !== 'all') picked.push('<span class="ft-pick">' + (S.status === 'open' ? '未开标' : '已开标') + '<button type="button" data-act="status" data-v="all" aria-label="移除">✕</button></span>');
+    if (S.q) picked.push('<span class="ft-pick">关键词：' + esc(S.q) + '<button type="button" data-act="clearQ" aria-label="移除">✕</button></span>');
+    if (S.excl) picked.push('<span class="ft-pick">排除：' + esc(S.excl) + '<button type="button" data-act="clearExcl" aria-label="移除">✕</button></span>');
     setPageSources(list);
     html(
       '<div class="page-head"><div>' +
@@ -578,43 +585,45 @@
       '<p class="page-desc">省 → 市 → 区县 → 乡镇街道逐级锁定，覆盖 31 个省级行政区 · 支持行业矩阵、数据来源与负向排除</p></div>' +
       '<div class="page-head-right"><span class="tag tag-ink">当前身份 ' + esc(DB.companyById[S.companyId].short) + '</span></div></div>' +
 
-      '<div class="search-layout">' +
-      '<aside class="filter-panel">' +
-      '<div class="filter-head"><strong>筛选条件</strong><button data-act="clearFilters">清空</button></div>' +
-      '<div class="filter-body">' +
-      '<div class="filter-group"><div class="fg-title">所在区域 <span>可逐级下钻</span></div>' +
-      '<div class="tree" id="tree">' + treeHTML('R0', 0) + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">所属行业' +
-      '<button class="fg-reset" data-act="resetInd">重置</button></div>' +
-      '<div class="chips">' + baseInds.map(function (ind) {
+      '<section class="filters-top">' +
+      '<div class="ft-head"><strong>筛选条件</strong>' +
+      '<div class="ft-picked"><span class="ft-picked-lbl">您选择了：</span>' + (picked.length ? picked.join('') : '<span class="ft-none">未选择条件</span>') + '</div>' +
+      '<button class="ft-clear" type="button" data-act="clearFilters">清空</button></div>' +
+
+      '<div class="ft-row"><div class="ft-label">所在区域<span>可逐级下钻</span></div><div class="ft-opts">' +
+      '<div class="tree" id="tree">' + treeHTML('R0', 0) + '</div></div></div>' +
+
+      '<div class="ft-row"><div class="ft-label">所属行业</div><div class="ft-opts"><div class="chips">' +
+      baseInds.map(function (ind) {
         return '<button class="chip ' + (S.inds.indexOf(ind) >= 0 ? 'on' : '') + '" data-act="ind" data-ind="' + ind + '">' + ind + '</button>';
       }).join('') +
       (S.moreOpen ? (DB.extraIndustries || []).map(function (ind) {
         return '<button class="chip ' + (S.inds.indexOf(ind) >= 0 ? 'on' : '') + '" data-act="ind" data-ind="' + ind + '">' + ind + '</button>';
       }).join('') : '') +
-      '<button class="chip chip-more" data-act="moreInd">' + (S.moreOpen ? '收起 ▴' : '展开 ▾') + '</button>' +
-      '</div></div>' +
+      '<button class="chip chip-more" data-act="moreInd">' + (S.moreOpen ? '收起 ▴' : '展开 ▾') + '</button></div></div></div>' +
 
-      '<div class="filter-group"><div class="fg-title">关键词</div>' +
+      '<div class="ft-row"><div class="ft-label">关键词</div><div class="ft-opts"><div class="ft-kw">' +
       '<input class="input" id="qInput" placeholder="项目名称 / 采购人 / 编号" value="' + esc(S.q) + '">' +
-      '<div class="fg-title" style="margin:10px 0 6px">排除词</div>' +
-      '<input class="input" id="exclInput" placeholder="如：物业、食堂，命中即剔除" value="' + esc(S.excl) + '">' +
-      '</div>' +
-      '<div class="filter-group"><div class="fg-title">发布时间</div><div class="chips">' +
+      '<input class="input" id="exclInput" placeholder="排除词：如 物业、食堂，命中即剔除" value="' + esc(S.excl) + '">' +
+      '</div></div></div>' +
+
+      '<div class="ft-row"><div class="ft-label">发布时间</div><div class="ft-opts"><div class="chips">' +
       [['all', '不限'], ['7', '近 7 天'], ['30', '近 30 天'], ['90', '近 90 天']].map(function (t) {
         return '<button class="chip ' + (S.time === t[0] ? 'on' : '') + '" data-act="time" data-v="' + t[0] + '">' + t[1] + '</button>';
-      }).join('') + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">金额分类 <span>预算 · 含下限不含上限</span></div><div class="chips">' +
+      }).join('') + '</div></div></div>' +
+
+      '<div class="ft-row"><div class="ft-label">金额分类<span>预算 · 含下限不含上限</span></div><div class="ft-opts"><div class="chips">' +
       amtChips.map(function (t) {
         return '<button class="chip ' + (S.amt === t[0] ? 'on' : '') + '" data-act="amt" data-v="' + t[0] + '">' + esc(t[1]) + '</button>';
-      }).join('') + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">标段状态</div><div class="chips">' +
+      }).join('') + '</div></div></div>' +
+
+      '<div class="ft-row"><div class="ft-label">标段状态</div><div class="ft-opts"><div class="chips">' +
       [['all', '全部'], ['open', '未开标'], ['closed', '已开标']].map(function (t) {
         return '<button class="chip ' + (S.status === t[0] ? 'on' : '') + '" data-act="status" data-v="' + t[0] + '">' + t[1] + '</button>';
-      }).join('') + '</div></div>' +
-      '</div></aside>' +
+      }).join('') + '</div></div></div>' +
+      '</section>' +
 
-      '<section>' +
+      '<div class="search-results">' +
       '<div class="result-bar">' +
       '<div class="result-count" id="resultCount"></div>' +
       '<div class="result-tools">' +
@@ -624,7 +633,7 @@
       '</div></div>' +
       '<div id="amtOverview">' + amountOverview(baseList) + '</div>' +
       '<div id="resultList">' + listHTML(list) + '</div>' +
-      '</section></div>'
+      '</div>'
     );
     updateResultCount(list.length);
   }
@@ -2088,6 +2097,8 @@
       renderSearch();
       return;
     }
+    if (act === 'clearQ') { S.q = ''; renderSearch(); return; }
+    if (act === 'clearExcl') { S.excl = ''; renderSearch(); return; }
     if (act === 'clearFilters') {
       S.regionId = null; S.inds = []; S.sources = []; S.q = ''; S.excl = ''; S.time = 'all'; S.amt = 'all'; S.status = 'all';
       renderSearch();
