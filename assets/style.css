@@ -869,3 +869,46 @@ body.guest .auth-area{display:none!important}
 .hm-card:hover .hm-card-pat svg{opacity:.19}
 .hm.is-spread .hm-card-pat svg{opacity:.19}
 .hm.is-detail .hm-card-pat svg{opacity:.06}
+
+
+/* ================= 登录后首页：今日讯息 · 商机快讯 ================= */
+.hm.hm-authed{display:block;height:auto;overflow:visible;padding:26px 0 46px}
+.hm.hm-authed .hm-foot{position:static;text-align:center;margin-top:22px;left:auto;bottom:auto}
+.hm-news{width:100%;max-width:1120px;margin:26px auto 0;text-align:left}
+.hm-news-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px;padding:0 2px}
+.hm-news-ht{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hm-news-title{font-family:var(--serif);font-size:21px;letter-spacing:.06em;margin:0;color:#E6EAEA;font-weight:700}
+.hm-news-tag{font-size:10.5px;color:#8b969a;border:1px solid rgba(255,255,255,.12);border-radius:2px;padding:2px 7px;letter-spacing:.04em}
+.hm-news-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hm-news-filter{font-size:12px;color:#9AA5A8;border:1px solid transparent;border-radius:2px;padding:4px 11px;background:none;cursor:pointer;transition:color .18s ease,border-color .18s ease,background .18s ease}
+.hm-news-filter:hover{color:#E6EAEA;border-color:rgba(255,255,255,.12)}
+.hm-news-filter.on{color:#d8ece9;border-color:rgba(124,201,193,.4);background:rgba(124,201,193,.06)}
+.hm-news-refresh{font-size:11.5px;color:#8b969a;border:1px solid rgba(255,255,255,.12);border-radius:2px;padding:5px 11px;background:none;cursor:pointer;margin-left:6px;transition:color .18s ease,border-color .18s ease}
+.hm-news-refresh:hover{color:#E6EAEA;border-color:rgba(255,255,255,.24)}
+.hm-news-panel{background:linear-gradient(170deg,rgba(54,60,65,.42),rgba(32,36,40,.46));border:1px solid rgba(255,255,255,.1);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-height:406px;overflow-y:auto;padding:4px 20px}
+.hm-news-list{list-style:none;margin:0;padding:0;transition:opacity .25s ease,transform .25s ease}
+.hm-news-panel.refreshing .hm-news-list{opacity:.3;transform:translateY(4px)}
+.hm-nw{position:relative;display:flex;gap:14px;padding:14px 4px 13px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer;transition:background .18s ease,box-shadow .18s ease}
+.hm-nw:last-child{border-bottom:0}
+.hm-nw:hover{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);border-radius:4px}
+.hm-nw:hover .hm-nw-title{color:#fff}
+.hm-nw-time{flex:0 0 48px;font-family:var(--mono);font-size:11.5px;color:#8b969a;padding-top:1px;text-align:right;font-variant-numeric:tabular-nums}
+.hm-nw-dot{flex:0 0 9px;position:relative}
+.hm-nw-dot::before{content:"";position:absolute;left:50%;top:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#8b969a}
+.hm-nw-dot::after{content:"";position:absolute;left:50%;top:15px;bottom:-14px;width:1px;margin-left:-0.5px;background:rgba(255,255,255,.09)}
+.hm-nw:last-child .hm-nw-dot::after{display:none}
+.hm-nw-body{flex:1;min-width:0}
+.hm-nw-top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.hm-nw-type{flex:0 0 auto;font-size:10.5px;padding:1px 6px;border-radius:2px;border:1px solid rgba(255,255,255,.16);color:#a9b6b6;letter-spacing:.04em}
+.hm-nw.warn .hm-nw-type{color:#c9a08f;border-color:rgba(150,80,64,.55);background:rgba(150,80,64,.08)}
+.hm-nw.win .hm-nw-type{color:#c9b287;border-color:rgba(168,134,90,.5);background:rgba(168,134,90,.07)}
+.hm-nw-title{font-size:14px;font-weight:700;color:#E6EAEA;letter-spacing:.01em;line-height:1.5}
+.hm-nw-sum{margin:5px 0 7px;font-size:12px;line-height:1.75;color:#9AA5A8}
+.hm-nw-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#8b969a}
+.hm-nw-meta span{padding:1px 7px;border:1px solid rgba(255,255,255,.08);border-radius:2px;background:rgba(255,255,255,.02)}
+.hm-nw-meta em{margin-left:auto;font-style:normal;color:rgba(124,201,193,.75);font-size:11px}
+.hm-news-note{font-size:10.5px;color:#6f7a7d;margin-top:8px;letter-spacing:.02em}
+.hm-nw-empty{padding:30px 10px;color:#8b969a;font-size:12px}
+@media(max-width:760px){.hm-news-head{align-items:flex-start}.hm-nw-time{flex-basis:40px}.hm-nw-dot{display:none}.hm-nw{padding:12px 2px}.hm-news-panel{padding:4px 12px;max-height:420px}.hm-nw-meta em{margin-left:0}}
+
+.hm.hm-authed .hm-inner{margin:0 auto}

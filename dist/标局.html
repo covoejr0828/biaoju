@@ -880,6 +880,49 @@ body.guest .auth-area{display:none!important}
 .hm.is-spread .hm-card-pat svg{opacity:.19}
 .hm.is-detail .hm-card-pat svg{opacity:.06}
 
+
+/* ================= 登录后首页：今日讯息 · 商机快讯 ================= */
+.hm.hm-authed{display:block;height:auto;overflow:visible;padding:26px 0 46px}
+.hm.hm-authed .hm-foot{position:static;text-align:center;margin-top:22px;left:auto;bottom:auto}
+.hm-news{width:100%;max-width:1120px;margin:26px auto 0;text-align:left}
+.hm-news-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px;padding:0 2px}
+.hm-news-ht{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hm-news-title{font-family:var(--serif);font-size:21px;letter-spacing:.06em;margin:0;color:#E6EAEA;font-weight:700}
+.hm-news-tag{font-size:10.5px;color:#8b969a;border:1px solid rgba(255,255,255,.12);border-radius:2px;padding:2px 7px;letter-spacing:.04em}
+.hm-news-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hm-news-filter{font-size:12px;color:#9AA5A8;border:1px solid transparent;border-radius:2px;padding:4px 11px;background:none;cursor:pointer;transition:color .18s ease,border-color .18s ease,background .18s ease}
+.hm-news-filter:hover{color:#E6EAEA;border-color:rgba(255,255,255,.12)}
+.hm-news-filter.on{color:#d8ece9;border-color:rgba(124,201,193,.4);background:rgba(124,201,193,.06)}
+.hm-news-refresh{font-size:11.5px;color:#8b969a;border:1px solid rgba(255,255,255,.12);border-radius:2px;padding:5px 11px;background:none;cursor:pointer;margin-left:6px;transition:color .18s ease,border-color .18s ease}
+.hm-news-refresh:hover{color:#E6EAEA;border-color:rgba(255,255,255,.24)}
+.hm-news-panel{background:linear-gradient(170deg,rgba(54,60,65,.42),rgba(32,36,40,.46));border:1px solid rgba(255,255,255,.1);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-height:406px;overflow-y:auto;padding:4px 20px}
+.hm-news-list{list-style:none;margin:0;padding:0;transition:opacity .25s ease,transform .25s ease}
+.hm-news-panel.refreshing .hm-news-list{opacity:.3;transform:translateY(4px)}
+.hm-nw{position:relative;display:flex;gap:14px;padding:14px 4px 13px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer;transition:background .18s ease,box-shadow .18s ease}
+.hm-nw:last-child{border-bottom:0}
+.hm-nw:hover{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);border-radius:4px}
+.hm-nw:hover .hm-nw-title{color:#fff}
+.hm-nw-time{flex:0 0 48px;font-family:var(--mono);font-size:11.5px;color:#8b969a;padding-top:1px;text-align:right;font-variant-numeric:tabular-nums}
+.hm-nw-dot{flex:0 0 9px;position:relative}
+.hm-nw-dot::before{content:"";position:absolute;left:50%;top:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#8b969a}
+.hm-nw-dot::after{content:"";position:absolute;left:50%;top:15px;bottom:-14px;width:1px;margin-left:-0.5px;background:rgba(255,255,255,.09)}
+.hm-nw:last-child .hm-nw-dot::after{display:none}
+.hm-nw-body{flex:1;min-width:0}
+.hm-nw-top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.hm-nw-type{flex:0 0 auto;font-size:10.5px;padding:1px 6px;border-radius:2px;border:1px solid rgba(255,255,255,.16);color:#a9b6b6;letter-spacing:.04em}
+.hm-nw.warn .hm-nw-type{color:#c9a08f;border-color:rgba(150,80,64,.55);background:rgba(150,80,64,.08)}
+.hm-nw.win .hm-nw-type{color:#c9b287;border-color:rgba(168,134,90,.5);background:rgba(168,134,90,.07)}
+.hm-nw-title{font-size:14px;font-weight:700;color:#E6EAEA;letter-spacing:.01em;line-height:1.5}
+.hm-nw-sum{margin:5px 0 7px;font-size:12px;line-height:1.75;color:#9AA5A8}
+.hm-nw-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#8b969a}
+.hm-nw-meta span{padding:1px 7px;border:1px solid rgba(255,255,255,.08);border-radius:2px;background:rgba(255,255,255,.02)}
+.hm-nw-meta em{margin-left:auto;font-style:normal;color:rgba(124,201,193,.75);font-size:11px}
+.hm-news-note{font-size:10.5px;color:#6f7a7d;margin-top:8px;letter-spacing:.02em}
+.hm-nw-empty{padding:30px 10px;color:#8b969a;font-size:12px}
+@media(max-width:760px){.hm-news-head{align-items:flex-start}.hm-nw-time{flex-basis:40px}.hm-nw-dot{display:none}.hm-nw{padding:12px 2px}.hm-news-panel{padding:4px 12px;max-height:420px}.hm-nw-meta em{margin-left:0}}
+
+.hm.hm-authed .hm-inner{margin:0 auto}
+
 </style>
 </head>
 <body>
@@ -6679,6 +6722,41 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
     hmPatSvg(4, '<path d="M34 104 C48 100 68 98 84 100 C84 82 92 70 100 70 C108 70 116 82 116 100 C132 98 152 100 166 104 C174 114 154 142 100 142 C46 142 26 114 34 104 Z"/><path d="M84 100 C84 84 92 70 100 70 C108 70 116 84 116 100"/><path d="M58 116 C72 126 128 126 142 116"/>')
   ];
 
+  /* ---------------------------------------------------------- 今日讯息 · 商机快讯（演示） */
+  var HM_NEWS = [
+    { time: '18:54', type: '商机', title: '某市机关食堂食材配送采购项目招标公告', sum: '广东·肇庆 · 预算约 303 万元 · 12 月 29 日开标；面向中小企业，接受联合体投标。', tags: ['预算 303 万', '广东·肇庆', '剩 7 天开标'], href: '#/search', q: '食堂' },
+    { time: '18:12', type: '预警', title: '某县营养餐采购：近 3 年 83% 合同额绑定单一供应商', sum: '该采购方近三年合同高度集中于 1 家供应商，同场竞争度偏低；建议先核实履约条件与报价空间，再决定是否投入。', tags: ['采购集中度 83%', '单一供应商', '建议谨慎'], href: '#/board' },
+    { time: '17:40', type: '预警', title: '同场对手速览：您与华建建设近两年同场 8 次', sum: '对手近 6 次中标平均下浮率约 4.2%；同场 8 次中您胜出 3 次。本标段可参考报价区间 下浮 3%–5%。', tags: ['同场 8 次', '下浮率中枢 4.2%', '报价区间 3%–5%'], href: '#/company' },
+    { time: '16:28', type: '中标', title: '端州区雨污分流及内涝综合治理工程（施工）中标候选人公示', sum: '第一中标候选人：中铁广州工程局集团有限公司等联合体，投标报价 243,244,719.61 元；共 3 家候选人，公示期 3 日。', tags: ['中标候选人公示', '报价 2.43 亿', '广东·肇庆'], href: '#/awards' },
+    { time: '15:05', type: '政策', title: '条款抽取：近 30 份招标文件中「联合体投标」出现 355 次', sum: '高频条款集中在资质、联合体、财务与否决项；建议用条款审查逐条核对页码与原文，先过资格自查。', tags: ['条款 1,461 条', '规则 DSL', '原文证据'], href: '#/clauses' },
+    { time: '13:22', type: '商机', title: '某市 2026 年度老旧小区改造（EPC）设计施工总承包', sum: '浙江·杭州 · 预算约 1,850 万元 · 12 月 30 日截止；要求建筑工程施工总承包二级及以上。', tags: ['预算 1,850 万', '浙江·杭州', '剩 8 天截止'], href: '#/search', q: '老旧小区' },
+    { time: '11:10', type: '预警', title: '某县高标准农田项目：资格条件检出 6 条否决项', sum: '否决项涉及业绩、人员社保与联合体限制，缺一项即废标；建议先做条款审查再做报价测算。', tags: ['否决项 6 条', '业绩 / 社保 / 联合体', '资格自查'], href: '#/clauses' },
+    { time: '09:30', type: '商机', title: '某区智慧化校园安防设备采购：5 个分包，面向中小企业预留', sum: '广东·广州 · 预算约 420 万元 · 12 月 26 日截止；其中 2 个分包专门面向中小企业。', tags: ['预算 420 万', '广东·广州', '剩 4 天截止'], href: '#/search', q: '智慧化' }
+  ];
+  var HM_NEWS_FILTERS = ['全部', '商机', '预警', '中标', '政策'];
+  function hmNewsListHTML() {
+    var f = S.hmNewsFilter || '全部';
+    var html = HM_NEWS.map(function (it, i) {
+      if (f !== '全部' && it.type !== f) return '';
+      var cls = it.type === '预警' ? ' warn' : (it.type === '中标' ? ' win' : '');
+      return '<li class="hm-nw' + cls + '" data-act="newsGo" data-i="' + i + '" tabindex="0">' +
+        '<span class="hm-nw-time">' + it.time + '</span><span class="hm-nw-dot"></span>' +
+        '<div class="hm-nw-body"><div class="hm-nw-top"><span class="hm-nw-type">' + it.type + '</span><span class="hm-nw-title">' + esc(it.title) + '</span></div>' +
+        '<p class="hm-nw-sum">' + esc(it.sum) + '</p>' +
+        '<div class="hm-nw-meta">' + it.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '<em>查看详情 →</em></div></div></li>';
+    }).join('');
+    return html || '<li class="hm-nw-empty">该分类暂无快讯</li>';
+  }
+  function hmNewsHTML() {
+    var cur = S.hmNewsFilter || '全部';
+    return '<section class="hm-news" id="hmNews">' +
+      '<div class="hm-news-head"><div class="hm-news-ht"><h2 class="hm-news-title">今日讯息 · 商机快讯</h2><span class="hm-news-tag">演示数据集 · 原型演示口径</span></div>' +
+      '<div class="hm-news-tools">' + HM_NEWS_FILTERS.map(function (f) { return '<button type="button" class="hm-news-filter' + (f === cur ? ' on' : '') + '" data-act="newsFilter" data-v="' + f + '">' + f + '</button>'; }).join('') +
+      '<button type="button" class="hm-news-refresh" data-act="newsRefresh">刷新快讯</button></div></div>' +
+      '<div class="hm-news-panel"><ul class="hm-news-list" id="hmNewsList">' + hmNewsListHTML() + '</ul></div>' +
+      '<div class="hm-news-note">以上为演示数据，用于验证产品逻辑，不构成投标建议。</div></section>';
+  }
+
   function hmDetailHTML(c) {
     return '<button class="hm-d-x" type="button" data-act="hmDetailBack" aria-label="返回">✕</button>' +
       '<h2 class="hm-d-name">' + esc(c.name) + '</h2>' +
@@ -6870,7 +6948,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       var rec = getRecent();
       var after = rec.length ? '<div class="hm-recent"><span>最近访问</span>' + rec.map(function (x) { return '<a href="#/' + x.path + '">' + esc(x.label) + '</a>'; }).join('') + '</div>' : '';
       html(
-        '<div class="hm">' +
+        '<div class="hm hm-authed">' +
         '<div class="hm-glow g1"></div><div class="hm-glow g2"></div>' +
         '<div class="hm-inner">' +
         '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
@@ -6878,6 +6956,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
         '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
         '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +
         after +
+        hmNewsHTML() +
         '</div>' +
         '<div class="hm-foot">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>' +
         '</div>'
@@ -7008,6 +7087,22 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
     if (act === 'hmDetailGo') { if (window.__hm) window.__hm.go(); return; }
     if (act === 'dartLogin') { quickLogin('#/board'); return; }
     if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
+    if (act === 'newsFilter') {
+      S.hmNewsFilter = el.getAttribute('data-v') || '全部';
+      var nlist = document.getElementById('hmNewsList'); if (nlist) nlist.innerHTML = hmNewsListHTML();
+      Array.prototype.forEach.call(document.querySelectorAll('.hm-news-filter'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === S.hmNewsFilter); });
+      return;
+    }
+    if (act === 'newsGo') {
+      var ni = parseInt(el.getAttribute('data-i'), 10), nit = HM_NEWS[ni]; if (!nit) return;
+      if (nit.q) S.q = nit.q; else if (nit.href === '#/search') S.q = '';
+      location.hash = nit.href; return;
+    }
+    if (act === 'newsRefresh') {
+      var npanel = document.querySelector('.hm-news-panel');
+      if (npanel) { npanel.classList.add('refreshing'); setTimeout(function () { npanel.classList.remove('refreshing'); }, 420); }
+      return;
+    }
     if (act === 'login') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局'); return; }
     if (act === 'demoLogin') {
       setAuthed(true); closeModal(); syncAuthUI();
