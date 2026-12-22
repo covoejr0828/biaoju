@@ -5961,7 +5961,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
         var p = particles[k];
         if (!p) p = particles[k] = { x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, s: Math.random() * 0.8 + 0.55, c: Math.random() < 0.25 ? '#ffffff' : '#e6c88a' };
         p.tx = pts[k][0]; p.ty = pts[k][1]; p.active = true;
-        p.vx += (Math.random() - 0.5) * 3; p.vy += (Math.random() - 0.5) * 3;
+        p.fx = p.x; p.fy = p.y; p.t0 = performance.now() + Math.random() * 300; p.dur = 3800 + Math.random() * 900;
       }
       for (var k2 = pts.length; k2 < particles.length; k2++) { particles[k2].active = false; }
       lastSwitch = performance.now();
@@ -5985,12 +5985,13 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       }
       for (var j = 0; j < particles.length; j++) {
         var p = particles[j]; if (!p.active) continue;
-        p.vx += (p.tx - p.x) * 0.011; p.vy += (p.ty - p.y) * 0.011;
-        var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
-        if (md < 90 && md > 0.1) { p.vx += mx / md * 2.2; p.vy += my / md * 2.2; }
-        p.vx *= 0.9; p.vy *= 0.9; p.x += p.vx; p.y += p.vy;
+        var pr = Math.min(1, Math.max(0, (ts - p.t0) / p.dur));
+        var ee = pr * pr * (3 - 2 * pr);                       // smoothstep 缓入缓出
+        var bx = p.fx + (p.tx - p.fx) * ee, by = p.fy + (p.ty - p.fy) * ee;
+        var mx = bx - mouse.x, my = by - mouse.y, md = Math.sqrt(mx * mx + my * my);
+        if (md < 90 && md > 0.1) { bx += mx / md * (90 - md) * 0.5; by += my / md * (90 - md) * 0.5; }
         ctx.globalAlpha = 0.72 + 0.28 * Math.sin((ts || 0) * 0.003 + j);
-        ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s);
+        ctx.fillStyle = p.c; ctx.fillRect(bx, by, p.s, p.s);
       }
       ctx.globalAlpha = 1;
       hpRAF = requestAnimationFrame(frame);
