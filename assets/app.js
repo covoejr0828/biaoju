@@ -417,6 +417,64 @@
     var recent = DB.projects.filter(function (p) { return daysBetween(p.publishDate, DB.today) <= 30; });
     var mx = recent.length ? recent.reduce(function (m, p) { return p.budget > m.budget ? p : m; }) : null;
 
+    /* 新增：今日行动 / 开标日历 / 行业机会榜 / 资格短板 */
+    var urgent = up.filter(function (x) { return x.p.daysLeft <= 3 && x.p.daysLeft >= 0; });
+    var qualGap = 0, qualCan = 0, gapList = [];
+    up.forEach(function (x) {
+      if (x.p.imported || x.r.abstain) return;
+      var qq = qual(x.p);
+      if (qq.passed >= qq.total) qualCan++;
+      else { qualGap++; gapList.push({ p: x.p, r: x.r, q: qq, miss: qq.total - qq.passed }); }
+    });
+    gapList.sort(function (a, b) { return b.miss - a.miss; });
+    var fresh = DB.projects.filter(function (p) { var dd = daysBetween(p.publishDate, DB.today); return dd >= 0 && dd <= 7; }).length;
+    var strongC = circle.filter(function (c) { return c.overlap >= 8; });
+    var cal = [], calMax = 1;
+    for (var cd = 0; cd < 14; cd++) {
+      var cdate = addDaysStr(DB.today, cd), cw = ['日', '一', '二', '三', '四', '五', '六'][new Date(cdate + 'T00:00:00').getDay()];
+      cal.push({ d: cdate, md: cdate.slice(5), w: cw, n: 0 });
+    }
+    up.forEach(function (x) { var dl = x.p.daysLeft; if (dl >= 0 && dl < 14) { var ci = Math.floor(dl); if (cal[ci]) cal[ci].n++; } });
+    cal.forEach(function (c) { if (c.n > calMax) calMax = c.n; });
+    var indMap = {};
+    up.forEach(function (x) { var it = x.p.industry || '其他'; if (!indMap[it]) indMap[it] = { ind: it, n: 0, amt: 0, green: 0 }; indMap[it].n++; indMap[it].amt += (x.p.budget || 0); if (!x.r.abstain && x.r.light === 'green') indMap[it].green++; });
+    var indTop = Object.keys(indMap).map(function (k) { return indMap[k]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 6);
+    var indMax = indTop.length ? indTop[0].n : 1;
+
+    var bdExtra = '<section class="section" style="margin-top:16px">' +
+      '<div class="section-head"><h2>今日行动 · 决策清单</h2><span class="hint" style="font-size:12px;color:#93A1AE">按当前身份「' + esc(co.short) + '」实时生成</span></div>' +
+      '<div class="bd-acts">' +
+      '<button class="bd-act" data-act="boardAct" data-v="urgent"><span class="bd-act-k">紧迫 · 开标倒计时</span><span class="bd-act-n">' + n(urgent.length) + '<i>条</i></span><span class="bd-act-d">3 天内开标，优先确认是否参投</span><span class="bd-act-go">按开标时间查看 →</span></button>' +
+      '<button class="bd-act" data-act="boardAct" data-v="qual"><span class="bd-act-k">自查 · 资格条件</span><span class="bd-act-n">' + n(qualGap) + '<i>条有缺口</i></span><span class="bd-act-d">' + n(qualCan) + ' 条资格条件全部满足，可直接跟标</span><span class="bd-act-go">去标讯检索核对 →</span></button>' +
+      '<button class="bd-act" data-act="boardAct" data-v="fresh"><span class="bd-act-k">新鲜 · 近 7 天新发</span><span class="bd-act-n">' + n(fresh) + '<i>条</i></span><span class="bd-act-d">刚发布的公告，竞争格局尚未固化</span><span class="bd-act-go">看最新发布 →</span></button>' +
+      '<button class="bd-act" data-act="boardAct" data-v="rival"><span class="bd-act-k">对手 · 高强度竞争</span><span class="bd-act-n">' + n(strongC.length) + '<i>家</i></span><span class="bd-act-d">与你同场 ≥ 8 次，报价前先看一眼它的习惯</span><span class="bd-act-go">打开竞争画像 →</span></button>' +
+      '</div></section>' +
+
+      '<section class="section"><div class="section-head"><h2>近 14 天开标日历</h2><span class="hint" style="font-size:12px;color:#93A1AE">右侧为未来开标场次，每一天都是可以提前锁定资格与报价的窗口</span></div>' +
+      '<div class="card"><div class="card-pad"><div class="bd-cal">' + cal.map(function (c) {
+        return '<div class="bd-cal-c' + (c.d === DB.today ? ' today' : '') + '"><span class="bd-cal-d">' + c.md + '</span><span class="bd-cal-w">周' + c.w + '</span><span class="bd-cal-v">' + c.n + '</span><span class="bd-cal-bar"><i style="height:' + Math.max(2, Math.round(c.n / calMax * 100)) + '%"></i></span></div>';
+      }).join('') + '</div></div></div></section>' +
+
+      '<section class="section"><div class="grid g-2">' +
+      '<div class="card"><div class="card-head"><h3>行业机会榜</h3><span class="hint">按未开标数量排序 · 点击查看该行业标讯</span></div><div class="card-pad">' +
+      indTop.map(function (it) {
+        return '<button class="bd-ind-row" data-act="boardInd" data-ind="' + esc(it.ind) + '">' +
+          '<span class="bd-ind-nm">' + esc(it.ind) + '</span>' +
+          '<span class="bd-ind-bar"><i style="width:' + (it.n / indMax * 100) + '%"></i></span>' +
+          '<span class="bd-ind-meta">' + n(it.n) + ' 条 · 均预算 ' + (it.n ? Math.round(it.amt / it.n) : 0) + ' 万 · 高潜 ' + it.green + ' 条</span>' +
+          '<span class="bd-ind-go">查看 →</span></button>';
+      }).join('') +
+      '</div></div>' +
+      '<div class="card"><div class="card-head"><h3>资格自查 · 待补短板</h3><span class="hint">按缺口数量排序</span></div><div class="card-pad">' +
+      (gapList.length ? gapList.slice(0, 4).map(function (g) {
+        var missItem = (g.q.items || []).filter(function (x) { return !x.pass; })[0];
+        return '<a class="bd-gap-row" href="#/project/' + g.p.id + '/qualify">' +
+          '<span class="bd-gap-t">' + esc(g.p.title) + '<em>缺 ' + g.miss + ' 项' + (missItem ? ' · 如：' + esc(missItem.k) : '') + '</em></span>' +
+          '<span class="bd-gap-go">查看资格自查 →</span></a>';
+      }).join('') : '<div class="empty" style="padding:20px">暂无需补资格的标段</div>') +
+      '</div></div>' +
+      '</div></section>';
+
     html(
       '<div class="page-head"><div>' +
       '<h1 class="page-title">情报看板<span class="accent"> · </span>' + esc(co.short) + '</h1>' +
@@ -433,6 +491,7 @@
       kpi('k-green', '我的竞争圈', n(circle.length) + '<small>家</small>', '近 3 年同场 ≥ 3 次') +
       '</div>' +
 
+      bdExtra +
       '<div style="margin-top:16px">' + amountOverview(DB.projects, '全库（含演示样例）', 'all') + '</div>' +
 
       '<div class="grid g-2" style="margin-top:16px">' +
@@ -450,9 +509,6 @@
       '<div class="section"><div class="section-head"><h2>三盏灯 · 今日重点标的</h2><span class="hint" style="font-size:12px;color:#93A1AE">从 ' + up.length + ' 个未开标标段中取红 / 黄 / 绿三种典型结论</span></div>' +
       '<div class="grid g-3">' + heroes.map(heroCard).join('') + '</div></div>' +
 
-      '<div class="section"><div class="section-head"><h2>高潜机会推荐</h2><a class="more" href="#/search">全部标讯 →</a></div>' +
-      (recs.length ? recs.map(function (x) { return tenderCard(x.p); }).join('') : '<div class="empty">暂无符合条件的机会</div>') +
-      '</div>' +
 
       '<div class="section"><div class="section-head"><h2>开标结果复盘 · 推演校验<span style="font-size:11px;font-weight:400;color:#A9761F;margin-left:8px">演示样例数据（合成）</span></h2>' +
       '<span class="hint" style="font-size:12px;color:#93A1AE">历史 ' + myPast.length + ' 个同场标段中，推演结论与实际结果一致 ' + hits.length + ' 个（' + (myPast.length ? Math.round(hits.length / myPast.length * 100) : 0) + '%）</span></div>' +
@@ -2074,6 +2130,20 @@
     if (act === 'dartLogin') { quickLogin('#/home'); return; }
     if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
     if (act === 'aiAnalyze') { aiAnalyze(); return; }
+    if (act === 'boardInd') {
+      S.inds = el.getAttribute('data-ind') ? [el.getAttribute('data-ind')] : [];
+      S.q = ''; S.excl = ''; S.time = 'all'; S.amt = 'all'; S.status = 'all'; S.regionId = null; S.sort = 'rec';
+      location.hash = '#/search'; return;
+    }
+    if (act === 'boardAct') {
+      var bv = el.getAttribute('data-v');
+      S.q = ''; S.excl = ''; S.inds = []; S.regionId = null; S.time = 'all'; S.amt = 'all'; S.status = 'all';
+      if (bv === 'urgent') { S.status = 'open'; S.sort = 'deadline'; location.hash = '#/search'; }
+      else if (bv === 'qual') { S.status = 'open'; S.sort = 'rec'; location.hash = '#/search'; }
+      else if (bv === 'fresh') { S.time = '7'; S.sort = 'new'; location.hash = '#/search'; }
+      else if (bv === 'rival') { location.hash = '#/company'; }
+      return;
+    }
     if (act === 'newsFilter') {
       S.hmNewsFilter = el.getAttribute('data-v') || '全部';
       var nlist = document.getElementById('hmNewsList'); if (nlist) nlist.innerHTML = hmNewsListHTML();
