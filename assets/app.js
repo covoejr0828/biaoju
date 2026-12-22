@@ -1636,6 +1636,7 @@
 
   function route() {
     var r = parseHash();
+    document.body.classList.toggle('home-dark', r.path === 'home');
     var h = location.hash || '#/board';
     var wasBack = pendingBack;
     pendingBack = false;
