@@ -759,6 +759,47 @@ body.guest .auth-area{display:flex}
 .lg-btn:hover{background:rgba(124,201,193,.22)}
 .lg-cancel{display:block;margin:10px auto 0;padding:6px 10px;font-size:12px;color:#6E7E8E;background:none;border:0;border-bottom:1px dotted rgba(110,126,142,.4);cursor:pointer}
 
+
+/* ================= 未登录首页：五棱柱扑克牌旋转 ================= */
+body.guest .auth-area{display:none!important}
+.hm{flex-direction:column;justify-content:flex-start;align-items:center;height:calc(100vh - 62px);min-height:760px;padding:clamp(14px,3vh,30px) 0 78px;box-sizing:border-box}
+.hm-head{width:100%;text-align:center;transition:opacity .35s ease}
+.hm.is-detail .hm-head{opacity:0;pointer-events:none}
+.hm-title{font-size:clamp(22px,2.4vw,34px);margin:0 0 8px}
+.hm-sub{margin-bottom:20px}
+.hm-search{max-width:min(70vw,980px)}
+.hm-stage{position:relative;width:100%;flex:1 1 auto;min-height:340px}
+.hm-ring{position:absolute;inset:0}
+.hm-card{position:absolute;left:50%;top:50%;width:210px;height:294px;margin:-147px 0 0 -105px;box-sizing:border-box;padding:16px 16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(72,78,84,.55),rgba(43,48,52,.62) 45%,rgba(30,34,38,.76));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 18px 40px rgba(0,0,0,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;text-align:left;color:#E6EAEA;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;will-change:transform,opacity,filter;transform-origin:50% 50%;transition:opacity .45s ease,filter .45s ease,border-color .2s ease,box-shadow .2s ease}
+.hm-card:hover{border-color:rgba(180,215,211,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 30px rgba(180,215,211,.06),0 18px 44px rgba(0,0,0,.36)}
+.hm-card-no{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:rgba(230,234,234,.32)}
+.hm-card-nm{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.08em}
+.hm-card-ds{font-size:11.5px;color:#9AA5A8;line-height:1.6}
+.hm.is-detail .hm-card:not(.is-active){opacity:.07!important;filter:blur(3px)!important;pointer-events:none!important}
+.hm.is-detail .hm-card.is-active{z-index:30!important;opacity:1!important;filter:none!important;transform:translate3d(0,-26px,0) scale(1.3)!important;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .4s ease,filter .4s ease!important}
+.hm.is-closing .hm-card{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .5s ease,filter .5s ease!important}
+.hm.is-detail::before{content:"";position:absolute;inset:0;z-index:20;background:rgba(18,21,24,.42);pointer-events:none}
+.hm-detail{position:absolute;left:50%;top:50%;z-index:40;width:min(700px,92vw);max-height:84vh;overflow-y:auto;box-sizing:border-box;padding:30px 34px 22px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(170deg,rgba(52,57,62,.96),rgba(30,34,38,.97));box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.97);transition:opacity .45s ease .3s,transform .7s cubic-bezier(.22,1,.36,1) .25s;text-align:left}
+.hm.is-detail .hm-detail{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.hm-d-x{position:absolute;right:14px;top:12px;font-size:14px;color:#9AA5A8;background:none;border:0;cursor:pointer;padding:6px}
+.hm-d-name{font-family:var(--serif);font-size:26px;margin:0 0 12px;color:#E6EAEA;letter-spacing:.06em}
+.hm-d-sec{margin-top:14px}
+.hm-d-k{font-size:11px;letter-spacing:.16em;color:#8FA6A4;margin-bottom:6px}
+.hm-d-p{font-size:13px;line-height:1.9;color:#C3CCCC;margin:0}
+.hm-d-ul{margin:0;padding-left:18px;color:#C3CCCC;font-size:13px;line-height:1.95}
+.hm-d-actions{display:flex;gap:10px;margin-top:22px}
+.hm-go{padding:10px 22px;border:1px solid rgba(124,201,193,.45);background:rgba(124,201,193,.06);color:#b8dcd7;border-radius:3px;font-size:13.5px;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.hm-go:hover{background:rgba(124,201,193,.12);border-color:rgba(124,201,193,.7)}
+.hm-d-back{padding:10px 22px;border:1px solid rgba(255,255,255,.12);background:none;color:#9AA5A8;border-radius:3px;font-size:13.5px;cursor:pointer;transition:border-color .18s ease,color .18s ease}
+.hm-d-back:hover{color:#E6EAEA;border-color:rgba(255,255,255,.25)}
+.hm-d-note{margin-top:16px;font-size:11px;color:#6F7A7D}
+.hm-bar{position:absolute;left:28px;right:28px;bottom:42px;display:flex;align-items:center;justify-content:space-between;z-index:3;transition:opacity .35s ease}
+.hm.is-detail .hm-bar{opacity:0;pointer-events:none}
+.hm-bar-l{font-size:16px;letter-spacing:.08em;color:#9AA5A8}
+.hm-dart{padding:9px 18px;border:1px solid rgba(255,255,255,.14);border-radius:3px;background:rgba(255,255,255,.03);color:#C9D2D3;font-size:13px;letter-spacing:.08em;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.hm-dart:hover{border-color:rgba(180,215,211,.4);background:rgba(180,215,211,.05);box-shadow:0 0 18px rgba(180,215,211,.08)}
+@media(max-width:680px){.hm{min-height:640px;padding-bottom:66px}.hm-stage{min-height:300px}.hm-card{width:170px;height:238px;margin:-119px 0 0 -85px;padding:12px}.hm-card-nm{font-size:18px}.hm-card-ds{font-size:10.5px}.hm-bar{left:16px;right:16px;bottom:38px}.hm-bar-l{font-size:13px}.hm-detail{padding:22px 18px 16px}.hm-d-name{font-size:21px}}
+
 </style>
 </head>
 <body>
@@ -6486,36 +6527,162 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
     );
   }
 
+  /* ---------------------------------------------------------- 首页：五棱柱扑克牌旋转 */
+  var HM_CARDS = [
+    { key: 'board', name: '情报看板', desc: '今日摘要与高潜标段', href: '#/board',
+      intro: '把在库标讯、未来开标与风险预警汇成一屏，先看哪里有机会、哪里有坑。',
+      points: ['今日决策摘要与高潜标段推荐', '未来开标与高危标段提醒', '风险预警、竞争格局与报价空间同屏', '机会 / 竞争 / 风险三盏灯，结论可解释'],
+      adv: '不止告诉你“有这条标”，还把竞争与风险放进同一张看板，由因子逐项推演、可回溯依据。相比知了标讯、剑鱼标讯以标讯聚合推送为主，我们多做了一步：这条标为什么值得投。' },
+    { key: 'search', name: '标讯检索', desc: '四级区划 · 行业 · 金额筛选', href: '#/search',
+      intro: '按省—市—区县—乡镇街道四级穿透检索，叠加行业、金额、关键词与排除词，快速缩小范围。',
+      points: ['四级行政区划穿透，直达乡镇街道', '行业矩阵 × 预算金额分档筛选', '关键词与排除词组合，支持只看真实数据', '每条结果标注数据来源与筛选条件'],
+      adv: '相比通用的关键词搜标，我们按区划层级和预算档位做结构化下钻，县级、乡镇的小标也不漏；筛选条件公开可复现，数据来源可查。' },
+    { key: 'company', name: '竞争画像', desc: '历史投标行为看对手', href: '#/company',
+      intro: '用历史投标与中标行为识别潜在对手，而不是只盯着企业注册资本。',
+      points: ['同场重叠与对手网络', '报价习惯与中标走势', '多维行为画像：地区、行业、频次、中标', '异常投标信号提示'],
+      adv: '启信宝类工商征信看的是注册资本和股权，我们看的是“在这个标场上它怎么出牌”。竞争分析嵌入项目详情，基于公开投标 / 中标行为生成可解释画像，不依赖注册资本，不贴黑箱标签。' },
+    { key: 'clauses', name: '条款审查', desc: '规则化审查 + 原文证据', href: '#/clauses',
+      intro: '把招标文件解析成可执行规则，提前看清资质、业绩、财务、人员、联合体与否决项。',
+      points: ['招标文件 → 条款 → 规则 DSL', '抽取资质、业绩、财务、人员、联合体、否决项', '每条结论绑定页码与原文片段', '可逐条复核，不做黑箱判断'],
+      adv: '不是简单的关键词高亮，而是把条款变成可执行规则并保留证据链：哪里不合格、缺什么，一眼可查。对没有专职法务的中小投标企业，这是投标前最实用的一道自查。' },
+    { key: 'awards', name: '中标结果', desc: '候选人 · 报价 · 得分排名', href: '#/awards',
+      intro: '汇总中标候选人名单、投标报价、得分与排名，用公开结果反哺对手识别与胜率推演。',
+      points: ['中标候选人名单与投标报价', '得分与排名完整呈现', '区域 / 行业分布观察', '结果回流，校准对手画像与胜率推演'],
+      adv: '招标平台只公示结果，我们把结果用到下一场推演：谁常来、怎么报价、赢在哪里。与知了标讯、剑鱼标讯等以标讯推送为主的平台相比，更强调结果数据对竞争决策的反哺。' }
+  ];
+
+  function hmDetailHTML(c) {
+    return '<button class="hm-d-x" type="button" data-act="hmDetailBack" aria-label="返回">✕</button>' +
+      '<h2 class="hm-d-name">' + esc(c.name) + '</h2>' +
+      '<div class="hm-d-sec"><div class="hm-d-k">介绍</div><p class="hm-d-p">' + esc(c.intro) + '</p></div>' +
+      '<div class="hm-d-sec"><div class="hm-d-k">看点</div><ul class="hm-d-ul">' + c.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="hm-d-sec"><div class="hm-d-k">优势</div><p class="hm-d-p">' + esc(c.adv) + '</p></div>' +
+      '<div class="hm-d-actions"><button class="hm-go" type="button" data-act="hmDetailGo">进入功能</button><button class="hm-d-back" type="button" data-act="hmDetailBack">返回</button></div>' +
+      '<div class="hm-d-note">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>';
+  }
+
+  function initGuestHome() {
+    var root = document.getElementById('hmRoot');
+    if (!root) return;
+    var ring = document.getElementById('hmRing');
+    var detail = document.getElementById('hmDetail');
+    if (!ring || !detail) return;
+    var cards = [];
+    HM_CARDS.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hm-card'; b.setAttribute('data-act', 'hmCard'); b.setAttribute('data-idx', String(i));
+      b.innerHTML = '<span class="hm-card-no">0' + (i + 1) + '</span><span class="hm-card-nm">' + esc(c.name) + '</span><span class="hm-card-ds">' + esc(c.desc) + '</span>';
+      ring.appendChild(b); cards.push(b);
+    });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var state = { rot: 0, spd: reduce ? 0 : 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0 };
+    var RX = 345, RZ = 150;
+    function layout() {
+      for (var i = 0; i < cards.length; i++) {
+        var a = (state.rot + i * 72) * Math.PI / 180;
+        var depth = (Math.cos(a) + 1) / 2;
+        var x = Math.sin(a) * RX, y = (1 - depth) * 20;
+        var sc = 0.8 + 0.2 * depth, op = 0.28 + 0.72 * depth, bl = (1 - depth) * 1.8;
+        cards[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
+        cards[i].style.opacity = op.toFixed(2);
+        cards[i].style.filter = 'blur(' + bl.toFixed(2) + 'px)';
+        cards[i].style.zIndex = String(Math.round(depth * 50));
+        cards[i].style.pointerEvents = depth < 0.22 ? 'none' : 'auto';
+      }
+    }
+    function tick(now) {
+      if (!document.body.contains(root)) return;
+      var dt = Math.min(64, now - state.last); state.last = now;
+      var target = (state.hover || reduce || state.idx >= 0) ? 0 : 1;
+      state.spd += (target - state.spd) * 0.08;
+      state.rot = (state.rot + dt * 0.008 * state.spd) % 360;
+      if (state.idx < 0) layout();
+      state.raf = requestAnimationFrame(tick);
+    }
+    function openDetail(i) {
+      if (state.idx >= 0 || !HM_CARDS[i]) return;
+      state.idx = i;
+      root.classList.remove('is-closing');
+      root.classList.add('is-detail');
+      cards[i].classList.add('is-active');
+      detail.innerHTML = hmDetailHTML(HM_CARDS[i]);
+      detail.setAttribute('aria-hidden', 'false');
+      detail.scrollTop = 0;
+    }
+    function closeDetail() {
+      if (state.idx < 0) return;
+      var i = state.idx; state.idx = -1;
+      root.classList.remove('is-detail');
+      root.classList.add('is-closing');
+      cards[i].classList.remove('is-active');
+      detail.setAttribute('aria-hidden', 'true');
+      layout();
+      window.clearTimeout(state.closing);
+      state.closing = window.setTimeout(function () { root.classList.remove('is-closing'); state.last = performance.now(); if (!reduce) requestAnimationFrame(tick); }, 820);
+      if (reduce) { state.last = performance.now(); }
+    }
+    window.__hm = {
+      open: openDetail,
+      close: closeDetail,
+      isDetail: function () { return state.idx >= 0; },
+      go: function () { var c = HM_CARDS[state.idx]; if (c) quickLogin(c.href); },
+      turn: function (dir) { if (state.idx >= 0) return; state.rot = ((state.rot + dir * 72) % 360 + 360) % 360; layout(); }
+    };
+    root.addEventListener('click', function (e) {
+      if (state.idx >= 0 && !e.target.closest('.hm-detail')) closeDetail();
+    });
+    cards.forEach(function (c) {
+      c.addEventListener('pointerenter', function () { state.hover = true; });
+      c.addEventListener('pointerleave', function () { state.hover = false; });
+    });
+    layout();
+    if (!reduce) requestAnimationFrame(tick);
+  }
+
+  function quickLogin(hash) {
+    setAuthed(true); syncAuthUI(); closeModal();
+    toast('已登录 · 演示身份「鼎新建设」', 'ok');
+    if (hash && location.hash !== hash) location.hash = hash; else route();
+  }
+
   /* ---------------------------------------------------------- 首页：搜索入口 + 五大模块 */
   function renderHome() {
     var ex = ['食堂', '智慧化', '道路'];
-    var authed = isAuthed();
-    var after = '';
-    if (authed) {
+    if (isAuthed()) {
       var rec = getRecent();
-      if (rec.length) after = '<div class="hm-recent"><span>最近访问</span>' + rec.map(function (x) { return '<a href="#/' + x.path + '">' + esc(x.label) + '</a>'; }).join('') + '</div>';
-    } else {
-      after = '<div class="hm-mods">' +
-        '<a class="hm-mod" href="#/board"><span class="hm-mod-t">情报看板</span><span class="hm-mod-d">今日摘要与高潜标段</span></a>' +
-        '<a class="hm-mod" href="#/search"><span class="hm-mod-t">标讯检索</span><span class="hm-mod-d">按地区、行业、关键词找标</span></a>' +
-        '<a class="hm-mod" href="#/company"><span class="hm-mod-t">竞争画像</span><span class="hm-mod-d">对手网络与胜率画像</span></a>' +
-        '<a class="hm-mod" href="#/clauses"><span class="hm-mod-t">条款审查</span><span class="hm-mod-d">招标文件条款逐条审查</span></a>' +
-        '<a class="hm-mod" href="#/awards"><span class="hm-mod-t">中标结果</span><span class="hm-mod-d">中标候选人名单与报价</span></a>' +
-        '</div>';
+      var after = rec.length ? '<div class="hm-recent"><span>最近访问</span>' + rec.map(function (x) { return '<a href="#/' + x.path + '">' + esc(x.label) + '</a>'; }).join('') + '</div>' : '';
+      html(
+        '<div class="hm">' +
+        '<div class="hm-glow g1"></div><div class="hm-glow g2"></div>' +
+        '<div class="hm-inner">' +
+        '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
+        '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
+        '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
+        '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +
+        after +
+        '</div>' +
+        '<div class="hm-foot">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>' +
+        '</div>'
+      );
+      window.__hm = null;
+      return;
     }
     html(
-      '<div class="hm">' +
+      '<div class="hm" id="hmRoot">' +
       '<div class="hm-glow g1"></div><div class="hm-glow g2"></div>' +
-      '<div class="hm-inner">' +
+      '<div class="hm-head">' +
       '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
       '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
       '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
       '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +
-      after +
       '</div>' +
+      '<div class="hm-stage" id="hmStage"><div class="hm-ring" id="hmRing"></div></div>' +
+      '<div class="hm-bar"><span class="hm-bar-l">智能个性化定制-镖局</span><button class="hm-dart" type="button" data-act="dartLogin">飞镖（登录）</button></div>' +
       '<div class="hm-foot">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>' +
+      '<div class="hm-detail" id="hmDetail" aria-hidden="true"></div>' +
       '</div>'
     );
+    initGuestHome();
   }
 
   function doHomeSearch() {
@@ -6616,6 +6783,10 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
     if (act === 'noop') return;
     if (act === 'homeSearch') { doHomeSearch(); return; }
     if (act === 'homeEx') { var exi = document.getElementById('homeSearch'); if (exi) exi.value = el.getAttribute('data-w') || ''; doHomeSearch(); return; }
+    if (act === 'hmCard') { if (window.__hm) window.__hm.open(parseInt(el.getAttribute('data-idx'), 10)); return; }
+    if (act === 'hmDetailBack') { if (window.__hm) window.__hm.close(); return; }
+    if (act === 'hmDetailGo') { if (window.__hm) window.__hm.go(); return; }
+    if (act === 'dartLogin') { quickLogin('#/board'); return; }
     if (act === 'login') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局'); return; }
     if (act === 'demoLogin') {
       setAuthed(true); closeModal(); syncAuthUI();
@@ -6750,7 +6921,8 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       var hs = document.getElementById('homeSearch');
       if (hs) { e.preventDefault(); hs.focus(); return; }
     }
-    if (e.key === 'Escape') closeModal();
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && window.__hm && window.__hm.turn) { window.__hm.turn(e.key === 'ArrowRight' ? 1 : -1); return; }
+    if (e.key === 'Escape') { if (window.__hm && window.__hm.isDetail && window.__hm.isDetail()) { window.__hm.close(); return; } closeModal(); }
   });
 
   document.addEventListener('change', function (e) {
