@@ -838,6 +838,17 @@ body.guest .auth-area{display:none!important}
 
 .hm-searchzone .hm-search{width:100%;max-width:min(70vw,980px)}
 
+
+/* ================= 聚光灯真实照在焦点牌上 ================= */
+.hm-spot{animation:hmSpotSway 9s ease-in-out infinite alternate;transform-origin:50% 0;will-change:transform;transition:opacity .4s ease}
+@keyframes hmSpotSway{0%{transform:translateX(-50%) rotate(-.7deg)}100%{transform:translateX(-50%) rotate(.7deg)}}
+.hm.is-detail .hm-spot{opacity:.25}
+.hm-focus-pool{position:absolute;left:50%;top:50%;width:560px;height:420px;transform:translate(-50%,-52%);border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(214,231,232,.17),rgba(214,231,232,.05) 45%,rgba(214,231,232,0) 72%);filter:blur(6px);opacity:calc(.2 + var(--fx,0)*.8);transition:opacity .5s ease;mix-blend-mode:screen}
+.hm.is-detail .hm-focus-pool{opacity:0}
+.hm-card.is-focus{border-color:rgba(205,232,228,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 34px rgba(208,235,232,.06),0 22px 54px rgba(0,0,0,.45),0 0 44px rgba(205,232,228,.09)}
+.hm-card.is-focus::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 50% -8%,rgba(228,240,241,.22),rgba(228,240,241,0) 62%)}
+.hm-card.is-focus .hm-card-nm{color:#F2F5F5}
+
 </style>
 </head>
 <body>
@@ -6637,7 +6648,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       ring.appendChild(btn); cards.push(btn);
     });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var state = { rot: 0, spd: 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0, closingActive: false, phase: 'dwell', dwellElapsed: 0, progEl: null };
+    var state = { rot: 0, spd: 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0, closingActive: false, phase: 'dwell', dwellElapsed: 0, progEl: null, fx: 0 };
     var RX = 345;
     var DWELL_MS = 20000;
     function layout() {
@@ -6663,13 +6674,20 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       state.progEl = document.getElementById('hmProg');
       state.dwellElapsed = 0;
       if (state.progEl) state.progEl.style.transform = 'scaleX(0)';
+      for (var k = 0; k < cards.length; k++) cards[k].classList.toggle('is-focus', k === i);
       root.classList.add('has-intro');
     }
-    function hideIntro() { root.classList.remove('has-intro'); state.progEl = null; }
+    function hideIntro() {
+      root.classList.remove('has-intro'); state.progEl = null;
+      for (var k = 0; k < cards.length; k++) cards[k].classList.remove('is-focus');
+    }
     function tick(now) {
       if (!document.body.contains(root)) return;
       var dt = Math.min(64, now - state.last); state.last = now;
       state.raf = requestAnimationFrame(tick);
+      var ft = (state.phase === 'dwell' && state.idx < 0) ? 1 : 0;
+      state.fx += (ft - state.fx) * 0.06;
+      root.style.setProperty('--fx', state.fx.toFixed(3));
       if (state.idx >= 0 || state.closingActive || state.hover || reduce) return;
       if (state.phase === 'dwell') {
         state.dwellElapsed += dt;
@@ -6775,7 +6793,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
       '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
       '</div>' +
-      '<div class="hm-stage" id="hmStage"><div class="hm-intro" id="hmIntro" aria-live="polite"></div><div class="hm-ring" id="hmRing"></div></div>' +
+      '<div class="hm-stage" id="hmStage"><div class="hm-intro" id="hmIntro" aria-live="polite"></div><div class="hm-focus-pool" aria-hidden="true"></div><div class="hm-ring" id="hmRing"></div></div>' +
       '<div class="hm-searchzone" id="hmSearchZone">' +
       '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
       '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +

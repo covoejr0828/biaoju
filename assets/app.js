@@ -1631,7 +1631,7 @@
       ring.appendChild(btn); cards.push(btn);
     });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var state = { rot: 0, spd: 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0, closingActive: false, phase: 'dwell', dwellElapsed: 0, progEl: null };
+    var state = { rot: 0, spd: 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0, closingActive: false, phase: 'dwell', dwellElapsed: 0, progEl: null, fx: 0 };
     var RX = 345;
     var DWELL_MS = 20000;
     function layout() {
@@ -1657,13 +1657,20 @@
       state.progEl = document.getElementById('hmProg');
       state.dwellElapsed = 0;
       if (state.progEl) state.progEl.style.transform = 'scaleX(0)';
+      for (var k = 0; k < cards.length; k++) cards[k].classList.toggle('is-focus', k === i);
       root.classList.add('has-intro');
     }
-    function hideIntro() { root.classList.remove('has-intro'); state.progEl = null; }
+    function hideIntro() {
+      root.classList.remove('has-intro'); state.progEl = null;
+      for (var k = 0; k < cards.length; k++) cards[k].classList.remove('is-focus');
+    }
     function tick(now) {
       if (!document.body.contains(root)) return;
       var dt = Math.min(64, now - state.last); state.last = now;
       state.raf = requestAnimationFrame(tick);
+      var ft = (state.phase === 'dwell' && state.idx < 0) ? 1 : 0;
+      state.fx += (ft - state.fx) * 0.06;
+      root.style.setProperty('--fx', state.fx.toFixed(3));
       if (state.idx >= 0 || state.closingActive || state.hover || reduce) return;
       if (state.phase === 'dwell') {
         state.dwellElapsed += dt;
@@ -1769,7 +1776,7 @@
       '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
       '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
       '</div>' +
-      '<div class="hm-stage" id="hmStage"><div class="hm-intro" id="hmIntro" aria-live="polite"></div><div class="hm-ring" id="hmRing"></div></div>' +
+      '<div class="hm-stage" id="hmStage"><div class="hm-intro" id="hmIntro" aria-live="polite"></div><div class="hm-focus-pool" aria-hidden="true"></div><div class="hm-ring" id="hmRing"></div></div>' +
       '<div class="hm-searchzone" id="hmSearchZone">' +
       '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
       '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +
