@@ -789,3 +789,41 @@ body.guest .auth-area{display:none!important}
 .hm-dart{padding:9px 18px;border:1px solid rgba(255,255,255,.14);border-radius:3px;background:rgba(255,255,255,.03);color:#C9D2D3;font-size:13px;letter-spacing:.08em;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
 .hm-dart:hover{border-color:rgba(180,215,211,.4);background:rgba(180,215,211,.05);box-shadow:0 0 18px rgba(180,215,211,.08)}
 @media(max-width:680px){.hm{min-height:640px;padding-bottom:66px}.hm-stage{min-height:300px}.hm-card{width:170px;height:238px;margin:-119px 0 0 -85px;padding:12px}.hm-card-nm{font-size:18px}.hm-card-ds{font-size:10.5px}.hm-bar{left:16px;right:16px;bottom:38px}.hm-bar-l{font-size:13px}.hm-detail{padding:22px 18px 16px}.hm-d-name{font-size:21px}}
+
+
+/* ================= 顶部聚光灯 + 自动轮播介绍 ================= */
+.hm-head{position:relative;z-index:1}
+.hm-stage{z-index:1}
+.hm-spot{position:absolute;left:50%;top:0;width:min(86vw,980px);height:76%;transform:translateX(-50%);pointer-events:none;z-index:0;overflow:hidden;filter:blur(10px);mix-blend-mode:screen;opacity:.9}
+.hm-spot::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 0%,transparent 156deg,rgba(216,230,232,.04) 168deg,rgba(220,234,237,.1) 180deg,rgba(216,230,232,.04) 192deg,transparent 204deg)}
+.hm-spot::after{content:"";position:absolute;left:50%;top:-46px;width:280px;height:120px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(226,238,240,.25),rgba(226,238,240,0));filter:blur(16px);animation:hmBreath 6.5s ease-in-out infinite alternate}
+@keyframes hmBreath{from{opacity:.65}to{opacity:1}}
+.hm-intro{position:absolute;left:50%;top:0;z-index:4;width:min(760px,94vw);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1);padding:12px 18px 15px;box-sizing:border-box;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:linear-gradient(165deg,rgba(56,62,67,.55),rgba(32,36,40,.6));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 40px rgba(0,0,0,.28);text-align:left}
+.hm.has-intro .hm-intro{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.hm.has-intro .hm-ring{transform:translateY(22px)}
+.hm-ring{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.hm.is-detail .hm-intro{opacity:0;pointer-events:none}
+.hm-intro-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hm-intro-n{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.08em;color:#E6EAEA}
+.hm-intro-i{font-size:12px;color:#9AA5A8}
+.hm-intro-p{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:11.5px;color:#C3CCCC;line-height:1.6}
+.hm-intro-p span,.hm-intro-a span{font-size:10.5px;letter-spacing:.14em;color:#8FA6A4;margin-right:2px}
+.hm-intro-p b{font-weight:400}
+.hm-intro-a{display:flex;gap:8px;margin-top:5px;font-size:11.5px;color:#AEB9BA;line-height:1.6}
+.hm-intro-a em{font-style:normal}
+.hm-intro-prog{position:absolute;left:16px;right:16px;bottom:5px;height:1px;background:rgba(255,255,255,.07);overflow:hidden}
+.hm-intro-prog i{display:block;width:100%;height:1px;background:rgba(160,205,200,.4);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:680px){.hm-intro{padding:10px 14px 13px}.hm-intro-n{font-size:16px}.hm-intro-p{font-size:10.5px;gap:4px 10px}.hm-intro-a{font-size:10.5px}}
+
+
+/* ================= 搜索框移至最下方 + 卡片飞至搜索框上方 ================= */
+.hm-searchzone{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;flex:0 0 auto;transition:opacity .35s ease}
+.hm-searchzone .hm-examples{margin-top:10px}
+.hm.is-detail .hm-head{opacity:.26;pointer-events:none}
+.hm.is-detail .hm-searchzone{opacity:.72}
+.hm-detail{top:auto;bottom:190px;transform:translate(-50%,16px) scale(.97)}
+.hm.is-detail .hm-detail{transform:translate(-50%,0) scale(1)}
+.hm.is-detail .hm-card.is-active{transform:translate3d(0,-10px,0) scale(1.28)!important}
+@media(max-width:680px){.hm-searchzone .hm-examples{margin-top:8px}}
+
+.hm-searchzone .hm-search{width:100%;max-width:min(70vw,980px)}

@@ -1583,6 +1583,29 @@
       adv: '招标平台只公示结果，我们把结果用到下一场推演：谁常来、怎么报价、赢在哪里。与知了标讯、剑鱼标讯等以标讯推送为主的平台相比，更强调结果数据对竞争决策的反哺。' }
   ];
 
+  HM_CARDS[0].tag = '今日摘要与高潜标段一屏看清，先判断哪里值得投。';
+  HM_CARDS[0].spot3 = ['今日决策摘要与高潜标段', '未来开标 · 高危标段提醒', '风险预警 · 竞争格局 · 报价空间'];
+  HM_CARDS[0].sAdv = '竞争与风险放进同一张看板，因子可追溯，不只看“有这条标”。';
+  HM_CARDS[1].tag = '省—市—区县—乡镇街道四级穿透，快速收窄范围。';
+  HM_CARDS[1].spot3 = ['四级行政区划穿透', '行业矩阵 × 金额分档', '关键词 + 排除词，支持只看真实数据'];
+  HM_CARDS[1].sAdv = '结构化下钻，县级乡镇的小标也不漏，筛选条件公开可复现。';
+  HM_CARDS[2].tag = '用历史投标 / 中标行为识别对手，而不是只看注册资本。';
+  HM_CARDS[2].spot3 = ['同场重叠与对手网络', '报价习惯与中标走势', '多维行为画像 · 异常信号'];
+  HM_CARDS[2].sAdv = '竞争分析直接嵌在项目详情，看的是“在这个标场上它怎么出牌”。';
+  HM_CARDS[3].tag = '把招标文件解析成可执行规则，提前看清门槛与否决项。';
+  HM_CARDS[3].spot3 = ['资质 / 业绩 / 财务 / 人员 / 联合体抽取', '每条结论绑定页码与原文', '规则 DSL，可逐条复核'];
+  HM_CARDS[3].sAdv = '原文证据链可查：哪里不合格、缺什么，一眼就能复核。';
+  HM_CARDS[4].tag = '中标候选人名单、投标报价、得分排名，结果回流推演。';
+  HM_CARDS[4].spot3 = ['中标候选人名单', '投标报价与得分排名', '区域 / 行业分布观察'];
+  HM_CARDS[4].sAdv = '把中标结果用来推演下一场：谁常来、怎么报价、赢在哪里。';
+
+  function hmIntroHTML(c) {
+    return '<div class="hm-intro-h"><span class="hm-intro-n">' + esc(c.name) + '</span><span class="hm-intro-i">' + esc(c.tag) + '</span></div>' +
+      '<div class="hm-intro-p"><span>看点</span>' + c.spot3.map(function (x) { return '<b>' + esc(x) + '</b>'; }).join('') + '</div>' +
+      '<div class="hm-intro-a"><span>优势</span><em>' + esc(c.sAdv) + '</em></div>' +
+      '<div class="hm-intro-prog"><i id="hmProg"></i></div>';
+  }
+
   function hmDetailHTML(c) {
     return '<button class="hm-d-x" type="button" data-act="hmDetailBack" aria-label="返回">✕</button>' +
       '<h2 class="hm-d-name">' + esc(c.name) + '</h2>' +
@@ -1598,22 +1621,24 @@
     if (!root) return;
     var ring = document.getElementById('hmRing');
     var detail = document.getElementById('hmDetail');
-    if (!ring || !detail) return;
+    var intro = document.getElementById('hmIntro');
+    if (!ring || !detail || !intro) return;
     var cards = [];
     HM_CARDS.forEach(function (c, i) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'hm-card'; b.setAttribute('data-act', 'hmCard'); b.setAttribute('data-idx', String(i));
-      b.innerHTML = '<span class="hm-card-no">0' + (i + 1) + '</span><span class="hm-card-nm">' + esc(c.name) + '</span><span class="hm-card-ds">' + esc(c.desc) + '</span>';
-      ring.appendChild(b); cards.push(b);
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'hm-card'; btn.setAttribute('data-act', 'hmCard'); btn.setAttribute('data-idx', String(i));
+      btn.innerHTML = '<span class="hm-card-no">0' + (i + 1) + '</span><span class="hm-card-nm">' + esc(c.name) + '</span><span class="hm-card-ds">' + esc(c.desc) + '</span>';
+      ring.appendChild(btn); cards.push(btn);
     });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var state = { rot: 0, spd: reduce ? 0 : 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0 };
-    var RX = 345, RZ = 150;
+    var state = { rot: 0, spd: 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0, closingActive: false, phase: 'dwell', dwellElapsed: 0, progEl: null };
+    var RX = 345;
+    var DWELL_MS = 20000;
     function layout() {
       for (var i = 0; i < cards.length; i++) {
-        var a = (state.rot + i * 72) * Math.PI / 180;
-        var depth = (Math.cos(a) + 1) / 2;
-        var x = Math.sin(a) * RX, y = (1 - depth) * 20;
+        var a2 = (state.rot + i * 72) * Math.PI / 180;
+        var depth = (Math.cos(a2) + 1) / 2;
+        var x = Math.sin(a2) * RX, y = (1 - depth) * 20;
         var sc = 0.8 + 0.2 * depth, op = 0.28 + 0.72 * depth, bl = (1 - depth) * 1.8;
         cards[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
         cards[i].style.opacity = op.toFixed(2);
@@ -1622,14 +1647,42 @@
         cards[i].style.pointerEvents = depth < 0.22 ? 'none' : 'auto';
       }
     }
+    function frontIdx() {
+      var fi = 0, best = -2;
+      for (var i = 0; i < cards.length; i++) { var d = Math.cos((state.rot + i * 72) * Math.PI / 180); if (d > best) { best = d; fi = i; } }
+      return fi;
+    }
+    function showIntro(i) {
+      intro.innerHTML = hmIntroHTML(HM_CARDS[i]);
+      state.progEl = document.getElementById('hmProg');
+      state.dwellElapsed = 0;
+      if (state.progEl) state.progEl.style.transform = 'scaleX(0)';
+      root.classList.add('has-intro');
+    }
+    function hideIntro() { root.classList.remove('has-intro'); state.progEl = null; }
     function tick(now) {
       if (!document.body.contains(root)) return;
       var dt = Math.min(64, now - state.last); state.last = now;
-      var target = (state.hover || reduce || state.idx >= 0) ? 0 : 1;
-      state.spd += (target - state.spd) * 0.08;
-      state.rot = (state.rot + dt * 0.008 * state.spd) % 360;
-      if (state.idx < 0) layout();
       state.raf = requestAnimationFrame(tick);
+      if (state.idx >= 0 || state.closingActive || state.hover || reduce) return;
+      if (state.phase === 'dwell') {
+        state.dwellElapsed += dt;
+        if (state.progEl) state.progEl.style.transform = 'scaleX(' + Math.min(1, state.dwellElapsed / DWELL_MS).toFixed(4) + ')';
+        if (state.dwellElapsed >= DWELL_MS) { hideIntro(); state.phase = 'spin'; state.spd = 0.12; state.rot += 0.01; }
+      } else {
+        var nextStop = Math.ceil((state.rot + 0.001) / 72) * 72;
+        var dist = nextStop - state.rot;
+        var target = Math.min(1, Math.max(0.08, dist / 28));
+        state.spd += (target - state.spd) * 0.08;
+        state.rot += dt * 0.008 * state.spd;
+        if (state.rot >= nextStop) {
+          state.rot = nextStop % 360;
+          state.phase = 'dwell';
+          state.dwellElapsed = 0;
+          showIntro(frontIdx());
+        }
+      }
+      layout();
     }
     function openDetail(i) {
       if (state.idx >= 0 || !HM_CARDS[i]) return;
@@ -1638,6 +1691,8 @@
       root.classList.add('is-detail');
       cards[i].classList.add('is-active');
       detail.innerHTML = hmDetailHTML(HM_CARDS[i]);
+      var szEl = root.querySelector('.hm-searchzone');
+      if (szEl) { var rr = root.getBoundingClientRect(), sr = szEl.getBoundingClientRect(); detail.style.bottom = Math.max(60, rr.bottom - sr.top + 14) + 'px'; detail.style.maxHeight = Math.max(200, sr.top - rr.top - 20) + 'px'; }
       detail.setAttribute('aria-hidden', 'false');
       detail.scrollTop = 0;
     }
@@ -1649,16 +1704,21 @@
       cards[i].classList.remove('is-active');
       detail.setAttribute('aria-hidden', 'true');
       layout();
+      state.closingActive = true;
       window.clearTimeout(state.closing);
-      state.closing = window.setTimeout(function () { root.classList.remove('is-closing'); state.last = performance.now(); if (!reduce) requestAnimationFrame(tick); }, 820);
-      if (reduce) { state.last = performance.now(); }
+      state.closing = window.setTimeout(function () { root.classList.remove('is-closing'); state.closingActive = false; state.last = performance.now(); }, 820);
     }
     window.__hm = {
       open: openDetail,
       close: closeDetail,
       isDetail: function () { return state.idx >= 0; },
       go: function () { var c = HM_CARDS[state.idx]; if (c) quickLogin(c.href); },
-      turn: function (dir) { if (state.idx >= 0) return; state.rot = ((state.rot + dir * 72) % 360 + 360) % 360; layout(); }
+      turn: function (dir) {
+        if (state.idx >= 0) return;
+        state.rot = ((state.rot + dir * 72) % 360 + 360) % 360;
+        state.phase = 'dwell'; state.dwellElapsed = 0;
+        showIntro(frontIdx()); layout();
+      }
     };
     root.addEventListener('click', function (e) {
       if (state.idx >= 0 && !e.target.closest('.hm-detail')) closeDetail();
@@ -1667,8 +1727,11 @@
       c.addEventListener('pointerenter', function () { state.hover = true; });
       c.addEventListener('pointerleave', function () { state.hover = false; });
     });
+    intro.addEventListener('pointerenter', function () { state.hover = true; });
+    intro.addEventListener('pointerleave', function () { state.hover = false; });
     layout();
-    if (!reduce) requestAnimationFrame(tick);
+    showIntro(0);
+    requestAnimationFrame(tick);
   }
 
   function quickLogin(hash) {
@@ -1701,14 +1764,16 @@
     }
     html(
       '<div class="hm" id="hmRoot">' +
-      '<div class="hm-glow g1"></div><div class="hm-glow g2"></div>' +
+      '<div class="hm-glow g1"></div><div class="hm-glow g2"></div><div class="hm-spot" aria-hidden="true"></div>' +
       '<div class="hm-head">' +
       '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
       '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
+      '</div>' +
+      '<div class="hm-stage" id="hmStage"><div class="hm-intro" id="hmIntro" aria-live="polite"></div><div class="hm-ring" id="hmRing"></div></div>' +
+      '<div class="hm-searchzone" id="hmSearchZone">' +
       '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
       '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +
       '</div>' +
-      '<div class="hm-stage" id="hmStage"><div class="hm-ring" id="hmRing"></div></div>' +
       '<div class="hm-bar"><span class="hm-bar-l">智能个性化定制-镖局</span><button class="hm-dart" type="button" data-act="dartLogin">飞镖（登录）</button></div>' +
       '<div class="hm-foot">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>' +
       '<div class="hm-detail" id="hmDetail" aria-hidden="true"></div>' +
