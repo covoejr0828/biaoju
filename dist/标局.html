@@ -1134,6 +1134,16 @@ body.menu-open .mobile-menu{display:block}
 .hm.is-spread .hm-arrow,.hm.is-detail .hm-arrow{display:none}
 .hm.is-detail .hm-arrow{pointer-events:none}
 
+
+/* ================= 手机端搜索框自适应（输入框 + 搜索按钮上下堆叠） ================= */
+@media(max-width:760px){
+  .hm-search{flex-direction:column;align-items:stretch;gap:8px;padding:8px}
+  .hm-searchzone .hm-search{width:100%;max-width:calc(100vw - 28px);margin:0 auto}
+  .hm-input{width:100%;font-size:16px;padding:12px 10px}
+  .hm-btn{width:100%;padding:12px 16px;font-size:14px}
+  .hm-searchzone{padding:0 4px}
+}
+
 </style>
 </head>
 <body>
