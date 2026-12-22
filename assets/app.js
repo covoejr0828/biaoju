@@ -34,7 +34,7 @@
   var pendingBack = false;
   var curHash = null;
 
-  var LIGHT = {    green: { label: '高潜机会', short: '建议投标', color: '#1F6B4E', cls: 'tag-green', varName: 'green' },
+  var LIGHT = {    green: { label: '高潜机会', short: '建议投标', color: 'var(--green)', cls: 'tag-green', varName: 'green' },
     amber: { label: '竞争激烈', short: '谨慎评估', color: '#A9761F', cls: 'tag-amber', varName: 'amber' },
     red: { label: '高危标段', short: '建议放弃', color: '#A83229', cls: 'tag-red', varName: 'red' },
     unknown: { label: '数据不足', short: '数据不足', color: '#6B7C8E', cls: 'tag-ink', varName: 'unknown' }
@@ -106,7 +106,7 @@
 
   /* ---------------------------------------------------------- 图表 */
   function trendSVG(points, color) {
-    color = color || '#1F6B4E';
+    color = color || 'var(--green)';
     var W = 640, H = 208, pl = 46, pr = 16, pt = 16, pb = 28;
     var vals = points.map(function (p) { return p.value; });
     var max = Math.max.apply(null, vals.concat([1])) * 1.15;
@@ -174,11 +174,11 @@
       var x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
       var w = Math.min(6, 1 + it.overlap * 0.35);
       links += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) +
-        '" stroke="#1F6B4E" stroke-width="' + w.toFixed(1) + '" stroke-opacity="' + (0.12 + Math.min(0.5, it.overlap * 0.03)).toFixed(2) + '"/>';
+        '" stroke="var(--green)" stroke-width="' + w.toFixed(1) + '" stroke-opacity="' + (0.12 + Math.min(0.5, it.overlap * 0.03)).toFixed(2) + '"/>';
       var r = 9 + Math.min(9, (it.winRate || 0) * 18);
-      var col = it.abnormal >= 55 ? '#A83229' : (it.abnormal >= 35 ? '#A9761F' : '#4A5C6E');
+      var col = it.abnormal >= 55 ? '#A83229' : (it.abnormal >= 35 ? '#A9761F' : 'var(--ink-3)');
       nodes += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#fff" stroke="' + col + '" stroke-width="1.6"/>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (y + r + 12).toFixed(1) + '" text-anchor="middle" font-size="10" fill="#4A5C6E">' + esc(it.company.short) + '</text>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y + r + 12).toFixed(1) + '" text-anchor="middle" font-size="10" fill="var(--ink-3)">' + esc(it.company.short) + '</text>' +
         '<text x="' + x.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="middle" font-size="9" fill="' + col + '" font-family="monospace">' + it.overlap + '</text>';
     });
     var center = DB.companyById[centerId];
@@ -200,8 +200,8 @@
     var max = total || Math.max.apply(null, items.map(function (i) { return i.value; }).concat([1]));
     return items.map(function (it) {
       var w = Math.max(2, it.value / max * 100);
-      return '<div class="bar-row"><span style="color:#4A5C6E">' + esc(it.label) + '</span>' +
-        '<div class="bar-track"><div class="bar-fill" style="width:' + w.toFixed(1) + '%;background:' + (color || '#1F6B4E') + '"></div></div>' +
+      return '<div class="bar-row"><span style="color:var(--ink-3)">' + esc(it.label) + '</span>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + w.toFixed(1) + '%;background:' + (color || 'var(--green)') + '"></div></div>' +
         '<span class="bar-val">' + esc(it.text) + '</span></div>';
     }).join('');
   }
@@ -441,7 +441,7 @@
       '<div class="card"><div class="card-head"><h3>我的履约实力</h3><a class="hint" href="#/company/' + S.companyId + '">查看完整画像 →</a></div>' +
       '<div class="card-pad">' +
       '<div style="display:flex;gap:26px;margin-bottom:6px">' +
-      '<div><div class="kpi-label">近 3 年中标</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + awards.length + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">项</span></div></div>' +
+      '<div><div class="kpi-label">近 3 年中标</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + awards.length + ' <span style="font-size:12px;font-weight:400;color:var(--muted)">项</span></div></div>' +
       '<div><div class="kpi-label">中标总额</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + money(totalAmt) + '</div></div>' +
       '<div><div class="kpi-label">胜率</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + pct(A.fingerprint(S.companyId).winRate) + '</div></div>' +
       '</div>' + trendSVG(trend) + '</div></div>' +
@@ -476,11 +476,11 @@
       '</div></div>' +
       '<div class="card"><div class="card-head"><h3>聚合与去重</h3><span class="hint">官方源为主，聚合平台二次分发</span></div><div class="card-pad">' +
       '<div style="display:flex;gap:26px;margin-bottom:12px">' +
-      '<div><div class="kpi-label">去重后标讯</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + n(st.total) + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">条</span></div></div>' +
-      '<div><div class="kpi-label">平台原始收录</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + n(sourceRaw) + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">条</span></div></div>' +
-      '<div><div class="kpi-label">单标平均来源</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + (st.total ? (sourceRaw / st.total).toFixed(1) : '0') + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">个</span></div></div>' +
+      '<div><div class="kpi-label">去重后标讯</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + n(st.total) + ' <span style="font-size:12px;font-weight:400;color:var(--muted)">条</span></div></div>' +
+      '<div><div class="kpi-label">平台原始收录</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + n(sourceRaw) + ' <span style="font-size:12px;font-weight:400;color:var(--muted)">条</span></div></div>' +
+      '<div><div class="kpi-label">单标平均来源</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + (st.total ? (sourceRaw / st.total).toFixed(1) : '0') + ' <span style="font-size:12px;font-weight:400;color:var(--muted)">个</span></div></div>' +
       '</div>' +
-      '<div style="font-size:12px;color:#6E7E8E;line-height:1.9">' +
+      '<div style="font-size:12px;color:var(--muted);line-height:1.9">' +
       '<b>官方源</b>：全国公共资源交易平台、中国政府采购网、中国招标投标公共服务平台、中国招标投标网 —— 按行业自动归位，作为标讯主来源。<br>' +
       '<b>聚合源</b>：千里马招标网、剑鱼标讯、寻标宝（百度）、乙方宝招标、立达标讯、比地标讯网、采购与招标网 —— 作为二次分发源，' + n(st.multiSource) + ' 条标讯被 2 个以上平台同时收录，页面已合并展示并保留全部来源。' +
       '</div></div></div></div></div>' +
@@ -490,9 +490,9 @@
       circle.slice(0, 5).map(function (c) {
         return '<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed #EDF0F2">' +
           '<div style="flex:1;min-width:0">' + coLink(c.company.id, c.company.name) +
-          '<div style="font-size:11.5px;color:#6E7E8E">胜率 ' + pct(c.winRate) + ' · 异常指数 ' + c.abnormal + '</div></div>' +
+          '<div style="font-size:11.5px;color:var(--muted)">胜率 ' + pct(c.winRate) + ' · 异常指数 ' + c.abnormal + '</div></div>' +
           '<div style="width:110px"><div class="bar-track"><div class="bar-fill" style="width:' + (c.overlap / Math.max(1, circle[0].overlap) * 100) + '%"></div></div></div>' +
-          '<div class="num" style="font-size:12px;color:#4A5C6E;width:52px;text-align:right">' + c.overlap + ' 次</div></div>';
+          '<div class="num" style="font-size:12px;color:var(--ink-3);width:52px;text-align:right">' + c.overlap + ' 次</div></div>';
       }).join('') +
       (circle.length ? '' : '<div class="empty" style="padding:24px">暂无同场记录</div>') +
       '</div></div>' +
@@ -525,7 +525,7 @@
     return items.map(function (it) {
       return '<div style="display:flex;gap:10px;font-size:12.5px;line-height:1.7">' +
         '<span class="tag tag-ink" style="flex:0 0 auto;margin-top:2px">' + it[0] + '</span>' +
-        '<span style="color:#28394A">' + it[1] + '</span></div>';
+        '<span style="color:var(--ink-2)">' + it[1] + '</span></div>';
     }).join('');
   }
 
@@ -538,13 +538,13 @@
     var hit = (r.light === 'green') === !!(mine && mine.result === '中标');
     return '<div style="display:flex;align-items:center;gap:16px;padding:13px 18px;border-bottom:1px solid #EDF0F2">' +
       '<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;line-height:1.5">' + esc(p.title) + '</div>' +
-      '<div style="font-size:11.5px;color:#6E7E8E;margin-top:3px">开标 ' + p.deadline + ' · ' + esc(p.county + p.town) + ' · 预算 ' + n(Math.round(p.budget)) + ' 万</div></div>' +
+      '<div style="font-size:11.5px;color:var(--muted);margin-top:3px">开标 ' + p.deadline + ' · ' + esc(p.county + p.town) + ' · 预算 ' + n(Math.round(p.budget)) + ' 万</div></div>' +
       '<div style="text-align:right;min-width:150px">' +
       (win ? '<div style="font-size:12.5px">' + esc(coName(win.companyId)) + ' <span class="num">' + n(win.price) + ' 万</span></div>' +
         '<div style="font-size:11px;color:#93A1AE">中标下浮 ' + win.discount.toFixed(1) + '%</div>' : '') +
       '</div>' +
       '<div style="text-align:right;min-width:112px"><span class="tag ' + L.cls + ' tag-dot">推演 ' + L.short + '</span>' +
-      '<div style="font-size:11px;color:' + (hit ? '#1F6B4E' : '#A83229') + ';margin-top:4px">' + (hit ? '结论命中' : '与结果不符') + '</div></div></div>';
+      '<div style="font-size:11px;color:' + (hit ? 'var(--green)' : '#A83229') + ';margin-top:4px">' + (hit ? '结论命中' : '与结果不符') + '</div></div></div>';
   }
 
   function heroCard(p) {    var r = risk(p);
@@ -556,9 +556,9 @@
       '<span class="tag ' + L.cls + ' tag-dot">' + L.label + '</span>' +
       '<span class="countdown ' + c.cls + '">' + c.t + '</span></div>' +
       '<div style="font-size:14.5px;font-weight:600;line-height:1.5;margin:10px 0 8px;min-height:44px">' + esc(p.title) + '</div>' +
-      '<div style="display:flex;align-items:baseline;gap:6px"><span class="num" style="font-family:var(--serif);font-size:22px;font-weight:700">' + n(Math.round(p.budget)) + '</span><span style="font-size:11.5px;color:#6E7E8E">万元</span>' +
-      '<span style="margin-left:auto;font-size:11.5px;color:#6E7E8E">' + esc(p.county + p.town) + '</span></div>' +
-      '<div style="margin-top:10px;padding-top:9px;border-top:1px dashed #EDF0F2;font-size:12px;color:#6E7E8E;line-height:1.6">' +
+      '<div style="display:flex;align-items:baseline;gap:6px"><span class="num" style="font-family:var(--serif);font-size:22px;font-weight:700">' + n(Math.round(p.budget)) + '</span><span style="font-size:11.5px;color:var(--muted)">万元</span>' +
+      '<span style="margin-left:auto;font-size:11.5px;color:var(--muted)">' + esc(p.county + p.town) + '</span></div>' +
+      '<div style="margin-top:10px;padding-top:9px;border-top:1px dashed #EDF0F2;font-size:12px;color:var(--muted);line-height:1.6">' +
       '<b style="color:' + L.color + '">' + r.label + '（' + r.score + ' 分）</b> · ' + esc(top.t) + '</div></div>';
   }
 
@@ -721,26 +721,26 @@
 
   function financeTab(p, r) {
     var pay = A.payOf(p.buyerName);
-    var riskColor = { low: '#1F6B4E', mid: '#A9761F', high: '#A83229' };
+    var riskColor = { low: 'var(--green)', mid: '#A9761F', high: '#A83229' };
 
     var payCard;
     if (!pay || pay.unknown) {
       payCard = '<div class="card"><div class="card-head"><h3>采购方付款状况</h3><span class="hint">' + esc(p.buyerName) + '</span></div>' +
-        '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">该采购方为外部采集/导入主体，系统中暂无历史付款记录与财报数据。<br>' +
+        '<div class="card-pad" style="font-size:12.5px;color:var(--muted);line-height:1.9">该采购方为外部采集/导入主体，系统中暂无历史付款记录与财报数据。<br>' +
         '不臆造付款周期与涉诉情况；接入工商与司法数据后会自动补全。</div></div>';
     } else {
       payCard = '<div class="card"><div class="card-head"><h3>采购方近 5 年付款表现</h3><span class="hint">' + esc(p.buyerName) + '</span></div>' +
         '<div class="card-pad"><div style="display:flex;gap:24px;align-items:center;margin-bottom:12px">' +
-        '<div><div class="kpi-label">付款能力评分</div><div style="font-family:var(--serif);font-size:28px;font-weight:700;color:' + riskColor[pay.risk] + '">' + pay.score + '<span style="font-size:12px;color:#6E7E8E"> /100</span></div></div>' +
+        '<div><div class="kpi-label">付款能力评分</div><div style="font-family:var(--serif);font-size:28px;font-weight:700;color:' + riskColor[pay.risk] + '">' + pay.score + '<span style="font-size:12px;color:var(--muted)"> /100</span></div></div>' +
         '<div><div class="kpi-label">平均付款周期</div><div style="font-family:var(--serif);font-size:22px;font-weight:700">' + pay.avgDelay + ' <span style="font-size:12px">天</span></div></div>' +
-        '<div><div class="kpi-label">5 年趋势</div><div style="font-size:14px;font-weight:600;color:' + (pay.trend > 5 ? '#A83229' : pay.trend < -5 ? '#1F6B4E' : '#4A5C6E') + '">' + (pay.trend > 0 ? '+' : '') + pay.trend + ' 天</div></div>' +
+        '<div><div class="kpi-label">5 年趋势</div><div style="font-size:14px;font-weight:600;color:' + (pay.trend > 5 ? '#A83229' : pay.trend < -5 ? 'var(--green)' : 'var(--ink-3)') + '">' + (pay.trend > 0 ? '+' : '') + pay.trend + ' 天</div></div>' +
         '</div>' +
         '<table class="table"><thead><tr><th>年度</th><th class="num">平均付款周期</th><th class="num">准时付款率</th><th class="num">涉诉件数</th></tr></thead><tbody>' +
         pay.rows.map(function (x) {
           return '<tr><td>' + x.year + '</td><td class="num">' + x.delay + ' 天</td><td class="num">' + x.timely + '%</td><td class="num">' + x.disputes + ' 件</td></tr>';
         }).join('') + '</tbody></table>' +
-        '<div style="margin-top:12px;padding:11px 13px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:#4A5C6E;line-height:1.8">' +
-        '<b style="color:#1F6B4E">AI 摘要</b>　' + esc(A.paySummary(p.buyerName)) + '</div></div></div>';
+        '<div style="margin-top:12px;padding:11px 13px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--ink-3);line-height:1.8">' +
+        '<b style="color:var(--green)">AI 摘要</b>　' + esc(A.paySummary(p.buyerName)) + '</div></div></div>';
     }
 
     var peers = r.comps.slice(0, 3).map(function (c) {
@@ -753,7 +753,7 @@
         var f = x.f;
         return '<tr><td>' + coLink(x.c.id, x.c.short) + '</td>' +
           '<td class="num">' + n(f.rows[4].rev) + ' 万</td>' +
-          '<td class="num" style="color:' + (f.cagr >= 0 ? '#1F6B4E' : '#A83229') + '">' + (f.cagr * 100).toFixed(1) + '%</td>' +
+          '<td class="num" style="color:' + (f.cagr >= 0 ? 'var(--green)' : '#A83229') + '">' + (f.cagr * 100).toFixed(1) + '%</td>' +
           '<td class="num">' + (f.avgMargin * 100).toFixed(1) + '%</td>' +
           '<td class="num">' + (f.debtRatio * 100).toFixed(0) + '%</td>' +
           '<td class="num">' + f.cashRatio.toFixed(2) + '</td>' +
@@ -770,8 +770,8 @@
           return '<tr><td>' + r2.year + '</td><td class="num">' + n(r2.rev) + ' 万</td><td class="num">' + n(r2.np) + ' 万</td>' +
             '<td class="num">' + (r2.liab / r2.assets * 100).toFixed(0) + '%</td><td class="num">' + n(r2.ocf) + ' 万</td></tr>';
         }).join('') + '</tbody></table></div>' +
-        '<div class="card-pad" style="padding-top:0"><div style="padding:11px 13px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:#4A5C6E;line-height:1.8">' +
-        '<b style="color:#1F6B4E">AI 摘要</b>　' + esc(A.finSummary(S.companyId)) + '</div></div></div>';
+        '<div class="card-pad" style="padding-top:0"><div style="padding:11px 13px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--ink-3);line-height:1.8">' +
+        '<b style="color:var(--green)">AI 摘要</b>　' + esc(A.finSummary(S.companyId)) + '</div></div></div>';
     }
 
     return payCard + peerCard + myCard;
@@ -826,7 +826,7 @@
     var bidsRows = DB.bidsOf(p.id).slice().sort(function (a, b) { return a.price - b.price; });
     if (!bidsRows.length) {
       return '<div class="card-head" style="border-bottom:1px solid #EDF0F2"><h3>投标人名单与报价</h3><span class="hint">外部导入标讯 · 暂无投标公示数据</span></div>' +
-        '<div style="padding:18px;font-size:12.5px;color:#6E7E8E;line-height:1.9">该标段由外部表格导入，未包含投标名单与报价明细。<br>' +
+        '<div style="padding:18px;font-size:12.5px;color:var(--muted);line-height:1.9">该标段由外部表格导入，未包含投标名单与报价明细。<br>' +
         '资格自测、胜率推演与报价建议仍可正常使用；竞争画像与复盘数据会在补齐投标明细后自动更新。</div>';
     }
     var maxD = Math.max.apply(null, bidsRows.map(function (b) { return b.discount; }).concat([1]));
@@ -841,7 +841,7 @@
         return '<tr><td>' + coLink(b.companyId, cmp.name) + (b.consortium ? ' <span class="tag tag-blue">联合体</span>' : '') + (b.note ? '<div style="font-size:11px;color:#93A1AE">' + esc(b.note) + '</div>' : '') + '</td>' +
           '<td class="num' + (b.result === '中标' ? ' win' : '') + '">' + n(b.price) + '</td>' +
           '<td><div style="display:flex;align-items:center;gap:7px"><div class="disc-bar" style="flex:1"><i style="width:' + (b.discount / maxD * 100) + '%"></i></div><span class="num" style="font-size:11.5px">' + b.discount.toFixed(1) + '%</span></div></td>' +
-          '<td class="num" style="color:#6E7E8E">-' + n(Math.round(p.budget - b.price)) + '</td>' +
+          '<td class="num" style="color:var(--muted)">-' + n(Math.round(p.budget - b.price)) + '</td>' +
           '<td>' + tag + '</td></tr>';
       }).join('') + '</tbody></table></div>';
   }
@@ -860,8 +860,8 @@
   function abstainBlock(p, r) {
     return '<div class="card"><div class="card-head"><h3>胜率推演</h3><span class="hint">阶段 0 · 数据不足拒判</span></div>' +
       '<div class="card-pad"><div style="font-family:var(--serif);font-size:24px;font-weight:700;color:' + LIGHT.unknown.color + ';margin-bottom:8px">数据不足，暂不判断</div>' +
-      '<div style="font-size:13px;color:#4A5C6E;line-height:1.9">' + esc(r.abstainReason) + '</div>' +
-      '<div style="margin-top:14px;padding:12px 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;font-size:12.5px;color:#4A5C6E;line-height:2">' +
+      '<div style="font-size:13px;color:var(--ink-3);line-height:1.9">' + esc(r.abstainReason) + '</div>' +
+      '<div style="margin-top:14px;padding:12px 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;font-size:12.5px;color:var(--ink-3);line-height:2">' +
       '本标段缺少：<b>历史投标明细</b>（无法计算同场重叠与报价指纹）· <b>采购方历史合同与供应商数据</b>（无法评估偏好与回款）· <b>结构化招标文件条款</b>（无法核对资格）。<br>' +
       '按「缺失即禁用」原则，系统不输出胜率分、竞对预测与三档报价，也不做随机补值。接入真实数据后本页会自动恢复计算。</div>' +
       '<div style="margin-top:12px;font-size:11.5px;color:#93A1AE;line-height:1.8">字段状态：项目编号 ' + (p.code ? '有' : '缺失') + ' · 预算 ' + (p.budget > 0 ? '有' : '缺失') + ' · 开标时间 ' + (p.deadline ? '有' : '缺失') + ' · 来源链接 ' + (p.url ? '有' : '缺失') + '</div>' +
@@ -874,7 +874,7 @@
     var preds = A.predictBidders(p, S.companyId);
     var quotes = A.quoteTiers(p);
     return '<div class="card"><div class="card-head"><h3>Go / No-Go 胜率灯</h3><span class="hint">可解释因子加权 · 满分 100</span></div>' +
-      (p.imported ? '<div style="margin:14px 18px 0;padding:9px 12px;background:#FAF1E0;border:1px solid #F0DFC0;border-radius:8px;font-size:11.5px;color:#7A5310;line-height:1.6">该标段为外部' + (p.real ? '采集' : '导入') + '数据：采购方历史画像与投标明细缺失，下列对手为行业企业池推算，仅供参考。</div>' : '') +
+      (p.imported ? '<div style="margin:14px 18px 0;padding:9px 12px;background:var(--amber-soft);border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--amber);line-height:1.6">该标段为外部' + (p.real ? '采集' : '导入') + '数据：采购方历史画像与投标明细缺失，下列对手为行业企业池推算，仅供参考。</div>' : '') +
       '<div class="card-pad"><div class="gauge-wrap">' +
       '<div class="gauge">' + gaugeSVG(r.score, L.color) + '<div class="gv"><b style="color:' + L.color + '">' + r.score + '</b><span>推演得分</span></div></div>' +
       '<div><div class="light-title" style="color:' + L.color + '">' + r.label + '</div>' +
@@ -913,11 +913,11 @@
 
   function competeTab(p, r) {
     if (r.abstain) return '<div class="card"><div class="card-head"><h3>竞争画像</h3><span class="hint">阶段 0 · 数据不足拒判</span></div>' +
-      '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">该标段来自公开公告采集或外部导入：没有历史投标名单、报价与中标明细，系统无法计算同场重叠、行为指纹与竞争关系网络，<b>不展示推演对手</b>。<br>数据补齐后（导入含投标明细的数据）本页会自动恢复。</div></div>';
+      '<div class="card-pad" style="font-size:12.5px;color:var(--muted);line-height:1.9">该标段来自公开公告采集或外部导入：没有历史投标名单、报价与中标明细，系统无法计算同场重叠、行为指纹与竞争关系网络，<b>不展示推演对手</b>。<br>数据补齐后（导入含投标明细的数据）本页会自动恢复。</div></div>';
     var top = r.comps.filter(function (c) { return c.overlap > 0; }).slice(0, 7);
     return '<div class="card"><div class="card-head"><h3>竞争关系网络</h3><span class="hint">线宽 = 同场次数</span></div>' +
       '<div class="card-pad net-wrap">' + networkSVG(S.companyId, top) +
-      '<div class="net-legend"><span><i style="background:#A83229"></i>高异常指数</span><span><i style="background:#A9761F"></i>行为可疑</span><span><i style="background:#4A5C6E"></i>正常</span><span><i style="background:#1F6B4E"></i>与本企业同场</span></div>' +
+      '<div class="net-legend"><span><i style="background:#A83229"></i>高异常指数</span><span><i style="background:#A9761F"></i>行为可疑</span><span><i style="background:var(--ink-3)"></i>正常</span><span><i style="background:var(--green)"></i>与本企业同场</span></div>' +
       '</div></div>' +
 
       '<div class="card" style="margin-top:14px"><div class="card-head"><h3>对手行为指纹</h3><span class="hint">重叠率 = 同场次数 / 本企业参投次数</span></div>' +
@@ -929,11 +929,11 @@
           '<td class="num">' + pct(c.overlap / Math.max(1, A.fingerprint(S.companyId).n)) + '</td>' +
           '<td class="num">' + fp.minDisc + '% – ' + fp.maxDisc + '% <span style="color:#93A1AE;font-size:11px">均 ' + fp.avgDisc + '%</span></td>' +
           '<td class="num">' + pct(c.winRate) + '</td>' +
-          '<td class="num" style="color:' + (c.abnormal >= 55 ? '#A83229' : c.abnormal >= 35 ? '#A9761F' : '#6E7E8E') + '">' + c.abnormal + '</td>' +
+          '<td class="num" style="color:' + (c.abnormal >= 55 ? '#A83229' : c.abnormal >= 35 ? '#A9761F' : 'var(--muted)') + '">' + c.abnormal + '</td>' +
           '<td><a class="check-src" href="#/company/' + c.id + '">画像</a></td></tr>';
       }).join('') + '</tbody></table></div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>算法说明</h3></div><div class="card-pad" style="font-size:12.5px;color:#4A5C6E;line-height:1.9">' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>算法说明</h3></div><div class="card-pad" style="font-size:12.5px;color:var(--ink-3);line-height:1.9">' +
       '竞对不从“行业里还有谁”主观列举，而是从历史投标大名单中计算：同一标段、同一采购人、相邻时间段内，反复与本企业同时出现在投标人名单中的企业即为真实竞争对手。同场频次越高，竞争关系越紧密。' +
       '本页所有数字均由投标明细实时汇总，点击企业可查看其完整行为指纹。</div></div>';
   }
@@ -943,12 +943,12 @@
     var pctv = Math.round(q.passed / q.total * 100);
     return '<div class="card"><div class="card-head"><h3>' + (p.imported ? '资格审查 · 行业模板参考（非原文结论）' : '资格自测（按结构化条件逐项比对）') + '</h3><span class="hint">比对对象：' + esc(DB.companyById[S.companyId].name) + '</span></div>' +
       '<div class="card-pad">' +
-      (p.imported ? '<div style="margin-bottom:12px;padding:10px 13px;background:#FAF1E0;border:1px solid #F0DFC0;border-radius:8px;font-size:12px;color:#7A5310;line-height:1.7">' +
+      (p.imported ? '<div style="margin-bottom:12px;padding:10px 13px;background:var(--amber-soft);border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--amber);line-height:1.7">' +
         '<b>注意：</b>该标段为外部' + (p.real ? '采集' : '导入') + '标讯，系统只拿到了公告标题与基础字段，下面的资格条件是按「' + esc(p.industry) + '」行业通用模板推断的，<b>不是该公告的真实条款</b>。请以原文与招标文件为准。</div>' : '') +
       '<div class="score-strip">' +
       '<div><div class="lbl">资格匹配度</div><div class="big">' + pctv + '%</div></div>' +
-      '<div style="flex:1"><div class="bar-track" style="height:8px"><div class="bar-fill" style="width:' + pctv + '%;background:' + (gaps.length ? '#A9761F' : '#1F6B4E') + '"></div></div>' +
-      '<div style="font-size:12px;color:#6E7E8E;margin-top:7px">已比对 <b>' + q.total + '</b> 项硬性条件，通过 <b style="color:#1F6B4E">' + q.passed + '</b> 项' + (gaps.length ? '，缺口 <b style="color:#A83229">' + gaps.length + '</b> 项' : '') + '</div></div></div>' +
+      '<div style="flex:1"><div class="bar-track" style="height:8px"><div class="bar-fill" style="width:' + pctv + '%;background:' + (gaps.length ? '#A9761F' : 'var(--green)') + '"></div></div>' +
+      '<div style="font-size:12px;color:var(--muted);margin-top:7px">已比对 <b>' + q.total + '</b> 项硬性条件，通过 <b style="color:var(--green)">' + q.passed + '</b> 项' + (gaps.length ? '，缺口 <b style="color:#A83229">' + gaps.length + '</b> 项' : '') + '</div></div></div>' +
       q.items.map(function (it) {
         return '<div class="check-item ' + (it.pass ? 'ok' : 'ng') + '">' +
           '<span class="ck-ico ' + (it.pass ? 'ok' : 'ng') + '">' + (it.pass ? '✓' : '!') + '</span>' +
@@ -957,7 +957,7 @@
           '<button class="check-src" data-act="doc" data-id="' + p.id + '" data-clause="' + it.clause + '">原文 P' + ((p.clauses.filter(function (c) { return c.id === it.clause; })[0] || {}).page || 2) + '</button>' +
           '</div>';
       }).join('') +
-      (!p.imported && gaps.length ? '<div style="margin-top:12px;padding:12px 14px;background:#FEF9F8;border:1px solid #F1D8D4;border-radius:9px;font-size:12.5px;color:#7A2A22;line-height:1.8">' +
+      (!p.imported && gaps.length ? '<div style="margin-top:12px;padding:12px 14px;background:var(--red-soft);border:1px solid var(--line);border-radius:9px;font-size:12.5px;color:#7A2A22;line-height:1.8">' +
         '<b>结论：</b>存在 ' + gaps.length + ' 项资格缺口，若直接投标将触发废标条款（第五章 5.4 第 3 项）。建议：' +
         (gaps.some(function (g) { return g.k === '人员'; }) ? '与具备一级建造师的企业组建联合体；' : '') +
         (gaps.some(function (g) { return g.k === '财务'; }) ? '以母公司财务报表或银行授信补充证明；' : '') +
@@ -970,10 +970,10 @@
       '<div class="card-pad"><div class="chips">' + p.sources.map(function (n) {
         return '<span class="tag tag-blue">' + esc(n) + '</span>';
       }).join('') + '</div>' +
-      '<div style="font-size:12px;color:#6E7E8E;margin-top:10px">该标段共被 <b>' + p.sourceCount + '</b> 个平台收录，经项目编号与采购人、预算金额比对后去重为 1 条标讯。</div></div></div>' +
+      '<div style="font-size:12px;color:var(--muted);margin-top:10px">该标段共被 <b>' + p.sourceCount + '</b> 个平台收录，经项目编号与采购人、预算金额比对后去重为 1 条标讯。</div></div></div>' +
       '<div class="card"><div class="card-head"><h3>招标文件原文锚点</h3><span class="hint">AI 结论均可双向跳转回原文</span></div>' +
       '<div class="card-pad">' +
-      '<div style="font-size:12.5px;color:#6E7E8E;margin-bottom:12px;line-height:1.8">下列条目为系统从 PDF 招标文件中结构化抽取的条款锚点，点击任意条款可打开原文并自动定位高亮。资格审查、报价测算中的每一个指标都绑定到具体条款，杜绝大模型自由发挥。</div>' +
+      '<div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.8">下列条目为系统从 PDF 招标文件中结构化抽取的条款锚点，点击任意条款可打开原文并自动定位高亮。资格审查、报价测算中的每一个指标都绑定到具体条款，杜绝大模型自由发挥。</div>' +
       p.clauses.map(function (c) {
         return '<div class="clause" data-act="doc" data-id="' + p.id + '" data-clause="' + c.id + '">' +
           '<span class="cn">' + c.no + '</span>' +
@@ -986,7 +986,7 @@
   function riskTab(p, buyer, r) {
     if (!buyer || buyer.unknown) {
       return '<div class="card"><div class="card-head"><h3>采购方回款与履约画像</h3><span class="hint">' + esc(p.buyerName || '采购人未载明') + '</span></div>' +
-        '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">该采购方暂无历史合同、付款与涉诉数据，系统不生成资金集中度、付款周期、验收周期等指标，也不做补值。<br>数据接入后本页会自动补全。</div></div>';
+        '<div class="card-pad" style="font-size:12.5px;color:var(--muted);line-height:1.9">该采购方暂无历史合同、付款与涉诉数据，系统不生成资金集中度、付款周期、验收周期等指标，也不做补值。<br>数据接入后本页会自动补全。</div></div>';
     }
     var bAwards = A.buyerAwards(p.buyerName);
     var suppliers = {};
@@ -996,10 +996,10 @@
 
     return '<div class="card"><div class="card-head"><h3>采购方回款与履约画像</h3><span class="hint">' + esc(buyer ? buyer.name : p.buyerName) + '</span></div>' +
       '<div class="card-pad">' +
-      '<div class="risk-row"><span class="rk">资金集中度</span><span class="rv" style="color:' + (buyer.topShare >= 0.7 ? '#A83229' : buyer.topShare >= 0.5 ? '#A9761F' : '#1F6B4E') + '">近 3 年 ' + Math.round(buyer.topShare * 100) + '% 合同额流向 ' + esc(coName(buyer.topSupplier)) + '</span><div class="risk-meter"><i style="width:' + (buyer.topShare * 100) + '%;background:' + LIGHT[buyer.topShare >= 0.7 ? 'red' : buyer.topShare >= 0.5 ? 'amber' : 'green'].color + '"></i></div></div>' +
+      '<div class="risk-row"><span class="rk">资金集中度</span><span class="rv" style="color:' + (buyer.topShare >= 0.7 ? '#A83229' : buyer.topShare >= 0.5 ? '#A9761F' : 'var(--green)') + '">近 3 年 ' + Math.round(buyer.topShare * 100) + '% 合同额流向 ' + esc(coName(buyer.topSupplier)) + '</span><div class="risk-meter"><i style="width:' + (buyer.topShare * 100) + '%;background:' + LIGHT[buyer.topShare >= 0.7 ? 'red' : buyer.topShare >= 0.5 ? 'amber' : 'green'].color + '"></i></div></div>' +
       '<div class="risk-row"><span class="rk">平均付款周期</span><span class="rv">' + buyer.payDelay + ' 天 <span style="color:#93A1AE">（合同约定 30 天）</span></span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.payDelay / 2.2) + '%;background:' + (buyer.payDelay > 120 ? '#A83229' : '#A9761F') + '"></i></div></div>' +
       '<div class="risk-row"><span class="rk">验收结算周期</span><span class="rv">' + buyer.acceptDays + ' 天 <span style="color:#93A1AE">（中标公告→履约验收公告）</span></span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.acceptDays / 1.9) + '%;background:#A9761F"></i></div></div>' +
-      '<div class="risk-row"><span class="rk">司法纠纷</span><span class="rv">涉买卖合同/建设工程施工合同纠纷被诉 ' + buyer.disputes + ' 件，标的合计 ' + n(buyer.disputeAmount) + ' 万元</span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.disputes * 8) + '%;background:' + (buyer.disputes > 6 ? '#A83229' : '#1F6B4E') + '"></i></div></div>' +
+      '<div class="risk-row"><span class="rk">司法纠纷</span><span class="rv">涉买卖合同/建设工程施工合同纠纷被诉 ' + buyer.disputes + ' 件，标的合计 ' + n(buyer.disputeAmount) + ' 万元</span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.disputes * 8) + '%;background:' + (buyer.disputes > 6 ? '#A83229' : 'var(--green)') + '"></i></div></div>' +
       '<div class="risk-row"><span class="rk">历史招标</span><span class="rv">近 3 年共 ' + buyer.histAwards + ' 个标段，累计合同额约 ' + money(buyer.contract3y) + '</span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.histAwards) + '%;background:#2A527A"></i></div></div>' +
       '</div></div>' +
 
@@ -1027,13 +1027,13 @@
   function buyerMini(b) {
     if (!b) return '';
     function row(k, v, color) {
-      return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span style="color:#6E7E8E">' + k + '</span>' +
-        '<span class="num" style="font-weight:600;color:' + (color || '#28394A') + '">' + v + '</span></div>';
+      return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span style="color:var(--muted)">' + k + '</span>' +
+        '<span class="num" style="font-weight:600;color:' + (color || 'var(--ink-2)') + '">' + v + '</span></div>';
     }
-    return row('资金集中度', Math.round(b.topShare * 100) + '%', b.topShare >= 0.7 ? '#A83229' : b.topShare >= 0.5 ? '#A9761F' : '#1F6B4E') +
+    return row('资金集中度', Math.round(b.topShare * 100) + '%', b.topShare >= 0.7 ? '#A83229' : b.topShare >= 0.5 ? '#A9761F' : 'var(--green)') +
       row('历史招标', b.histAwards + ' 个标段') +
-      row('平均付款周期', b.payDelay + ' 天', b.payDelay > 120 ? '#A83229' : '#28394A') +
-      row('司法纠纷', b.disputes + ' 件', b.disputes > 6 ? '#A83229' : '#28394A');
+      row('平均付款周期', b.payDelay + ' 天', b.payDelay > 120 ? '#A83229' : 'var(--ink-2)') +
+      row('司法纠纷', b.disputes + ' 件', b.disputes > 6 ? '#A83229' : 'var(--ink-2)');
   }
 
   function sidePanel(p, r, q) {
@@ -1042,7 +1042,7 @@
       return '<div class="card"><div class="card-head"><h3>决策速览</h3><span class="hint">数据不足</span></div>' +
         '<div class="card-pad">' +
         '<div style="font-family:var(--serif);font-size:17px;font-weight:700;color:' + LIGHT.unknown.color + '">数据不足，暂不判断</div>' +
-        '<div style="font-size:12px;color:#6E7E8E;line-height:1.9;margin-top:8px">' + esc(r.abstainReason) + '</div>' +
+        '<div style="font-size:12px;color:var(--muted);line-height:1.9;margin-top:8px">' + esc(r.abstainReason) + '</div>' +
         '<button class="btn btn-green" style="width:100%;margin-top:14px" data-act="watch" data-id="' + p.id + '">' + (S.watched[p.id] ? '★ 已加入关注' : '☆ 加入关注并推送开标提醒') + '</button>' +
         '</div></div>';
     }
@@ -1053,9 +1053,9 @@
       '<div class="gauge" style="width:78px;height:78px">' + gaugeSVG(r.score, L.color).replace('viewBox="0 0 106 106"', 'viewBox="0 0 106 106"') +
       '<div class="gv"><b style="font-size:19px;color:' + L.color + '">' + r.score + '</b></div></div>' +
       '<div><div style="font-family:var(--serif);font-size:17px;font-weight:700;color:' + L.color + '">' + r.label + '</div>' +
-      '<div style="font-size:11.5px;color:#6E7E8E">胜率灯 · 满分 100</div></div></div>' +
+      '<div style="font-size:11.5px;color:var(--muted)">胜率灯 · 满分 100</div></div></div>' +
       r.factors.slice(0, 3).map(function (f) {
-        return '<div style="display:flex;gap:8px;font-size:12px;padding:5px 0;color:#4A5C6E"><span class="num" style="width:34px;text-align:right;color:' + (f.d < 0 ? '#A83229' : '#1F6B4E') + '">' + (f.d > 0 ? '+' : '') + f.d + '</span><span>' + esc(f.t) + '</span></div>';
+        return '<div style="display:flex;gap:8px;font-size:12px;padding:5px 0;color:var(--ink-3)"><span class="num" style="width:34px;text-align:right;color:' + (f.d < 0 ? '#A83229' : 'var(--green)') + '">' + (f.d > 0 ? '+' : '') + f.d + '</span><span>' + esc(f.t) + '</span></div>';
       }).join('') +
       '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #EDF0F2">' +
       '<div class="fg-title" style="font-size:11px;color:#93A1AE;letter-spacing:.1em;margin-bottom:8px">采购方画像</div>' +
@@ -1064,7 +1064,7 @@
       '</div>' +
       '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #EDF0F2">' +
       '<div class="fg-title" style="font-size:11px;color:#93A1AE;letter-spacing:.1em;margin-bottom:6px">资格自测</div>' +
-      '<div style="display:flex;align-items:center;gap:8px"><div class="bar-track" style="flex:1"><div class="bar-fill" style="width:' + pctv + '%;background:' + (q.passed === q.total ? '#1F6B4E' : '#A9761F') + '"></div></div>' +
+      '<div style="display:flex;align-items:center;gap:8px"><div class="bar-track" style="flex:1"><div class="bar-fill" style="width:' + pctv + '%;background:' + (q.passed === q.total ? 'var(--green)' : '#A9761F') + '"></div></div>' +
       '<span class="num" style="font-size:12px">' + q.passed + '/' + q.total + '</span></div>' +
       '<a class="check-src" data-act="tab" data-v="qualify" style="display:inline-block;margin-top:8px">查看逐项比对 →</a>' +
       '</div>' +
@@ -1153,7 +1153,7 @@
       '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed #EDF0F2">' +
       '<div class="kpi-label" style="margin-bottom:6px">标王项目</div>' +
       (king ? '<div style="font-size:13px;line-height:1.6">' + esc(DB.projectById(king.projectId).title) + '</div>' +
-        '<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span class="num" style="font-family:var(--serif);font-size:20px;font-weight:700">' + n(king.amount) + '</span><span style="font-size:11.5px;color:#6E7E8E">万元 · ' + king.date + '</span></div>' : '<div style="font-size:12.5px;color:#93A1AE">暂无中标记录</div>') +
+        '<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span class="num" style="font-family:var(--serif);font-size:20px;font-weight:700">' + n(king.amount) + '</span><span style="font-size:11.5px;color:var(--muted)">万元 · ' + king.date + '</span></div>' : '<div style="font-size:12.5px;color:#93A1AE">暂无中标记录</div>') +
       '</div></div></div>' +
       '</div></div>' +
 
@@ -1164,7 +1164,7 @@
       kv('下浮率均值', '<b>' + fp.avgDisc + '%</b>（标准差 ' + fp.sd + ' 个百分点）') +
       kv('常见区间', fp.minDisc + '% – ' + fp.maxDisc + '%') +
       kv('联合体偏好', pct(fp.consortiumRate) + ' 的标段以联合体形式投标') +
-      kv('弃标 / 废标率', '<b style="color:' + (fp.abortRate > 0.15 ? '#A83229' : '#28394A') + '">' + pct(fp.abortRate) + '</b>') +
+      kv('弃标 / 废标率', '<b style="color:' + (fp.abortRate > 0.15 ? '#A83229' : 'var(--ink-2)') + '">' + pct(fp.abortRate) + '</b>') +
       kv('复投胜率', '对同一采购人复投 ' + Math.max(1, Math.round(fp.n / 12)) + ' 次，胜率 ' + pct(fp.winRate) + '') +
       '</div></div></div></div></div></div>' +
 
@@ -1177,8 +1177,8 @@
           '<td class="num">' + (r2.liab / r2.assets * 100).toFixed(0) + '%</td>' +
           '<td class="num">' + n(r2.ocf) + ' 万</td><td class="num">' + n(r2.ar) + ' 万</td></tr>';
       }).join('') : '') + '</tbody></table></div>' +
-      '<div class="card-pad" style="padding-top:0"><div style="padding:12px 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;font-size:12.5px;color:#4A5C6E;line-height:1.85">' +
-      '<b style="color:#1F6B4E">AI 财务摘要</b>　' + esc(A.finSummary(cid)) + '</div></div></div></div>' +
+      '<div class="card-pad" style="padding-top:0"><div style="padding:12px 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;font-size:12.5px;color:var(--ink-3);line-height:1.85">' +
+      '<b style="color:var(--green)">AI 财务摘要</b>　' + esc(A.finSummary(cid)) + '</div></div></div></div>' +
 
       '<div class="section"><div class="grid g-2">' +
       '<div class="card"><div class="card-head"><h3>竞争关系网络</h3><span class="hint">同场次数越多，线越粗</span></div>' +
@@ -1194,7 +1194,7 @@
 
       '<div class="section"><div class="grid g-2">' +
       '<div class="card"><div class="card-head"><h3>客户（采购方）生态</h3><span class="hint">真实合同关系，非工商关联</span></div><div class="card-pad">' +
-      (buyersTop.length ? barRows(buyersTop, '#1F6B4E') : '<div class="empty" style="padding:24px">暂无中标记录</div>') + '</div></div>' +
+      (buyersTop.length ? barRows(buyersTop, 'var(--green)') : '<div class="empty" style="padding:24px">暂无中标记录</div>') + '</div></div>' +
       '<div class="card"><div class="card-head"><h3>中标明细</h3><span class="hint">近 3 年</span></div><div class="card-pad" style="padding:0 0 6px">' +
       '<table class="table"><thead><tr><th>标段</th><th class="num">金额</th><th>日期</th></tr></thead><tbody>' +
       awards.slice(0, 7).map(function (a) {
@@ -1266,7 +1266,7 @@
   function openCompanyPicker() {
     openModal(
       '<div class="modal-head"><h3>切换演示身份</h3><button class="modal-close" data-act="close-modal">✕</button></div>' +
-      '<div class="modal-body" style="max-height:66vh"><div style="font-size:12.5px;color:#6E7E8E;margin-bottom:12px;line-height:1.8">切换后，全站标讯的胜率灯、资格自测、竞争圈都会以该企业视角重新计算——这正是本平台“场景嵌入式背调”的核心。</div>' +
+      '<div class="modal-body" style="max-height:66vh"><div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.8">切换后，全站标讯的胜率灯、资格自测、竞争圈都会以该企业视角重新计算——这正是本平台“场景嵌入式背调”的核心。</div>' +
       '<input class="input" id="coSearch" placeholder="搜索企业：名称 / 简称 / 城市" autocomplete="off" style="margin-bottom:12px" />' +
       '<div id="coPickList">' + coPickListHTML('') + '</div></div>'
     );
@@ -1344,17 +1344,17 @@
     openModal(
       '<div class="modal-head"><h3>导入真实标讯</h3><button class="modal-close" data-act="close-modal">✕</button></div>' +
       '<div class="modal-body">' +
-      '<div style="font-size:12.5px;color:#4A5C6E;line-height:1.9;margin-bottom:12px">' +
+      '<div style="font-size:12.5px;color:var(--ink-3);line-height:1.9;margin-bottom:12px">' +
       '<b>用法</b>：把从招标平台导出的表格<b>整块复制粘贴</b>进来（Excel 直接复制即可，支持制表符），或上传 <code>.csv</code> / <code>.txt</code>。' +
       '第一行保留表头，至少需要「项目名称」，建议包含：项目编号、采购人、预算（万元）、开标时间、省 / 市 / 区县 / 乡镇、行业、来源平台。' +
       '缺少的地区会自动在行政树中创建分支；重复项目按「项目编号 + 名称」自动去重。</div>' +
       '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">' +
-      '<input type="file" id="impFile" accept=".csv,.txt" style="font-size:12px;color:#4A5C6E">' +
+      '<input type="file" id="impFile" accept=".csv,.txt" style="font-size:12px;color:var(--ink-3)">' +
       '<button class="btn btn-ghost btn-sm" data-act="impSample">填入示例数据</button>' +
       '<span style="font-size:11.5px;color:#93A1AE">.xlsx 请先另存为 CSV，或直接在 Excel 里选中区域复制</span>' +
       '</div>' +
       '<textarea id="impText" class="input" style="height:230px;font-family:var(--mono);font-size:12px;padding:10px;line-height:1.7;resize:vertical" placeholder="项目名称,项目编号,采购人,预算,开标时间,省,市,区县,乡镇,行业,来源"></textarea>' +
-      '<div id="impMsg" style="font-size:12px;margin-top:8px;color:#6E7E8E"></div>' +
+      '<div id="impMsg" style="font-size:12px;margin-top:8px;color:var(--muted)"></div>' +
       '</div>' +
       '<div class="modal-foot"><span style="margin-right:auto;font-size:11.5px;color:#93A1AE">导入后立即并入检索、资格审查与胜率推演</span>' +
       '<button class="btn btn-ghost" data-act="close-modal">取消</button>' +
@@ -1453,7 +1453,7 @@
     var samples = (D.samples || []).map(function (s, i) {
       return '<div class="card" style="margin-top:12px"><div class="card-head"><h3>' + esc((s.doc || '').slice(0, 44) || ('条款 ' + s.clause_id)) + '</h3>' +
         '<span class="hint">第 ' + s.page + ' 页 · ' + esc(s.type) + ' · 置信 ' + s.confidence + '</span></div>' +
-        '<div class="card-pad"><div style="font-size:12.5px;line-height:1.8;color:#28394A">' + esc(s.quote) + '</div>' +
+        '<div class="card-pad"><div style="font-size:12.5px;line-height:1.8;color:var(--ink-2)">' + esc(s.quote) + '</div>' +
         '<pre style="margin-top:8px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11.5px;overflow:auto">' + esc(JSON.stringify(s.rule)) + '</pre>' +
         '<div style="font-size:11px;color:#93A1AE">证据：第 ' + s.page + ' 页 · ' + esc(s.clause_id) + '</div></div></div>';
     }).join('');
@@ -1526,7 +1526,7 @@
       kpi('k-green', '投标人记录', (m.total_bidders || 0) + '<small>条</small>', '含报价 / 得分 / 排名') +
       kpi('k-red', '不同投标人', (m.unique_names || 0) + '<small>家</small>', '按名称去重（未做实体对齐）') +
       '</div>' +
-      '<div class="card" style="margin-top:16px"><div class="card-pad" style="font-size:12.5px;color:#4A5C6E;line-height:1.9">' +
+      '<div class="card" style="margin-top:16px"><div class="card-pad" style="font-size:12.5px;color:var(--ink-3);line-height:1.9">' +
       '这是目前平台里<b>唯一的真实「投标人名单 + 中标结果」数据</b>：每条公示包含全部候选人的名字、报价、综合得分与排名。' +
       '数据经大模型从网页快照中抽取，尚未人工复核；用于训练前须抽样确认。' +
       '</div></div>' +
