@@ -1522,6 +1522,48 @@
     );
   }
 
+
+  /* ---------------------------------------------------------- 首页 */
+  function renderHome() {
+    var st = A.stats();
+    var realN = (window.REAL_TENDERS || []).length;
+    var cards = [
+      { ic: '检', t: '标讯检索', a: '招标公告 · 采购公告', b: '关键词 · 排除词 · 行业', href: '#/search' },
+      { ic: '览', t: '情报看板', a: '今日摘要 · 高潜推荐', b: '三盏灯 · 数据源覆盖', href: '#/board' },
+      { ic: '画', t: '竞争画像', a: '对手网络 · 行为指纹', b: '同场重叠 · 中标走势', href: '#/company' },
+      { ic: '审', t: '条款审查', a: '招标文件 · 条款抽取', b: '规则 DSL · 原文证据', href: '#/clauses' },
+      { ic: '果', t: '中标结果', a: '中标候选人 · 投标报价', b: '得分排名 · 真实公示', href: '#/awards' },
+      { ic: '区', t: '四级区划下钻', a: '31 个省级行政区', b: '省 · 市 · 区县 · 乡镇', href: '#/search' },
+      { ic: '额', t: '金额分类', a: '预算 7 档分层', b: '未载明不补值', href: '#/board' },
+      { ic: '财', t: '财务与付款', a: '近 5 年财报 · 付款周期', b: '回款风险评分', href: '#/company' }
+    ];
+    html(
+      '<div class="home">' +
+      '<section class="home-hero">' +
+      '<h1 class="home-title">找标讯，看竞争，做决策，就上<span>标局</span></h1>' +
+      '<p class="home-sub">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</p>' +
+      '<div class="home-search">' +
+      '<input id="homeSearch" class="home-input" autocomplete="off" placeholder="请输入项目名称、采购人、行业或关键词，例如：食堂、信息化、道路" />' +
+      '<button class="home-search-btn" data-act="homeSearch">搜索</button>' +
+      '</div>' +
+      '<div class="home-banner"><b>全国招标项目与采购情报查询平台</b>　标局聚合政府采购、公共资源交易等公开公告，提供标讯检索、竞争画像、条款审查、中标结果四类能力，帮助中小供应商从“看到公告”走到“判断值不值得投”。</div>' +
+      '<div class="home-stats"><span>在库标讯 <b>' + n(st.total) + '</b> 条</span><span>真实抓取 <b>' + n(realN) + '</b> 条</span><span>平台来源 <b>' + st.sources + '</b> 个</span><span>区划节点 <b>' + n(st.regions) + '</b> 个</span></div>' +
+      '</section>' +
+      '<section class="home-grid">' + cards.map(function (c) {
+        return '<a class="home-card" href="' + c.href + '"><span class="home-ico">' + c.ic + '</span>' +
+          '<span class="home-card-txt"><span class="home-card-t">' + c.t + '</span><span class="home-card-a">' + c.a + '</span><span class="home-card-a">' + c.b + '</span></span></a>';
+      }).join('') + '</section>' +
+      '<div class="home-foot">数据来自公开渠道 · 真实抓取与演示样例分别标注 · 数据不足时拒判，不编造结论</div>' +
+      '</div>'
+    );
+  }
+
+  function doHomeSearch() {
+    var el = document.getElementById('homeSearch');
+    S.q = el ? el.value.trim() : (S.q || '');
+    location.hash = '#/search';
+  }
+
   function parseHash() {
     var h = location.hash.replace(/^#/, '') || '/board';
     var parts = h.split('/').filter(Boolean);
@@ -1551,6 +1593,7 @@
     else if (r.path === 'search') renderSearch();
     else if (r.path === 'clauses') renderClauses();
     else if (r.path === 'awards') renderAwards();
+    else if (r.path === 'home') renderHome();
     else renderBoard();
     window.scrollTo(0, 0);
     syncNav(r.path);
@@ -1602,6 +1645,7 @@
       return;
     }
     if (act === 'noop') return;
+    if (act === 'homeSearch') { doHomeSearch(); return; }
     if (act === 'toggleRegion') {
       e.stopPropagation();
       S.openRegions[rid] = !S.openRegions[rid];
@@ -1716,6 +1760,7 @@
   });
 
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target && e.target.id === 'homeSearch') { e.preventDefault(); doHomeSearch(); return; }
     if (e.key === 'Escape') closeModal();
   });
 
@@ -1771,6 +1816,6 @@
 
   clock();
   syncIdentity();
-  if (!location.hash) { location.hash = '#/board'; }
+  if (!location.hash) { location.hash = '#/home'; }
   route();
 })();
