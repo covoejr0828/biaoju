@@ -1529,9 +1529,53 @@
 
 
 
+  /* ---------------------------------------------------------- 登录态（演示） */
+  var AUTH_KEY = 'biaoju_auth_v1';
+  var RECENT_KEY = 'biaoju_recent_v1';
+  var pendingTarget = null;
+  var pendingLabel = '';
+  var PATH_LABELS = { board: '情报看板', search: '标讯检索', company: '竞争画像', clauses: '条款审查', awards: '中标结果', project: '项目详情', import: '导入标讯' };
+  var MODULE_PATHS = ['board', 'search', 'company', 'clauses', 'awards'];
+  function isAuthed() { try { return localStorage.getItem(AUTH_KEY) === '1'; } catch (e) { return false; } }
+  function setAuthed(v) { try { v ? localStorage.setItem(AUTH_KEY, '1') : localStorage.removeItem(AUTH_KEY); } catch (e) {} }
+  function syncAuthUI() { document.body.classList.toggle('guest', !isAuthed()); }
+  function getRecent() { try { var a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function pushRecent(path) {
+    if (MODULE_PATHS.indexOf(path) < 0) return;
+    var a = getRecent().filter(function (x) { return x.path !== path; });
+    a.unshift({ path: path, label: PATH_LABELS[path] });
+    if (a.length > 4) a = a.slice(0, 4);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+  function openLoginModal(label) {
+    openModal(
+      '<div class="modal-head"><h3>登录后继续</h3><button class="modal-close" data-act="close-modal">✕</button></div>' +
+      '<div class="modal-body lg-modal">' +
+      '<div class="lg-lead">登录后使用【' + esc(label || '标局') + '】</div>' +
+      '<div class="lg-desc">当前为未登录展示态。点击下方按钮，以演示身份「鼎新建设」一键进入完整功能。</div>' +
+      '<button class="lg-btn" type="button" data-act="demoLogin">一键演示登录</button>' +
+      '<button class="lg-cancel" type="button" data-act="close-modal">暂不登录</button>' +
+      '</div>'
+    );
+  }
+
   /* ---------------------------------------------------------- 首页：搜索入口 + 五大模块 */
   function renderHome() {
     var ex = ['食堂', '智慧化', '道路'];
+    var authed = isAuthed();
+    var after = '';
+    if (authed) {
+      var rec = getRecent();
+      if (rec.length) after = '<div class="hm-recent"><span>最近访问</span>' + rec.map(function (x) { return '<a href="#/' + x.path + '">' + esc(x.label) + '</a>'; }).join('') + '</div>';
+    } else {
+      after = '<div class="hm-mods">' +
+        '<a class="hm-mod" href="#/board"><span class="hm-mod-t">情报看板</span><span class="hm-mod-d">今日摘要与高潜标段</span></a>' +
+        '<a class="hm-mod" href="#/search"><span class="hm-mod-t">标讯检索</span><span class="hm-mod-d">按地区、行业、关键词找标</span></a>' +
+        '<a class="hm-mod" href="#/company"><span class="hm-mod-t">竞争画像</span><span class="hm-mod-d">对手网络与胜率画像</span></a>' +
+        '<a class="hm-mod" href="#/clauses"><span class="hm-mod-t">条款审查</span><span class="hm-mod-d">招标文件条款逐条审查</span></a>' +
+        '<a class="hm-mod" href="#/awards"><span class="hm-mod-t">中标结果</span><span class="hm-mod-d">中标候选人名单与报价</span></a>' +
+        '</div>';
+    }
     html(
       '<div class="hm">' +
       '<div class="hm-glow g1"></div><div class="hm-glow g2"></div>' +
@@ -1540,13 +1584,7 @@
       '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
       '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
       '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +
-      '<div class="hm-mods">' +
-      '<a class="hm-mod" href="#/board"><span class="hm-mod-t">情报看板</span><span class="hm-mod-d">今日摘要与高潜标段</span></a>' +
-      '<a class="hm-mod" href="#/search"><span class="hm-mod-t">标讯检索</span><span class="hm-mod-d">按地区、行业、关键词找标</span></a>' +
-      '<a class="hm-mod" href="#/company"><span class="hm-mod-t">竞争画像</span><span class="hm-mod-d">对手网络与胜率画像</span></a>' +
-      '<a class="hm-mod" href="#/clauses"><span class="hm-mod-t">条款审查</span><span class="hm-mod-d">招标文件条款逐条审查</span></a>' +
-      '<a class="hm-mod" href="#/awards"><span class="hm-mod-t">中标结果</span><span class="hm-mod-d">中标候选人名单与报价</span></a>' +
-      '</div>' +
+      after +
       '</div>' +
       '<div class="hm-foot">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>' +
       '</div>'
@@ -1567,7 +1605,15 @@
 
   function route() {
     var r = parseHash();
+    if (!isAuthed() && r.path !== 'home') {
+      pendingTarget = location.hash || '#/home';
+      pendingLabel = PATH_LABELS[r.path] || '该功能';
+      location.hash = '#/home';
+      openLoginModal(pendingLabel);
+      return;
+    }
     document.body.classList.toggle('home-page', r.path === 'home');
+    if (isAuthed()) pushRecent(r.path);
     var h = location.hash || '#/board';
     var wasBack = pendingBack;
     pendingBack = false;
@@ -1643,6 +1689,21 @@
     if (act === 'noop') return;
     if (act === 'homeSearch') { doHomeSearch(); return; }
     if (act === 'homeEx') { var exi = document.getElementById('homeSearch'); if (exi) exi.value = el.getAttribute('data-w') || ''; doHomeSearch(); return; }
+    if (act === 'login') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局'); return; }
+    if (act === 'demoLogin') {
+      setAuthed(true); closeModal(); syncAuthUI();
+      var loginTgt = pendingTarget; pendingTarget = null;
+      toast('已登录 · 演示身份「鼎新建设」', 'ok');
+      if (loginTgt && location.hash !== loginTgt) location.hash = loginTgt; else route();
+      return;
+    }
+    if (act === 'logout') {
+      setAuthed(false); syncAuthUI(); pendingTarget = null;
+      try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+      toast('已退出登录');
+      if (location.hash === '#/home') route(); else location.hash = '#/home';
+      return;
+    }
     if (act === 'toggleRegion') {
       e.stopPropagation();
       S.openRegions[rid] = !S.openRegions[rid];
@@ -1817,6 +1878,7 @@
 
   clock();
   syncIdentity();
+  syncAuthUI();
   if (!location.hash) { location.hash = '#/home'; }
   route();
 })();
