@@ -1166,3 +1166,34 @@ body.ai-page .top-fab{bottom:86px}
   .top-fab{right:14px;bottom:18px;width:40px;height:48px;font-size:10px}
   body.ai-page .top-fab{bottom:82px}
 }
+
+
+/* ================= 新的登录弹窗（白色表单 + 图形验证码） ================= */
+.modal.lg-modal-box{max-width:440px;width:calc(100vw - 24px);background:#fff!important;color:#1e2a33!important;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.35);overflow-y:auto}
+.lg-wrap{position:relative;padding:28px 34px 20px;font-family:var(--sans);color:#1e2a33;background:#fff;border-radius:16px}
+.lg-x{position:absolute;right:16px;top:12px;border:0;background:none;color:#9aa7ae;font-size:17px;line-height:1;cursor:pointer;padding:6px}
+.lg-x:hover{color:#2c3a44}
+.lg-title{font-size:23px;font-weight:700;letter-spacing:.04em;margin:0 0 4px;color:#17262f}
+.lg-sub{font-size:12.5px;color:#7d8b94;margin:0 0 16px}
+.lg-field{display:flex;align-items:center;gap:9px;height:46px;padding:0 12px;margin-bottom:10px;border:1px solid #d9e3e9;border-radius:8px;background:#fff;transition:border-color .16s ease,box-shadow .16s ease}
+.lg-field:focus-within{border-color:#3987f5;box-shadow:0 0 0 3px rgba(57,135,245,.1)}
+.lg-ico{flex:0 0 auto;display:flex;align-items:center}
+.lg-ico svg{width:18px;height:18px;fill:none;stroke:#8c9ba5;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lg-input{flex:1;min-width:0;height:44px;padding:0;border:0;outline:0;background:transparent;font-family:var(--sans);font-size:14px;color:#1a2730}
+.lg-input::placeholder{color:#a5b0b8}
+.lg-captcha{flex:0 0 auto;width:112px;height:40px;border:1px solid #d5e0e8;border-radius:6px;background:#f7fbff;cursor:pointer;display:block}
+.lg-msg{min-height:18px;font-size:12px;color:#d24a44;padding:0 2px 4px}
+.lg-submit{display:block;width:100%;height:46px;border:0;border-radius:8px;background:#1677ff;color:#fff;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.1em;cursor:pointer;transition:background .16s ease}
+.lg-submit:hover{background:#0b63df}
+.lg-submit:active{transform:scale(.995)}
+.lg-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:11.5px;color:#8b99a2}
+.lg-demo{border:0;border-bottom:1px dotted #8ca0ad;background:none;padding:3px 1px;font-family:var(--sans);font-size:12.5px;color:#2f6fc4;cursor:pointer;white-space:nowrap}
+.lg-demo:hover{color:#1055ac}
+@media(max-width:520px){
+  .lg-wrap{padding:24px 18px 16px}
+  .lg-title{font-size:20px}
+  .lg-captcha{width:100px;height:36px}
+  .lg-field{height:44px;padding:0 10px}
+  .lg-input{font-size:16px}
+  .lg-bottom{flex-wrap:wrap}
+}
