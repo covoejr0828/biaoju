@@ -1111,3 +1111,13 @@ body.menu-open .mobile-menu{display:block}
 }
 
 @media(max-width:760px){.hm-head{padding:0 16px}.hm-sub{padding:0 4px}.hm-title{padding:0 2px}}
+
+
+/* ================= 手机端：手指拖动旋转卡牌 + 左右切牌箭头 ================= */
+.hm-stage{touch-action:pan-y}
+.hm-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:34px;height:54px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.16);border-radius:3px;background:rgba(28,32,36,.55);color:#cfe9e6;font-size:26px;line-height:1;cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hm-arrow.l{left:6px}.hm-arrow.r{right:6px}
+.hm-arrow:active{background:rgba(124,201,193,.14)}
+@media(max-width:760px){.hm-arrow{display:flex}}
+.hm.is-spread .hm-arrow,.hm.is-detail .hm-arrow{display:none}
+.hm.is-detail .hm-arrow{pointer-events:none}

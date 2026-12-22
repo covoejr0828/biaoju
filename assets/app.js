@@ -1916,9 +1916,48 @@
     });
     root.addEventListener('pointermove', function (e) {
       if (state.idx >= 0) return;
+      if (e.pointerType === 'touch') return;
       state.hover = !!(e.target.closest && e.target.closest('.hm-card'));
     });
     root.addEventListener('pointerleave', function () { state.hover = false; });
+
+    /* 手机端：手指左右拖动旋转牌环 + 左右箭头切牌 */
+    var stageEl = root.querySelector('.hm-stage');
+    var drag = null;
+    if (stageEl) {
+      stageEl.addEventListener('pointerdown', function (e) {
+        if (state.idx >= 0 || state.mode !== 'ring' || e.pointerType !== 'touch') return;
+        drag = { x: e.clientX, rot0: state.rot, moved: false };
+        state.hover = true;
+      });
+      stageEl.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerType !== 'touch') return;
+        var dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 6) drag.moved = true;
+        if (drag.moved) {
+          if (e.cancelable) e.preventDefault();
+          state.rot = ((drag.rot0 + dx * 0.35) % 360 + 360) % 360;
+          layout();
+        }
+      });
+      var endDrag = function () {
+        if (!drag) return;
+        var moved = drag.moved;
+        drag = null;
+        state.hover = false;
+        state.last = performance.now();
+        if (moved) {
+          state.suppressClick = true;
+          setTimeout(function () { state.suppressClick = false; }, 250);
+        }
+      };
+      stageEl.addEventListener('pointerup', endDrag);
+      stageEl.addEventListener('pointercancel', endDrag);
+      root.addEventListener('click', function (e) {
+        if (state.suppressClick) { e.stopPropagation(); e.preventDefault(); }
+      }, true);
+    }
+
     layout();
     requestAnimationFrame(tick);
   }
@@ -1958,7 +1997,7 @@
       '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
       '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
       '</div>' +
-      '<div class="hm-stage" id="hmStage"><button class="hm-lamp" id="hmLamp" type="button" data-act="lampToggle" title="切换牌阵 / 洗牌" aria-label="切换牌阵 / 洗牌"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.5h6c0-1.2.4-2 1-2.5A6 6 0 0 0 12 3z"/><path d="M12 7v3"/></svg></button><div class="hm-focus-pool" aria-hidden="true"></div><div class="hm-ring" id="hmRing"></div></div>' +
+      '<div class="hm-stage" id="hmStage"><button class="hm-lamp" id="hmLamp" type="button" data-act="lampToggle" title="切换牌阵 / 洗牌" aria-label="切换牌阵 / 洗牌"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.5h6c0-1.2.4-2 1-2.5A6 6 0 0 0 12 3z"/><path d="M12 7v3"/></svg></button><div class="hm-focus-pool" aria-hidden="true"></div><button class="hm-arrow l" type="button" data-act="hmTurn" data-d="-1" aria-label="上一张">‹</button><button class="hm-arrow r" type="button" data-act="hmTurn" data-d="1" aria-label="下一张">›</button><div class="hm-ring" id="hmRing"></div></div>' +
       '<div class="hm-searchzone" id="hmSearchZone">' +
       '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
       
@@ -2214,6 +2253,7 @@
     if (act === 'hmCard') { if (window.__hm) window.__hm.open(parseInt(el.getAttribute('data-idx'), 10)); return; }
     if (act === 'hmDetailBack') { if (window.__hm) window.__hm.close(); return; }
     if (act === 'hmDetailGo') { if (window.__hm) window.__hm.go(); return; }
+    if (act === 'hmTurn') { if (window.__hm && window.__hm.turn) window.__hm.turn(parseInt(el.getAttribute('data-d'), 10)); return; }
     if (act === 'dartLogin') { quickLogin('#/home'); return; }
     if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
     if (act === 'aiAnalyze') { aiAnalyze(); return; }
