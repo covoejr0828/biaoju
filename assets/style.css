@@ -631,3 +631,9 @@ mark{background:#FBEBC4;color:inherit;padding:0 1px;border-radius:2px}
 .home-card-a{font-size:11.5px;color:var(--muted)}
 .home-foot{text-align:center;font-size:11.5px;color:var(--muted-2);margin:26px 0}
 @media(max-width:900px){.home-grid{grid-template-columns:repeat(2,1fr)}.home-title{font-size:28px}}
+
+
+/* 首页粒子背景 */
+.home-hero{position:relative;overflow:hidden}
+.home-hero>*:not(.home-particles){position:relative;z-index:1}
+.home-particles{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}

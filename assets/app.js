@@ -1528,6 +1528,69 @@
   }
 
 
+
+  /* ---------------------------------------------------------- 首页粒子背景（canvas 粒子连线） */
+  var homeParticleRAF = 0;
+  function initHomeParticles() {
+    var canvas = document.getElementById('homeParticles');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var host = canvas.parentNode;
+    var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var ps = [], mouse = { x: -9999, y: -9999 };
+    function seed() {
+      W = host.clientWidth || 1; H = host.clientHeight || 1;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.max(34, Math.min(100, Math.round(W * H / 15000)));
+      ps = [];
+      for (var i = 0; i < count; i++) {
+        ps.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.36, vy: (Math.random() - 0.5) * 0.36, r: Math.random() * 1.5 + 0.7 });
+      }
+    }
+    function step() {
+      if (!document.body.contains(canvas)) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx = -p.vx;
+        if (p.y < 0 || p.y > H) p.vy = -p.vy;
+        var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
+        if (md < 110 && md > 0.1) { p.x += mx / md * 1.4; p.y += my / md * 1.4; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(169,126,43,.62)'; ctx.fill();
+      }
+      for (var i2 = 0; i2 < ps.length; i2++) {
+        for (var j = i2 + 1; j < ps.length; j++) {
+          var a = ps[i2], b = ps[j], dx = a.x - b.x, dy = a.y - b.y, dd = Math.sqrt(dx * dx + dy * dy);
+          if (dd < 130) {
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = 'rgba(201,162,74,' + (0.28 * (1 - dd / 130)).toFixed(3) + ')';
+            ctx.lineWidth = 0.9; ctx.stroke();
+          }
+        }
+      }
+      for (var k = 0; k < ps.length; k++) {
+        var q = ps[k], qx = q.x - mouse.x, qy = q.y - mouse.y, qd = Math.sqrt(qx * qx + qy * qy);
+        if (qd < 160) {
+          ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = 'rgba(201,162,74,' + (0.4 * (1 - qd / 160)).toFixed(3) + ')';
+          ctx.lineWidth = 0.8; ctx.stroke();
+        }
+      }
+      homeParticleRAF = requestAnimationFrame(step);
+    }
+    seed();
+    host.addEventListener('mousemove', function (e) {
+      var r = host.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    host.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; });
+    window.addEventListener('resize', seed);
+    step();
+  }
+
   /* ---------------------------------------------------------- 首页 */
   function renderHome() {
     var st = A.stats();
@@ -1545,6 +1608,7 @@
     html(
       '<div class="home">' +
       '<section class="home-hero">' +
+      '<canvas id="homeParticles" class="home-particles" aria-hidden="true"></canvas>' +
       '<h1 class="home-title">找标讯，看竞争，做决策，就上<span>标局</span></h1>' +
       '<p class="home-sub">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</p>' +
       '<div class="home-search">' +
@@ -1561,6 +1625,7 @@
       '<div class="home-foot">数据来自公开渠道 · 真实抓取与演示样例分别标注 · 数据不足时拒判，不编造结论</div>' +
       '</div>'
     );
+    initHomeParticles();
   }
 
   function doHomeSearch() {
