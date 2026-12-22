@@ -1197,3 +1197,13 @@ body.ai-page .top-fab{bottom:86px}
   .lg-input{font-size:16px}
   .lg-bottom{flex-wrap:wrap}
 }
+
+
+/* 受保护页面的登录弹窗：沿用原「登录后继续」的青绿配色（白卡 + 青绿按钮） */
+.lg-wrap.lg-teal .lg-submit{background:rgba(124,201,193,.12);border:1px solid #7cc9c1;border-radius:4px;color:#1f5d57;font-weight:700;letter-spacing:.06em}
+.lg-wrap.lg-teal .lg-submit:hover{background:rgba(124,201,193,.22);border-color:#59b8ae}
+.lg-wrap.lg-teal .lg-field:focus-within{border-color:#7cc9c1;box-shadow:0 0 0 3px rgba(124,201,193,.14)}
+.lg-wrap.lg-teal .lg-demo{color:#1f5d57;border-bottom-color:#7cc9c1}
+.lg-wrap.lg-teal .lg-demo:hover{color:#14423d}
+.lg-wrap.lg-teal .lg-x:hover{color:#1f5d57}
+.lg-wrap.lg-teal .lg-title{color:#16242c}

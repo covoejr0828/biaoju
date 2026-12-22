@@ -1660,7 +1660,7 @@
     ctx.beginPath(); ctx.moveTo(W * 0.08, H * 0.2 + Math.random() * H * 0.2); ctx.lineTo(W * 0.92, H * 0.68 + Math.random() * H * 0.2); ctx.strokeStyle = 'rgba(80,100,130,.28)'; ctx.lineWidth = 2; ctx.stroke();
   }
   function lgErr(t) { var m = document.getElementById('lgMsg'); if (m) m.textContent = t || ''; }
-  function openLoginModal(label) {
+  function openLoginModal(label, theme) {
     openModal(
       '<div class="lg-wrap">' +
       '<button class="lg-x" type="button" data-act="close-modal" aria-label="关闭">✕</button>' +
@@ -1676,6 +1676,7 @@
       '</div>'
     );
     var mm = document.querySelector('#modalRoot .modal'); if (mm) mm.classList.add('lg-modal-box');
+    var lw = document.querySelector('#modalRoot .lg-wrap'); if (lw && theme === 'teal') lw.classList.add('lg-teal');
     drawLoginCaptcha();
   }
 
@@ -2238,7 +2239,7 @@
       pendingTarget = location.hash || '#/home';
       pendingLabel = PATH_LABELS[r.path] || '该功能';
       location.hash = '#/home';
-      openLoginModal(pendingLabel);
+      openLoginModal(pendingLabel, 'teal');
       return;
     }
     document.body.classList.toggle('home-page', r.path === 'home');
@@ -2356,7 +2357,7 @@
       if (npanel) { npanel.classList.add('refreshing'); setTimeout(function () { npanel.classList.remove('refreshing'); }, 420); }
       return;
     }
-    if (act === 'login') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局'); return; }
+    if (act === 'login') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局', 'teal'); return; }
     if (act === 'refreshCaptcha') { drawLoginCaptcha(); var lgc = document.getElementById('lgCode'); if (lgc) lgc.value = ''; lgErr(''); return; }
     if (act === 'loginSubmit') {
       var lv = function (id) { var x = document.getElementById(id); return x ? String(x.value || '').trim() : ''; };

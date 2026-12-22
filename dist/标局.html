@@ -1210,6 +1210,16 @@ body.ai-page .top-fab{bottom:86px}
   .lg-bottom{flex-wrap:wrap}
 }
 
+
+/* 受保护页面的登录弹窗：沿用原「登录后继续」的青绿配色（白卡 + 青绿按钮） */
+.lg-wrap.lg-teal .lg-submit{background:rgba(124,201,193,.12);border:1px solid #7cc9c1;border-radius:4px;color:#1f5d57;font-weight:700;letter-spacing:.06em}
+.lg-wrap.lg-teal .lg-submit:hover{background:rgba(124,201,193,.22);border-color:#59b8ae}
+.lg-wrap.lg-teal .lg-field:focus-within{border-color:#7cc9c1;box-shadow:0 0 0 3px rgba(124,201,193,.14)}
+.lg-wrap.lg-teal .lg-demo{color:#1f5d57;border-bottom-color:#7cc9c1}
+.lg-wrap.lg-teal .lg-demo:hover{color:#14423d}
+.lg-wrap.lg-teal .lg-x:hover{color:#1f5d57}
+.lg-wrap.lg-teal .lg-title{color:#16242c}
+
 </style>
 </head>
 <body>
@@ -7041,7 +7051,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
     ctx.beginPath(); ctx.moveTo(W * 0.08, H * 0.2 + Math.random() * H * 0.2); ctx.lineTo(W * 0.92, H * 0.68 + Math.random() * H * 0.2); ctx.strokeStyle = 'rgba(80,100,130,.28)'; ctx.lineWidth = 2; ctx.stroke();
   }
   function lgErr(t) { var m = document.getElementById('lgMsg'); if (m) m.textContent = t || ''; }
-  function openLoginModal(label) {
+  function openLoginModal(label, theme) {
     openModal(
       '<div class="lg-wrap">' +
       '<button class="lg-x" type="button" data-act="close-modal" aria-label="关闭">✕</button>' +
@@ -7057,6 +7067,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       '</div>'
     );
     var mm = document.querySelector('#modalRoot .modal'); if (mm) mm.classList.add('lg-modal-box');
+    var lw = document.querySelector('#modalRoot .lg-wrap'); if (lw && theme === 'teal') lw.classList.add('lg-teal');
     drawLoginCaptcha();
   }
 
@@ -7619,7 +7630,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       pendingTarget = location.hash || '#/home';
       pendingLabel = PATH_LABELS[r.path] || '该功能';
       location.hash = '#/home';
-      openLoginModal(pendingLabel);
+      openLoginModal(pendingLabel, 'teal');
       return;
     }
     document.body.classList.toggle('home-page', r.path === 'home');
@@ -7737,7 +7748,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       if (npanel) { npanel.classList.add('refreshing'); setTimeout(function () { npanel.classList.remove('refreshing'); }, 420); }
       return;
     }
-    if (act === 'login') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局'); return; }
+    if (act === 'login') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局', 'teal'); return; }
     if (act === 'refreshCaptcha') { drawLoginCaptcha(); var lgc = document.getElementById('lgCode'); if (lgc) lgc.value = ''; lgErr(''); return; }
     if (act === 'loginSubmit') {
       var lv = function (id) { var x = document.getElementById(id); return x ? String(x.value || '').trim() : ''; };
