@@ -1633,6 +1633,7 @@
     var state = { rot: 0, spd: 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0, closingActive: false, phase: 'dwell', dwellElapsed: 0, progEl: null, fx: 0 };
     var RX = 345;
     var DWELL_MS = 20000;
+    state.mode = 'ring';
     function layout() {
       for (var i = 0; i < cards.length; i++) {
         var a2 = (state.rot + i * 72) * Math.PI / 180;
@@ -1646,11 +1647,88 @@
         cards[i].style.pointerEvents = depth < 0.22 ? 'none' : 'auto';
       }
     }
+    function spreadPositions() {
+      var stageEl = document.getElementById('hmStage') || root;
+      var W = stageEl.clientWidth || window.innerWidth || 1200;
+      var cw = 210, gap = 18, out = [];
+      if (W >= 820) {
+        var total = 5 * cw + 4 * gap;
+        var sc = Math.min(1, (W - 40) / total);
+        var step = (cw + gap) * sc;
+        for (var i = 0; i < 5; i++) out.push({ x: (i - 2) * step, y: 0, s: sc });
+      } else {
+        var sc2 = Math.min(1, (W - 24) / (3 * cw + 2 * gap));
+        var step2 = (cw + gap) * sc2;
+        for (var i2 = 0; i2 < 5; i2++) {
+          var row = i2 < 3 ? 0 : 1, col = i2 < 3 ? i2 : i2 - 3, cnt = row === 0 ? 3 : 2;
+          out.push({ x: (col - (cnt - 1) / 2) * step2, y: row === 0 ? -(147 * sc2 + 10) : (147 * sc2 + 10), s: sc2 });
+        }
+      }
+      return out;
+    }
+    function setLamp(on) { root.classList.toggle('lamp-off', !on); }
+    function enterSpread() {
+      if (state.idx >= 0) return;
+      state.mode = 'spread'; state.hover = false; setLamp(false);
+      var pos = spreadPositions();
+      cards.forEach(function (c, i) {
+        c.style.transition = 'transform .62s cubic-bezier(.22,1,.36,1) ' + (i * 50) + 'ms, opacity .45s ease ' + (i * 50) + 'ms, filter .45s ease ' + (i * 50) + 'ms';
+        c.style.transform = 'translate3d(' + pos[i].x.toFixed(1) + 'px,' + pos[i].y.toFixed(1) + 'px,0) rotate(0deg) scale(' + pos[i].s.toFixed(3) + ')';
+        c.style.opacity = '1'; c.style.filter = 'none'; c.style.zIndex = String(10 + i); c.style.pointerEvents = 'auto';
+      });
+    }
+    function startShuffle() {
+      if (state.idx >= 0) return;
+      state.mode = 'shuffle'; state.hover = false; setLamp(true);
+      var T = state.shuffleTimers = [];
+      cards.forEach(function (c, i) {
+        c.style.transition = 'transform .30s cubic-bezier(.22,1,.36,1) ' + (i * 16) + 'ms, filter .3s ease, opacity .3s ease';
+        c.style.transform = 'translate3d(' + ((i - 2) * 62) + 'px,' + ((i % 2 ? 1 : -1) * 46) + 'px,0) rotate(' + ((i % 2 ? 1 : -1) * 6) + 'deg) scale(.9)';
+        c.style.filter = 'blur(.5px)'; c.style.zIndex = String(10 + i); c.style.opacity = '1';
+      });
+      T.push(setTimeout(function () {
+        cards.forEach(function (c, i) {
+          var j = (i * 2 + 1) % 5;
+          c.style.transition = 'transform .28s cubic-bezier(.3,.7,.3,1)';
+          c.style.transform = 'translate3d(' + ((j - 2) * 62) + 'px,' + ((i % 2 ? -1 : 1) * 40) + 'px,0) rotate(' + ((i % 2 ? 1 : -1) * 5) + 'deg) scale(.88)';
+        });
+      }, 280));
+      T.push(setTimeout(function () {
+        cards.forEach(function (c, i) {
+          c.style.transition = 'transform .30s cubic-bezier(.22,1,.36,1), opacity .2s ease';
+          c.style.transform = 'translate3d(' + ((i - 2) * 7) + 'px,' + ((2 - i) * 5) + 'px,0) rotate(' + ((i - 2) * 1.8) + 'deg) scale(.92)';
+          c.style.filter = 'none'; c.style.opacity = '1';
+        });
+      }, 580));
+      T.push(setTimeout(function () {
+        state.rot = 0;
+        cards.forEach(function (c, i) {
+          var a = (i * 72) * Math.PI / 180, depth = (Math.cos(a) + 1) / 2;
+          c.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1) ' + (i * 70) + 'ms, opacity .4s ease ' + (i * 70) + 'ms, filter .4s ease ' + (i * 70) + 'ms';
+          c.style.transform = 'translate3d(' + (Math.sin(a) * RX).toFixed(1) + 'px,0px,0) scale(' + (0.8 + 0.2 * depth).toFixed(3) + ')';
+          c.style.opacity = (0.28 + 0.72 * depth).toFixed(2);
+          c.style.filter = 'blur(' + ((1 - depth) * 1.8).toFixed(2) + 'px)';
+          c.style.zIndex = String(Math.round(depth * 50));
+          c.style.pointerEvents = depth < 0.22 ? 'none' : 'auto';
+        });
+      }, 900));
+      T.push(setTimeout(function () {
+        cards.forEach(function (c) { c.style.transition = ''; c.style.transitionDelay = ''; });
+        state.mode = 'ring'; state.spd = 0.5; state.last = performance.now();
+        layout();
+      }, 900 + 4 * 70 + 560));
+    }
+    function lamp() {
+      if (state.idx >= 0) return;
+      if (state.mode === 'ring') enterSpread();
+      else if (state.mode === 'spread') startShuffle();
+      /* shuffle 进行中：忽略点击，结束后回到 ring，可继续切换 */
+    }
     function tick(now) {
       if (!document.body.contains(root)) return;
       var dt = Math.min(64, now - state.last); state.last = now;
       state.raf = requestAnimationFrame(tick);
-      if (state.idx >= 0 || state.closingActive || state.hover || reduce) return;
+      if (state.mode !== 'ring' || state.idx >= 0 || state.closingActive || state.hover || reduce) return;
       state.spd += (1 - state.spd) * 0.04;
       state.rot = (state.rot + dt * 0.008 * state.spd) % 360;
       layout();
@@ -1674,7 +1752,7 @@
       root.classList.add('is-closing');
       cards[i].classList.remove('is-active');
       detail.setAttribute('aria-hidden', 'true');
-      layout();
+      if (state.mode === 'ring') layout();
       state.closingActive = true;
       window.clearTimeout(state.closing);
       state.closing = window.setTimeout(function () { root.classList.remove('is-closing'); state.closingActive = false; state.last = performance.now(); }, 820);
@@ -1684,6 +1762,7 @@
       close: closeDetail,
       isDetail: function () { return state.idx >= 0; },
       go: function () { var c = HM_CARDS[state.idx]; if (c) quickLogin(c.href); },
+      lamp: lamp,
       turn: function (dir) {
         if (state.idx >= 0) return;
         state.rot = ((state.rot + dir * 72) % 360 + 360) % 360;
@@ -1737,7 +1816,7 @@
       '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
       '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
       '</div>' +
-      '<div class="hm-stage" id="hmStage"><div class="hm-focus-pool" aria-hidden="true"></div><div class="hm-ring" id="hmRing"></div></div>' +
+      '<div class="hm-stage" id="hmStage"><button class="hm-lamp" id="hmLamp" type="button" data-act="lampToggle" title="切换牌阵 / 洗牌" aria-label="切换牌阵 / 洗牌"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.5h6c0-1.2.4-2 1-2.5A6 6 0 0 0 12 3z"/><path d="M12 7v3"/></svg></button><div class="hm-focus-pool" aria-hidden="true"></div><div class="hm-ring" id="hmRing"></div></div>' +
       '<div class="hm-searchzone" id="hmSearchZone">' +
       '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
       '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +
@@ -1852,6 +1931,7 @@
     if (act === 'hmDetailBack') { if (window.__hm) window.__hm.close(); return; }
     if (act === 'hmDetailGo') { if (window.__hm) window.__hm.go(); return; }
     if (act === 'dartLogin') { quickLogin('#/board'); return; }
+    if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
     if (act === 'login') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局'); return; }
     if (act === 'demoLogin') {
       setAuthed(true); closeModal(); syncAuthUI();
