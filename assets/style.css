@@ -1064,3 +1064,50 @@ body.ai-page .ai-fab{display:inline-flex}
 .ai-input:focus{border-color:rgba(124,201,193,.5)}
 .ai-send{border:1px solid rgba(124,201,193,.45);border-radius:2px;background:rgba(124,201,193,.06);color:#b8dcd7;padding:0 16px;font-size:12.5px;cursor:pointer;transition:background .18s ease}
 .ai-send:hover{background:rgba(124,201,193,.14)}
+
+
+/* ================= 手机端适配（菜单 + 响应式） ================= */
+.menu-btn{display:none;width:38px;height:36px;margin-left:auto;border:1px solid rgba(124,201,193,.32);border-radius:3px;background:rgba(255,255,255,.03);color:#E6EAEA;font-size:17px;line-height:1;cursor:pointer;align-items:center;justify-content:center;flex:0 0 auto}
+.mobile-menu{display:none;position:fixed;top:62px;left:0;right:0;z-index:120;background:#20262a;border-bottom:1px solid var(--line);padding:4px 16px 14px;box-shadow:0 16px 40px rgba(0,0,0,.45);max-height:calc(100vh - 62px);overflow-y:auto}
+body.menu-open .mobile-menu{display:block}
+.mobile-menu a,.mobile-menu button{display:block;width:100%;text-align:left;padding:12px 8px;border:0;border-bottom:1px solid var(--line-2);color:var(--ink);font-size:14px;background:none;cursor:pointer;text-decoration:none}
+.mobile-menu a:active,.mobile-menu button:active{background:var(--bg-2)}
+@media(max-width:880px){
+  .topbar{gap:10px;padding:0 10px}
+  .topbar .nav,.topbar .topbar-right,.topbar .auth-area{display:none!important}
+  .menu-btn{display:inline-flex}
+  body.guest .menu-btn{display:none!important}
+  .brand-sub{display:none}
+  .brand-name{font-size:18px}
+  .brand-seal{width:30px;height:30px}
+  .back-btn{width:30px;height:30px}
+  html,body{overflow-x:hidden}
+}
+@media(max-width:760px){
+  .app{padding:16px 12px 64px}
+  .page-title{font-size:22px}
+  .page-head{flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .page-head-right{flex-wrap:wrap}
+  .card-head{padding:12px 14px}
+  .card-pad{padding:14px;overflow-x:auto}
+  .kpi{padding:12px 14px}
+  .kpi-value{font-size:24px}
+  .modal{width:94vw;margin:3vh auto;max-height:93vh;overflow-y:auto}
+  .modal-body{padding:12px 14px}
+  .detail-title{font-size:20px}
+  .tabs{overflow-x:auto;white-space:nowrap}
+  .seg{overflow-x:auto}
+  .hm{height:auto;min-height:calc(100vh - 62px);padding-bottom:70px}
+  .hm-title{font-size:22px}
+  .hm-search{max-width:calc(100vw - 28px)}
+  .hm-bar{left:16px;right:16px}
+  .hm-foot{left:16px}
+  .hm-detail{width:94vw}
+  .bd-cal{grid-template-columns:repeat(7,1fr);gap:4px}
+  .bd-act-n{font-size:26px}
+  .hm-news-ht{flex-wrap:wrap}
+  .hm-nw-meta em{margin-left:0}
+  .tender-budget{gap:3px}
+}
+
+@media(max-width:760px){.hm-head{padding:0 16px}.hm-sub{padding:0 4px}.hm-title{padding:0 2px}}

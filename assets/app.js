@@ -1770,14 +1770,14 @@
     });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var state = { rot: 0, spd: 1, hover: false, idx: -1, raf: 0, last: performance.now(), closing: 0, closingActive: false, phase: 'dwell', dwellElapsed: 0, progEl: null, fx: 0 };
-    var RX = 345;
+    function rxNow() { return Math.min(345, Math.max(150, window.innerWidth * 0.5)); }
     var DWELL_MS = 20000;
     state.mode = 'ring';
     function layout() {
       for (var i = 0; i < cards.length; i++) {
         var a2 = (state.rot + i * 72) * Math.PI / 180;
         var depth = (Math.cos(a2) + 1) / 2;
-        var x = Math.sin(a2) * RX, y = (1 - depth) * 20;
+        var x = Math.sin(a2) * rxNow(), y = (1 - depth) * 20;
         var sc = 0.8 + 0.2 * depth, op = 0.28 + 0.72 * depth, bl = (1 - depth) * 1.8;
         cards[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
         cards[i].style.opacity = op.toFixed(2);
@@ -1846,7 +1846,7 @@
         cards.forEach(function (c, i) {
           var a = (i * 72) * Math.PI / 180, depth = (Math.cos(a) + 1) / 2;
           c.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1) ' + (i * 70) + 'ms, opacity .4s ease ' + (i * 70) + 'ms, filter .4s ease ' + (i * 70) + 'ms';
-          c.style.transform = 'translate3d(' + (Math.sin(a) * RX).toFixed(1) + 'px,0px,0) scale(' + (0.8 + 0.2 * depth).toFixed(3) + ')';
+          c.style.transform = 'translate3d(' + (Math.sin(a) * rxNow()).toFixed(1) + 'px,0px,0) scale(' + (0.8 + 0.2 * depth).toFixed(3) + ')';
           c.style.opacity = (0.28 + 0.72 * depth).toFixed(2);
           c.style.filter = 'blur(' + ((1 - depth) * 1.8).toFixed(2) + 'px)';
           c.style.zIndex = String(Math.round(depth * 50));
@@ -2096,6 +2096,27 @@
       return '已解析 ' + (cm.parsed || 0) + ' 份招标文件、' + (cm.clauses || 0) + ' 条条款、' + (cm.rules || 0) + ' 条可执行规则。\n优先核查「否决项」与「资质」类条款，点开每条可看页码与原文证据。';
     }
     return '这是 DeepSeek-V4.1-Flash 模拟回答（本地演示，无真实 API 调用）。当前身份「' + me.short + '」。你可以试着问：「今天适合投什么标？」「哪些标段要避开？」「我的报价怎么定？」「我最大的对手是谁？」';
+  }
+
+  /* ---------------------------------------------------------- 手机端菜单 */
+  function initMobileMenu() {
+    var btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!isAuthed()) return;
+      var links = Array.prototype.map.call(document.querySelectorAll('#nav a'), function (a) {
+        return '<a href="' + a.getAttribute('href') + '">' + a.textContent + '</a>';
+      }).join('');
+      menu.innerHTML = '<div class="mm-nav">' + links + '</div><a href="#/import">＋ 导入标讯</a><button type="button" data-act="switch-co">切换企业身份</button><button type="button" data-act="logout">退出登录</button>';
+      document.body.classList.toggle('menu-open');
+    });
+    document.addEventListener('click', function (e) {
+      if (!document.body.classList.contains('menu-open')) return;
+      if (e.target.closest && (e.target.closest('#mobileMenu') || e.target.closest('#menuBtn'))) return;
+      document.body.classList.remove('menu-open');
+    });
+    window.addEventListener('hashchange', function () { document.body.classList.remove('menu-open'); });
   }
 
   function parseHash() {
@@ -2418,6 +2439,7 @@
   clock();
   syncIdentity();
   syncAuthUI();
+  initMobileMenu();
   if (!location.hash) { location.hash = '#/home'; }
   route();
 })();
