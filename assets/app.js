@@ -1529,75 +1529,35 @@
 
 
 
-  /* ---------------------------------------------------------- 首页：宣纸青绿山水 + 鎏金瑞气 */
+  /* ---------------------------------------------------------- 首页：全灰极简 · 青亮细线推演台 */
   var heroRAF = 0;
   function heroSetOpen(v) {
     var stage = document.getElementById('heroStage'); if (!stage) return;
     stage.classList.toggle('open', !!v);
     var sc = document.getElementById('heroScroll'); if (sc) sc.setAttribute('aria-hidden', v ? 'false' : 'true');
-    if (v && window.__heroBurst) window.__heroBurst();
   }
   function initHero() {
     var stage = document.getElementById('heroStage');
     if (!stage) return;
-    var canvas = document.getElementById('heroDust');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-    var dust = [], bursts = [], tx = 0, ty = 0, cx = 0, cy = 0;
-    var bg = document.getElementById('heroBg');
-    var glow = stage.querySelector('.hero-glow'), ma = stage.querySelector('.mist-a'), mb = stage.querySelector('.mist-b');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function sized() {
-      W = stage.clientWidth; H = stage.clientHeight;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function spawn() {
-      dust = [];
-      var n = Math.round(Math.max(16, Math.min(70, W * H / 24000)));
-      for (var i = 0; i < n; i++) dust.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + 0.5, vy: -(Math.random() * 0.22 + 0.08), vx: (Math.random() - 0.5) * 0.08, ph: Math.random() * 6.28, c: Math.random() < 0.3 ? '124,180,170' : '184,150,74', a: Math.random() * 0.35 + 0.2 });
-    }
-    function frame(ts) {
-      if (!document.body.contains(stage)) return;
-      cx += (tx - cx) * 0.055; cy += (ty - cy) * 0.055;
-      if (bg) bg.style.transform = 'scale(1.07) translate3d(' + (cx * -14).toFixed(2) + 'px,' + (cy * -9).toFixed(2) + 'px,0)';
-      if (glow) glow.style.transform = 'translate3d(' + (cx * -22).toFixed(2) + 'px,' + (cy * -14).toFixed(2) + 'px,0)';
-      if (ma) ma.style.transform = 'translate3d(' + (cx * 10).toFixed(2) + 'px,' + (cy * 6).toFixed(2) + 'px,0)';
-      if (mb) mb.style.transform = 'translate3d(' + (cx * -8).toFixed(2) + 'px,' + (cy * -5).toFixed(2) + 'px,0)';
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < dust.length; i++) {
-        var p = dust[i];
-        p.y += p.vy; p.x += p.vx + Math.sin(ts * 0.0004 + p.ph) * 0.08;
-        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-        var al = p.a * (0.55 + 0.45 * Math.sin(ts * 0.0021 + p.ph));
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
-        ctx.fillStyle = 'rgba(' + p.c + ',' + al.toFixed(3) + ')'; ctx.fill();
-      }
-      for (var b = bursts.length - 1; b >= 0; b--) {
-        var q = bursts[b]; q.x += q.vx; q.y += q.vy; q.vy += 0.025; q.life -= 0.012;
-        if (q.life <= 0) { bursts.splice(b, 1); continue; }
-        ctx.fillStyle = 'rgba(212,178,104,' + (q.life * 0.8).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill();
-      }
-      heroRAF = requestAnimationFrame(frame);
-    }
-    sized(); spawn();
-    if (!reduce) requestAnimationFrame(frame);
+    if (reduce) return;
+    var grid = stage.querySelector('.gz-grid'), f1 = stage.querySelector('.gz-fog.f1'), f2 = stage.querySelector('.gz-fog.f2');
+    var tx = 0, ty = 0, cx = 0, cy = 0;
     stage.addEventListener('pointermove', function (e) {
       var r = stage.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
     });
     stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
-    window.addEventListener('resize', function () { if (!document.body.contains(stage)) return; sized(); spawn(); });
-    window.__heroBurst = function () {
-      for (var i = 0; i < 70; i++) {
-        var ang = Math.random() * Math.PI * 2, sp = Math.random() * 3.2 + 0.6;
-        bursts.push({ x: W / 2 + (Math.random() - 0.5) * 120, y: H * 0.48 + (Math.random() - 0.5) * 40, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 0.6, r: Math.random() * 1.6 + 0.6, life: 1 });
-      }
-    };
+    function frame() {
+      if (!document.body.contains(stage)) return;
+      cx += (tx - cx) * 0.055; cy += (ty - cy) * 0.055;
+      if (grid) grid.style.transform = 'translate3d(' + (cx * 5).toFixed(2) + 'px,' + (cy * 4).toFixed(2) + 'px,0)';
+      if (f1) f1.style.transform = 'translate3d(' + (cx * -6).toFixed(2) + 'px,' + (cy * -5).toFixed(2) + 'px,0)';
+      if (f2) f2.style.transform = 'translate3d(' + (cx * 4).toFixed(2) + 'px,' + (cy * 3).toFixed(2) + 'px,0)';
+      heroRAF = requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ---------------------------------------------------------- 首页 */
@@ -1605,26 +1565,26 @@
     var st = A.stats();
     var realN = (window.REAL_TENDERS || []).length;
     html(
-      '<div class="hero" id="heroStage">' +
-      '<div class="hero-layer hero-paper"></div>' +
-      '<div class="hero-layer hero-bg" id="heroBg"></div>' +
-      '<div class="hero-layer hero-glow"></div>' +
-      '<div class="hero-layer hero-mist mist-a"></div>' +
-      '<div class="hero-layer hero-mist mist-b"></div>' +
-      '<canvas id="heroDust" class="hero-dust" aria-hidden="true"></canvas>' +
-      '<div class="hero-top"><span class="hero-eyebrow">标局 · 智能招投标决策与竞争情报推演平台</span></div>' +
-      '<button class="hero-hint" id="heroHint" type="button" data-act="openCurtain"><span class="hero-hint-dot"></span>轻点云幕 · 拨云见标</button>' +
-      '<div class="hero-curtain left" data-act="openCurtain" aria-hidden="true"></div>' +
-      '<div class="hero-curtain right" data-act="openCurtain" aria-hidden="true"></div>' +
-      '<section class="hero-scroll" id="heroScroll" aria-hidden="true">' +
-      '<h1 class="scroll-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
-      '<p class="scroll-sub">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</p>' +
-      '<div class="scroll-search"><input id="homeSearch" class="scroll-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词，例如：食堂、智慧化、道路" /><button class="scroll-btn" data-act="homeSearch">搜索</button></div>' +
-      '<div class="scroll-links"><a href="#/board">情报看板</a><a href="#/search">标讯检索</a><a href="#/company">竞争画像</a><a href="#/clauses">条款审查</a><a href="#/awards">中标结果</a></div>' +
-      '<div class="scroll-stats"><span>在库标讯 <b>' + n(st.total) + '</b> 条</span><span>真实抓取 <b>' + n(realN) + '</b> 条</span><span>平台来源 <b>' + st.sources + '</b> 个</span><span>区划节点 <b>' + n(st.regions) + '</b> 个</span></div>' +
-      '<button class="scroll-close" data-act="closeCurtain">合上云幕</button>' +
+      '<div class="gz" id="heroStage">' +
+      '<div class="gz-bg"></div>' +
+      '<div class="gz-grid"></div>' +
+      '<div class="gz-fog f1"></div>' +
+      '<div class="gz-fog f2"></div>' +
+      '<button class="gz-hint" id="heroHint" type="button" data-act="openCurtain">轻点两侧幕帘 · 展开推演台</button>' +
+      '<div class="gz-curtain l" data-act="openCurtain" aria-hidden="true"></div>' +
+      '<div class="gz-curtain r" data-act="openCurtain" aria-hidden="true"></div>' +
+      '<section class="gz-stage" id="heroScroll" aria-hidden="true">' +
+      '<div class="gz-frame">' +
+      '<div class="gz-tag gz-item" style="--i:0">推演台 · 选择入口</div>' +
+      '<h1 class="gz-title gz-item" style="--i:1">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
+      '<p class="gz-sub gz-item" style="--i:2">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</p>' +
+      '<div class="gz-search gz-item" style="--i:3"><input id="homeSearch" class="gz-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词，例如：食堂、智慧化、道路" /><button class="gz-btn" data-act="homeSearch">搜索</button></div>' +
+      '<div class="gz-links gz-item" style="--i:4"><a href="#/board">情报看板</a><a href="#/search">标讯检索</a><a href="#/company">竞争画像</a><a href="#/clauses">条款审查</a><a href="#/awards">中标结果</a></div>' +
+      '<div class="gz-stats gz-item" style="--i:5"><span class="gz-lead">演示数据集 · 原型演示口径</span><span>在库标讯 <b>' + n(st.total) + '</b> 条</span><span class="k">真实抓取 <b>' + n(realN) + '</b> 条</span><span>平台来源 <b>' + st.sources + '</b> 个</span><span>区划节点 <b>' + n(st.regions) + '</b> 个</span></div>' +
+      '<button class="gz-close gz-item" data-act="closeCurtain" style="--i:6">收合</button>' +
+      '</div>' +
       '</section>' +
-      '<div class="hero-foot">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>' +
+      '<div class="gz-foot">实验室原型 · 模拟数据逻辑验证 · 辅助决策参考</div>' +
       '</div>'
     );
     initHero();
@@ -1836,6 +1796,11 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target && e.target.id === 'homeSearch') { e.preventDefault(); doHomeSearch(); return; }
+    if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) {
+      var hs = document.getElementById('homeSearch');
+      if (hs) { e.preventDefault(); var hst0 = document.getElementById('heroStage'); if (hst0 && !hst0.classList.contains('open')) heroSetOpen(true); hs.focus(); return; }
+    }
+    if (e.key === 'Escape') { var hst = document.getElementById('heroStage'); if (hst && hst.classList.contains('open')) { heroSetOpen(false); return; } }
     if (e.key === 'Escape') closeModal();
   });
 
