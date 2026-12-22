@@ -999,3 +999,14 @@ body:not(.home-page) ::selection{background:#3a443f;color:#E6EAEA}
 .hm-card-nm{color:#F3F6F6}
 .hm-card-ds{color:#A9B4B7}
 .hm-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 30px rgba(230,245,242,.06),0 28px 54px rgba(0,0,0,.48),0 6px 14px rgba(0,0,0,.3)!important}
+
+
+/* ================= AI 分析按钮与面板 ================= */
+.ai-fab{display:none;position:fixed;right:22px;bottom:22px;z-index:80;align-items:center;gap:7px;padding:10px 16px;border:1px solid rgba(124,201,193,.45);border-radius:3px;background:rgba(27,32,36,.88);color:#cfe9e6;font-size:13px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 28px rgba(0,0,0,.4);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease,background .18s ease}
+body.ai-page .ai-fab{display:inline-flex}
+.ai-fab:hover{border-color:rgba(124,201,193,.8);box-shadow:0 0 26px rgba(124,201,193,.16),0 10px 28px rgba(0,0,0,.4);transform:translateY(-1px)}
+.ai-fab:active{transform:translateY(0) scale(.98)}
+.ai-sec{margin-bottom:14px}
+.ai-k{font-size:11px;letter-spacing:.16em;color:#8fa6a4;margin-bottom:5px}
+.ai-t{font-size:13px;line-height:1.9;color:var(--ink-2)}
+.ai-note{margin-top:8px;padding-top:10px;border-top:1px solid var(--line-2);font-size:11px;color:var(--muted-2)}

@@ -1639,39 +1639,54 @@
     hmPatSvg(4, '<path d="M34 104 C48 100 68 98 84 100 C84 82 92 70 100 70 C108 70 116 82 116 100 C132 98 152 100 166 104 C174 114 154 142 100 142 C46 142 26 114 34 104 Z"/>')
   ];
 
-  /* ---------------------------------------------------------- 今日讯息 · 商机快讯（演示） */
-  var HM_NEWS = [
-    { time: '18:54', type: '商机', title: '某市机关食堂食材配送采购项目招标公告', sum: '广东·肇庆 · 预算约 303 万元 · 12 月 29 日开标；面向中小企业，接受联合体投标。', tags: ['预算 303 万', '广东·肇庆', '剩 7 天开标'], href: '#/search', q: '食堂' },
-    { time: '18:12', type: '预警', title: '某县营养餐采购：近 3 年 83% 合同额绑定单一供应商', sum: '该采购方近三年合同高度集中于 1 家供应商，同场竞争度偏低；建议先核实履约条件与报价空间，再决定是否投入。', tags: ['采购集中度 83%', '单一供应商', '建议谨慎'], href: '#/board' },
-    { time: '17:40', type: '预警', title: '同场对手速览：您与华建建设近两年同场 8 次', sum: '对手近 6 次中标平均下浮率约 4.2%；同场 8 次中您胜出 3 次。本标段可参考报价区间 下浮 3%–5%。', tags: ['同场 8 次', '下浮率中枢 4.2%', '报价区间 3%–5%'], href: '#/company' },
-    { time: '16:28', type: '中标', title: '端州区雨污分流及内涝综合治理工程（施工）中标候选人公示', sum: '第一中标候选人：中铁广州工程局集团有限公司等联合体，投标报价 243,244,719.61 元；共 3 家候选人，公示期 3 日。', tags: ['中标候选人公示', '报价 2.43 亿', '广东·肇庆'], href: '#/awards' },
-    { time: '15:05', type: '政策', title: '条款抽取：近 30 份招标文件中「联合体投标」出现 355 次', sum: '高频条款集中在资质、联合体、财务与否决项；建议用条款审查逐条核对页码与原文，先过资格自查。', tags: ['条款 1,461 条', '规则 DSL', '原文证据'], href: '#/clauses' },
-    { time: '13:22', type: '商机', title: '某市 2026 年度老旧小区改造（EPC）设计施工总承包', sum: '浙江·杭州 · 预算约 1,850 万元 · 12 月 30 日截止；要求建筑工程施工总承包二级及以上。', tags: ['预算 1,850 万', '浙江·杭州', '剩 8 天截止'], href: '#/search', q: '老旧小区' },
-    { time: '11:10', type: '预警', title: '某县高标准农田项目：资格条件检出 6 条否决项', sum: '否决项涉及业绩、人员社保与联合体限制，缺一项即废标；建议先做条款审查再做报价测算。', tags: ['否决项 6 条', '业绩 / 社保 / 联合体', '资格自查'], href: '#/clauses' },
-    { time: '09:30', type: '商机', title: '某区智慧化校园安防设备采购：5 个分包，面向中小企业预留', sum: '广东·广州 · 预算约 420 万元 · 12 月 26 日截止；其中 2 个分包专门面向中小企业。', tags: ['预算 420 万', '广东·广州', '剩 4 天截止'], href: '#/search', q: '智慧化' }
-  ];
-  var HM_NEWS_FILTERS = ['全部', '商机', '预警', '中标', '政策'];
+  /* ---------------------------------------------------------- 商机推荐（按当前身份个性化） */
+  var HM_REC_FILTERS = ['全部', '高潜机会', '竞争激烈', '高危标段'];
+  function hmRecos() {
+    var me = DB.companyById[S.companyId] || {};
+    var myInds = {};
+    A.bidHistory(S.companyId).forEach(function (b) { var pp = DB.projectById(b.projectId); if (pp) myInds[pp.industry] = 1; });
+    var pool = DB.projects.filter(function (p) { return p.daysLeft >= 0 && !p.imported; });
+    var mine = pool.filter(function (p) { return myInds[p.industry]; });
+    var base = mine.length >= 4 ? mine : pool;
+    return base.map(function (p) {
+      var r = risk(p);
+      return { p: p, r: r, sc: (r.score || 0) + (p.province === me.prov ? 8 : 0) };
+    }).filter(function (x) { return !x.r.abstain && x.r.score != null; })
+      .sort(function (x, y) { return y.sc - x.sc; });
+  }
   function hmNewsListHTML() {
     var f = S.hmNewsFilter || '全部';
-    var html = HM_NEWS.map(function (it, i) {
-      if (f !== '全部' && it.type !== f) return '';
-      var cls = it.type === '预警' ? ' warn' : (it.type === '中标' ? ' win' : '');
-      return '<li class="hm-nw' + cls + '" data-act="newsGo" data-i="' + i + '" tabindex="0">' +
-        '<span class="hm-nw-time">' + it.time + '</span><span class="hm-nw-dot"></span>' +
-        '<div class="hm-nw-body"><div class="hm-nw-top"><span class="hm-nw-type">' + it.type + '</span><span class="hm-nw-title">' + esc(it.title) + '</span></div>' +
-        '<p class="hm-nw-sum">' + esc(it.sum) + '</p>' +
-        '<div class="hm-nw-meta">' + it.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '<em>查看详情 →</em></div></div></li>';
+    var me = DB.companyById[S.companyId] || {};
+    var myInds = {};
+    A.bidHistory(S.companyId).forEach(function (b) { var pp = DB.projectById(b.projectId); if (pp) myInds[pp.industry] = 1; });
+    var list = hmRecos().filter(function (x) { return f === '全部' || (LIGHT[x.r.light] && LIGHT[x.r.light].label === f); }).slice(0, 8);
+    if (!list.length) return '<li class="hm-nw-empty">当前分类暂无符合条件的推荐标段</li>';
+    return list.map(function (x, i) {
+      var p = x.p, r = x.r;
+      var light = LIGHT[r.light] || { cls: 'tag-ink', label: '—' };
+      var why = [];
+      if (myInds[p.industry]) why.push('行业匹配：' + p.industry);
+      if (p.province === me.prov) why.push('同省：' + p.province);
+      (r.factors || []).filter(function (f2) { return f2.d >= 0; }).slice(0, 2).forEach(function (f2) { why.push(f2.t); });
+      var compsN = 0; try { compsN = A.competitorsOf(p, S.companyId).length; } catch (e) {}
+      var meta = [p.province + (p.city ? '·' + p.city : ''), '预算 ' + (p.budget > 0 ? money(p.budget) : '未载明'), (p.daysLeft === 0 ? '今日开标' : '剩 ' + p.daysLeft + ' 天开标'), '同场对手 ' + compsN + ' 家'];
+      return '<li class="hm-nw hm-rec" data-act="open" data-id="' + esc(p.id) + '" tabindex="0">' +
+        '<span class="hm-nw-time">' + ('0' + (i + 1)).slice(-2) + '</span><span class="hm-nw-dot"></span>' +
+        '<div class="hm-nw-body"><div class="hm-nw-top"><span class="hm-nw-type ' + light.cls + '">' + light.label + '</span><span class="hm-nw-title">' + esc(p.title) + '</span></div>' +
+        '<p class="hm-nw-sum">' + esc(why.slice(0, 3).join(' · ') || '按当前身份推演排序') + '</p>' +
+        '<div class="hm-nw-meta">' + meta.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '<span class="hm-rec-score">匹配度 ' + Math.round(x.sc) + '</span><em>进入推演 →</em></div></div></li>';
     }).join('');
-    return html || '<li class="hm-nw-empty">该分类暂无快讯</li>';
   }
   function hmNewsHTML() {
     var cur = S.hmNewsFilter || '全部';
+    var me = DB.companyById[S.companyId] || {};
     return '<section class="hm-news" id="hmNews">' +
-      '<div class="hm-news-head"><div class="hm-news-ht"><h2 class="hm-news-title">今日讯息 · 商机快讯</h2><span class="hm-news-tag">演示数据集 · 原型演示口径</span></div>' +
-      '<div class="hm-news-tools">' + HM_NEWS_FILTERS.map(function (f) { return '<button type="button" class="hm-news-filter' + (f === cur ? ' on' : '') + '" data-act="newsFilter" data-v="' + f + '">' + f + '</button>'; }).join('') +
-      '<button type="button" class="hm-news-refresh" data-act="newsRefresh">刷新快讯</button></div></div>' +
+      '<div class="hm-news-head"><div class="hm-news-ht"><h2 class="hm-news-title">商机推荐</h2>' +
+      '<span class="hm-news-tag">按当前身份「' + esc(me.short || '') + '」个性化</span><span class="hm-news-tag">演示数据集 · 原型演示口径</span></div>' +
+      '<div class="hm-news-tools">' + HM_REC_FILTERS.map(function (f) { return '<button type="button" class="hm-news-filter' + (f === cur ? ' on' : '') + '" data-act="newsFilter" data-v="' + f + '">' + f + '</button>'; }).join('') +
+      '<button type="button" class="hm-news-refresh" data-act="newsRefresh">刷新推荐</button></div></div>' +
       '<div class="hm-news-panel"><ul class="hm-news-list" id="hmNewsList">' + hmNewsListHTML() + '</ul></div>' +
-      '<div class="hm-news-note">以上为演示数据，用于验证产品逻辑，不构成投标建议。</div></section>';
+      '<div class="hm-news-note">推荐依据：您历史参投标段的行业、所在省份与资格匹配条件，结合推演分排序 · 演示数据，辅助决策参考，不构成投标建议。</div></section>';
   }
 
   function hmDetailHTML(c) {
@@ -1907,6 +1922,59 @@
     location.hash = '#/search';
   }
 
+  /* ---------------------------------------------------------- AI 分析（各板块下放） */
+  function aiSec(k, text) { return '<div class="ai-sec"><div class="ai-k">' + k + '</div><div class="ai-t">' + text + '</div></div>'; }
+  function aiAnalyze() {
+    var path = parseHash().path, title = '', body = '';
+    if (path === 'board') {
+      var st = A.stats(), greens = 0;
+      DB.projects.forEach(function (p) { if (p.daysLeft >= 0 && !p.imported) { var rr = risk(p); if (!rr.abstain && rr.light === 'green') greens++; } });
+      body = aiSec('概览', '在库标讯 <b>' + n(st.total) + '</b> 条，未来 7 天开标 <b>' + n(st.upcoming7) + '</b> 条，高危标段 <b>' + n(st.highRisk) + '</b> 条；按当前身份可推演的高潜标段约 <b>' + greens + '</b> 条。') +
+        aiSec('AI 建议', '1）先看「三盏灯 · 今日重点标的」中的高潜机会，核对资格条件与开标时间。<br>2）高危标段多为采购方高度绑定单一供应商，除非有差异化方案，否则不建议投入。<br>3）结合「我的履约实力」调整主攻行业与报价策略。');
+      title = '情报看板';
+    } else if (path === 'search') {
+      var list = filtered(), byInd = {}, greens2 = 0, reds2 = 0, abst = 0;
+      list.forEach(function (p) { byInd[p.industry] = (byInd[p.industry] || 0) + 1; if (p.imported) abst++; else { var rr = risk(p); if (!rr.abstain) { if (rr.light === 'green') greens2++; else if (rr.light === 'red') reds2++; } } });
+      var topInd = Object.keys(byInd).sort(function (x, y) { return byInd[y] - byInd[x]; }).slice(0, 3).map(function (k) { return k + ' ' + byInd[k] + ' 条'; }).join('、');
+      var fs = '关键词「' + (S.q || '不限') + '」' + (S.excl ? '，排除「' + S.excl + '」' : '') + (S.inds.length ? '，行业：' + S.inds.join('、') : '');
+      body = aiSec('当前检索', fs + '，命中 <b>' + n(list.length) + '</b> 条。') +
+        aiSec('结构洞察', '结果主要分布在：' + (topInd || '—') + '。其中可推演标段中 高潜 ' + greens2 + ' 条、高危 ' + reds2 + ' 条，公开采集数据不足未推演 ' + abst + ' 条。') +
+        aiSec('AI 建议', '优先查看高潜标段并进入「资格自查」；若条目过多，可按金额分类或区县继续下钻；对高危标段先看采购方集中度。');
+      title = '标讯检索';
+    } else if (path === 'company') {
+      var fp = A.fingerprint(S.companyId), me2 = DB.companyById[S.companyId];
+      var rivals = DB.companies.filter(function (c) { return c.id !== S.companyId; }).map(function (c) { return { c: c, o: A.overlap(c.id, S.companyId).count }; }).filter(function (x) { return x.o >= 3; }).sort(function (x, y) { return y.o - x.o; }).slice(0, 3);
+      body = aiSec('企业指纹', esc(me2.short) + '：参投 ' + fp.n + ' 个标段，综合胜率 ' + pct(fp.winRate) + '，平均下浮率 ' + fp.avgDisc + '%，联合体占比 ' + pct(fp.consortiumRate) + '。') +
+        aiSec('主要对手', rivals.length ? rivals.map(function (x) { return x.c.short + '（同场 ' + x.o + ' 次）'; }).join('、') : '暂无同场 ≥3 次的对手。') +
+        aiSec('AI 建议', '面对高重叠对手，报价可参考历史下浮率中枢并避开其优势行业；胜率偏低时先补齐资格短板或改打联合体。');
+      title = '竞争画像';
+    } else if (path === 'clauses') {
+      var m2 = (window.CLAUSE_DATA && window.CLAUSE_DATA.meta) || {};
+      body = aiSec('解析概览', '已解析 ' + (m2.parsed || 0) + ' 份文档 / ' + (m2.pages || 0) + ' 页，抽取 ' + (m2.clauses || 0) + ' 条条款，生成 ' + (m2.rules || 0) + ' 条可执行规则（' + (m2.gold || 0) + ' 条金标，' + (m2.goldWithRule || 0) + ' 条含规则）。') +
+        aiSec('风险提示', '高频关注：资质、联合体、财务、人员、否决项。优先核查「否决项」与「资质」类条款，缺一项即可能废标。') +
+        aiSec('AI 建议', '进入规则示例，查看每条结论的页码与原文证据后逐条复核；AI 预标未经人工双复核的，以原文为准。');
+      title = '条款审查';
+    } else if (path === 'awards') {
+      var am = (window.AWARD_DATA && window.AWARD_DATA.meta) || {};
+      body = aiSec('数据概览', '已收录 ' + (am.records || 0) + ' 条中标候选人公示，' + (am.with_bidders || 0) + ' 条含候选人名单，共 ' + (am.total_bidders || 0) + ' 条投标人记录、' + (am.unique_names || 0) + ' 个去重企业名称。') +
+        aiSec('AI 建议', '查看同一标段全部候选人的报价与得分，识别常见中标企业与报价习惯；用结果回流校准对手画像和胜率推演。') +
+        aiSec('提醒', '候选人公示不等同最终中标结果，数据来自公开页面抽取，使用前请抽样复核原文。');
+      title = '中标结果';
+    } else if (path === 'project') {
+      var pid = parseHash().arg, pp = DB.projectById(pid);
+      if (pp) {
+        var pr = risk(pp);
+        body = aiSec('标的概况', esc(pp.title) + '<br>' + esc(pp.province) + ' · ' + esc(pp.city || '') + ' · 预算 ' + (pp.budget > 0 ? money(pp.budget) : '未载明') + ' · ' + (pp.deadline ? '开标 ' + pp.deadline : '开标时间未载明')) +
+          aiSec('AI 判断', pr.abstain ? esc(pr.abstainReason) : ('推演分 <b>' + pr.score + '</b> · ' + LIGHT[pr.light].label + '；' + (pr.factors || []).filter(function (f) { return f.d >= 0; }).slice(0, 2).map(function (f) { return f.t; }).join('；'))) +
+          aiSec('AI 建议', '进入「胜率推演」「资格审查」与「竞争画像」逐项核对：先看资格缺口，再看同场对手与报价区间。');
+        title = '项目详情';
+      }
+    }
+    if (!title) return;
+    openModal('<div class="modal-head"><h3>✦ AI 分析 · ' + title + '</h3><button class="modal-close" data-act="close-modal">✕</button></div>' +
+      '<div class="modal-body ai-modal">' + body + '<div class="ai-note">AI 分析由当前页面数据自动生成 · 演示数据集 · 辅助决策参考</div></div>');
+  }
+
   function parseHash() {
     var h = location.hash.replace(/^#/, '') || '/board';
     var parts = h.split('/').filter(Boolean);
@@ -1923,6 +1991,7 @@
       return;
     }
     document.body.classList.toggle('home-page', r.path === 'home');
+    document.body.classList.toggle('ai-page', isAuthed() && ['board', 'search', 'company', 'clauses', 'awards', 'project'].indexOf(r.path) >= 0);
     if (isAuthed()) pushRecent(r.path);
     var h = location.hash || '#/board';
     var wasBack = pendingBack;
@@ -2004,16 +2073,12 @@
     if (act === 'hmDetailGo') { if (window.__hm) window.__hm.go(); return; }
     if (act === 'dartLogin') { quickLogin('#/home'); return; }
     if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
+    if (act === 'aiAnalyze') { aiAnalyze(); return; }
     if (act === 'newsFilter') {
       S.hmNewsFilter = el.getAttribute('data-v') || '全部';
       var nlist = document.getElementById('hmNewsList'); if (nlist) nlist.innerHTML = hmNewsListHTML();
       Array.prototype.forEach.call(document.querySelectorAll('.hm-news-filter'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === S.hmNewsFilter); });
       return;
-    }
-    if (act === 'newsGo') {
-      var ni = parseInt(el.getAttribute('data-i'), 10), nit = HM_NEWS[ni]; if (!nit) return;
-      if (nit.q) S.q = nit.q; else if (nit.href === '#/search') S.q = '';
-      location.hash = nit.href; return;
     }
     if (act === 'newsRefresh') {
       var npanel = document.querySelector('.hm-news-panel');
