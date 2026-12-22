@@ -1500,11 +1500,16 @@
         '<span class="hint">' + esc(r.publishTime || '') + ' · ' + esc(r.provinceText || '') + ' · ' + esc(r.industryTypeText || '') + '</span></div>' +
         '<div class="card-pad">' + (bs.length ?
           '<table class="table"><thead><tr><th style="width:48px">排名</th><th>中标候选人 / 投标人</th><th class="num">投标报价</th><th class="num">得分</th></tr></thead><tbody>' + rows + '</tbody></table>'
-          : '<div style="font-size:12.5px;color:#93A1AE">该条公示未抽出候选人名单</div>') + '</div></div>';
+          : '<div style="font-size:12.5px;color:#93A1AE">该条公示未抽出候选人名单</div>') +
+        '<div style="margin-top:10px;font-size:11.5px;color:#93A1AE;line-height:1.9">' +
+        (r.sourceUrl ? '原始公告：<a class="check-src" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">' + esc(r.platform || '原文链接') + '</a>' : '') +
+        (r.platformUrl ? '　·　平台公示页：<a class="check-src" href="' + esc(r.platformUrl) + '" target="_blank" rel="noopener">ggzy.gov.cn</a>' : '') +
+        (r.buyer ? '　·　招标人：' + esc(r.buyer) : '') + (r.code ? '　·　项目编号：' + esc(r.code) : '') +
+        '</div></div></div>';
     }).join('');
     html(
       '<div class="page-head"><div><h1 class="page-title">中标结果<span class="accent"> · </span>中标候选人公示</h1>' +
-      '<p class="page-desc">阶段 3 数据回流 · 全国公共资源交易平台「中标候选人公示」快照 ' + rs.length + ' 条 → qwen-plus 抽取候选人名单 · 未经人工复核</p></div>' +
+      '<p class="page-desc">阶段 3 数据回流 · 全国公共资源交易平台「中标候选人公示」' + rs.length + ' 条 → 早期 qwen-plus 抽取 + 2026-12-22 规则解析 · 未经人工复核</p></div>' +
       '<div class="page-head-right"><span class="tag tag-ink">真实公开数据</span></div></div>' +
       '<div class="grid g-4">' +
       kpi('k-blue', '中标候选人公示', rs.length + '<small>条</small>', '来自全国公共资源交易平台') +
