@@ -2326,7 +2326,7 @@
     if (act === 'hmDetailBack') { if (window.__hm) window.__hm.close(); return; }
     if (act === 'hmDetailGo') { if (window.__hm) window.__hm.go(); return; }
     if (act === 'hmTurn') { if (window.__hm && window.__hm.turn) window.__hm.turn(parseInt(el.getAttribute('data-d'), 10)); return; }
-    if (act === 'dartLogin') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局'); return; }
+    if (act === 'dartLogin') { pendingTarget = null; pendingLabel = '标局'; openLoginModal('标局', 'teal'); return; }
     if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
     if (act === 'aiAnalyze') { aiAnalyze(); return; }
     if (act === 'scrollTop') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
