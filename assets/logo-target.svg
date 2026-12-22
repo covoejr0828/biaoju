@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="标局">
+  <title>标局 · 金印靶心</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EACD7F"/>
+      <stop offset="1" stop-color="#B58932"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15293C"/>
+      <stop offset="1" stop-color="#0B1621"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#gold)"/>
+  <circle cx="64" cy="64" r="31" fill="none" stroke="url(#ink)" stroke-width="11"/>
+  <path d="M64 45.5 82.5 64 64 82.5 45.5 64Z" fill="url(#ink)"/>
+</svg>

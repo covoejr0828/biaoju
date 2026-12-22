@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="标局">
+  <title>标局 · B·标心</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EACD7F"/>
+      <stop offset="1" stop-color="#B58932"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15293C"/>
+      <stop offset="1" stop-color="#0B1621"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#gold)"/>
+  <!-- B：外轮廓、上字腔，以及藏在字腹里的菱形标点（evenodd 镂空） -->
+  <path fill="url(#ink)" fill-rule="evenodd" d="M32.46 106V22H63.03Q77.09 22 84.65 27.15Q92.21 32.31 92.21 41.68Q92.21 48.48 87.61 53.57Q83.01 58.67 75.86 60.66V60.9Q84.82 62.01 90.18 67.51Q95.54 73.02 95.54 80.93Q95.54 92.47 87.28 99.23Q79.03 106 64.73 106ZM51.38 35.94V55.86H59.69Q65.55 55.86 68.92 53.02Q72.29 50.18 72.29 45.2Q72.29 35.94 58.46 35.94ZM63.5 69.49 75 80.99 63.5 92.49 52 80.99Z"/>
+</svg>

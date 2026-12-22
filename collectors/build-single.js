@@ -28,6 +28,10 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
 const iconB64 = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/back-arrow.png')).toString('base64');
 html = html.replace(/src="assets\/back-arrow\.png"/g, 'src="' + iconB64 + '"');
 
+// 3.5) 品牌图标改 data URI 内联
+const logoB64 = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(root, 'assets/logo.svg')).toString('base64');
+html = html.replace(/src="assets\/logo\.svg[^"]*"/g, () => 'src="' + logoB64 + '"');
+
 // 4) 站点图标（favicon）改 base64 内联
 const favPng = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/favicon.png')).toString('base64');
 const favIco = 'data:image/x-icon;base64,' + fs.readFileSync(path.join(root, 'assets/favicon.ico')).toString('base64');

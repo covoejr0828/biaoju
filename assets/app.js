@@ -29,7 +29,7 @@
   };
 
   /* ---------------------------------------------------------- 返回栈 */
-  var BUILD = '2026-12-21c';
+  var BUILD = '2026-12-22e';
   var navStack = [];
   var pendingBack = false;
   var curHash = null;
