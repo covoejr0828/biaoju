@@ -1730,12 +1730,11 @@
     root.addEventListener('click', function (e) {
       if (state.idx >= 0 && !e.target.closest('.hm-detail')) closeDetail();
     });
-    cards.forEach(function (c) {
-      c.addEventListener('pointerenter', function () { state.hover = true; });
-      c.addEventListener('pointerleave', function () { state.hover = false; });
+    root.addEventListener('pointermove', function (e) {
+      if (state.idx >= 0) return;
+      state.hover = !!(e.target.closest && (e.target.closest('.hm-card') || e.target.closest('.hm-intro')));
     });
-    intro.addEventListener('pointerenter', function () { state.hover = true; });
-    intro.addEventListener('pointerleave', function () { state.hover = false; });
+    root.addEventListener('pointerleave', function () { state.hover = false; });
     layout();
     showIntro(0);
     requestAnimationFrame(tick);
