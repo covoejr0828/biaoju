@@ -1144,6 +1144,23 @@ body.menu-open .mobile-menu{display:block}
   .hm-searchzone{padding:0 4px}
 }
 
+
+/* ================= 手机端：恢复单行紧凑搜索框，避免遮挡登录条 ================= */
+@media(max-width:760px){
+  .hm-search{flex-direction:row;align-items:center;gap:6px;padding:5px}
+  .hm-input{flex:1 1 auto;width:auto;min-width:0;font-size:16px;padding:10px 8px}
+  .hm-btn{width:auto;flex:0 0 auto;padding:0 16px;font-size:14px;min-height:42px}
+  .hm-searchzone{padding:0 4px}
+}
+
+
+/* 手机端游客首页：为底部登录条留出安全距离（搜索框上移、不再遮挡） */
+@media(max-width:760px){
+  .hm:not(.hm-authed){padding-bottom:96px}
+  .hm-input{padding:7px 8px;line-height:22px}
+  .hm-btn{min-height:38px}
+}
+
 </style>
 </head>
 <body>
@@ -7472,6 +7489,13 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
     window.addEventListener('hashchange', function () { document.body.classList.remove('menu-open'); });
   }
 
+  /* 手机端首页：缩短搜索提示词，避免单行被截断 */
+  function syncHomePlaceholder() {
+    var hi = document.getElementById('homeSearch');
+    if (hi) hi.placeholder = window.innerWidth <= 760 ? '搜项目 / 采购人 / 关键词' : '输入项目名称、采购人、行业或关键词';
+  }
+  window.addEventListener('resize', syncHomePlaceholder);
+
   function parseHash() {
     var h = location.hash.replace(/^#/, '') || '/board';
     var parts = h.split('/').filter(Boolean);
@@ -7517,6 +7541,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
     syncNav(r.path);
     syncIdentity();
     syncBack();
+    syncHomePlaceholder();
   }
 
   function syncBack() {

@@ -2157,6 +2157,13 @@
     window.addEventListener('hashchange', function () { document.body.classList.remove('menu-open'); });
   }
 
+  /* 手机端首页：缩短搜索提示词，避免单行被截断 */
+  function syncHomePlaceholder() {
+    var hi = document.getElementById('homeSearch');
+    if (hi) hi.placeholder = window.innerWidth <= 760 ? '搜项目 / 采购人 / 关键词' : '输入项目名称、采购人、行业或关键词';
+  }
+  window.addEventListener('resize', syncHomePlaceholder);
+
   function parseHash() {
     var h = location.hash.replace(/^#/, '') || '/board';
     var parts = h.split('/').filter(Boolean);
@@ -2202,6 +2209,7 @@
     syncNav(r.path);
     syncIdentity();
     syncBack();
+    syncHomePlaceholder();
   }
 
   function syncBack() {
