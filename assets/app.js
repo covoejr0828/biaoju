@@ -1,5 +1,6 @@
-﻿/* ============================================================================
-   鏍囧眬 路 搴旂敤灞傦紙瑙嗗浘娓叉煋 / 璺敱 / 浜や簰 / 鍥捐〃锛?   ========================================================================== */
+/* ============================================================================
+   标局 · 应用层（视图渲染 / 路由 / 交互 / 图表）
+   ========================================================================== */
 (function () {
   'use strict';
 
@@ -7,7 +8,7 @@
   var A = DB.api;
   var AMT = window.AmountClass;
 
-  /* ---------------------------------------------------------- 鐘舵€?*/
+  /* ---------------------------------------------------------- 状态 */
   var S = {
     companyId: 'C05',
     tab: 'overview',
@@ -27,19 +28,19 @@
     coPick: null
   };
 
-  /* ---------------------------------------------------------- 杩斿洖鏍?*/
+  /* ---------------------------------------------------------- 返回栈 */
   var BUILD = '2026-12-22j';
   var navStack = [];
   var pendingBack = false;
   var curHash = null;
 
-  var LIGHT = {    green: { label: '楂樻綔鏈轰細', short: '寤鸿鎶曟爣', color: '#1F6B4E', cls: 'tag-green', varName: 'green' },
-    amber: { label: '绔炰簤婵€鐑?, short: '璋ㄦ厧璇勪及', color: '#A9761F', cls: 'tag-amber', varName: 'amber' },
-    red: { label: '楂樺嵄鏍囨', short: '寤鸿鏀惧純', color: '#A83229', cls: 'tag-red', varName: 'red' },
-    unknown: { label: '鏁版嵁涓嶈冻', short: '鏁版嵁涓嶈冻', color: '#6B7C8E', cls: 'tag-ink', varName: 'unknown' }
+  var LIGHT = {    green: { label: '高潜机会', short: '建议投标', color: '#1F6B4E', cls: 'tag-green', varName: 'green' },
+    amber: { label: '竞争激烈', short: '谨慎评估', color: '#A9761F', cls: 'tag-amber', varName: 'amber' },
+    red: { label: '高危标段', short: '建议放弃', color: '#A83229', cls: 'tag-red', varName: 'red' },
+    unknown: { label: '数据不足', short: '数据不足', color: '#6B7C8E', cls: 'tag-ink', varName: 'unknown' }
   };
 
-  /* ---------------------------------------------------------- 缂撳瓨 */
+  /* ---------------------------------------------------------- 缓存 */
   var fpCache = {}, rawFp = A.fingerprint;
   A.fingerprint = function (id) { return fpCache[id] || (fpCache[id] = rawFp(id)); };
 
@@ -60,7 +61,7 @@
     return compCache[k];
   }
 
-  /* ---------------------------------------------------------- 宸ュ叿 */
+  /* ---------------------------------------------------------- 工具 */
   function $(sel, root) { return (root || document).querySelector(sel); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -68,22 +69,22 @@
     });
   }
   function n(v) { return Number(v).toLocaleString('zh-CN'); }
-  function wan(v) { return n(Math.round(v)) + ' 涓囧厓'; }
+  function wan(v) { return n(Math.round(v)) + ' 万元'; }
   function money(v) {
-    if (v >= 10000) return (v / 10000).toFixed(2).replace(/\.?0+$/, '') + ' 浜垮厓';
-    return n(Math.round(v)) + ' 涓囧厓';
+    if (v >= 10000) return (v / 10000).toFixed(2).replace(/\.?0+$/, '') + ' 亿元';
+    return n(Math.round(v)) + ' 万元';
   }
   function pct(v, d) { return (v * 100).toFixed(d == null ? 0 : d) + '%'; }
   function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
   function addDaysStr(d, k) { return new Date(Date.parse(d + 'T00:00:00Z') + k * 86400000).toISOString().slice(0, 10); }
   function cd(p) {
     var d = p.daysLeft;
-    if (d == null) return { t: '寮€鏍囨椂闂存湭杞芥槑', cls: 'cd-normal' };
-    if (d < 0) return { t: '宸插紑鏍?' + (-d) + ' 澶?, cls: 'cd-normal' };
-    if (d === 0) return { t: '浠婃棩寮€鏍?, cls: 'cd-hot' };
-    if (d <= 3) return { t: '浠呭墿 ' + d + ' 澶?, cls: 'cd-hot' };
-    if (d <= 7) return { t: '杩樺墿 ' + d + ' 澶?, cls: 'cd-soon' };
-    return { t: '杩樺墿 ' + d + ' 澶?, cls: 'cd-normal' };
+    if (d == null) return { t: '开标时间未载明', cls: 'cd-normal' };
+    if (d < 0) return { t: '已开标 ' + (-d) + ' 天', cls: 'cd-normal' };
+    if (d === 0) return { t: '今日开标', cls: 'cd-hot' };
+    if (d <= 3) return { t: '仅剩 ' + d + ' 天', cls: 'cd-hot' };
+    if (d <= 7) return { t: '还剩 ' + d + ' 天', cls: 'cd-soon' };
+    return { t: '还剩 ' + d + ' 天', cls: 'cd-normal' };
   }
   function coLink(id, text) {
     return '<a class="co" href="#/company/' + id + '" data-act="noop">' + esc(text) + '</a>';
@@ -103,7 +104,7 @@
     setTimeout(function () { el.remove(); }, 2200);
   }
 
-  /* ---------------------------------------------------------- 鍥捐〃 */
+  /* ---------------------------------------------------------- 图表 */
   function trendSVG(points, color) {
     color = color || '#1F6B4E';
     var W = 640, H = 208, pl = 46, pr = 16, pt = 16, pb = 28;
@@ -140,7 +141,7 @@
 
   function histogramSVG(values, opts) {
     opts = opts || {};
-    if (!values.length) return '<div class="hint" style="padding:20px;color:#93A1AE">鏆傛棤鎶ヤ环鏍锋湰</div>';
+    if (!values.length) return '<div class="hint" style="padding:20px;color:#93A1AE">暂无报价样本</div>';
     var lo = Math.floor(Math.min.apply(null, values));
     var hi = Math.ceil(Math.max.apply(null, values));
     if (hi - lo < 3) hi = lo + 3;
@@ -161,7 +162,7 @@
         (i % 2 === 0 ? '<text class="axis-text" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + b.from + '</text>' : '');
     }).join('');
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg">' + bars + '</svg>' +
-      '<div class="hint" style="font-size:11px;color:#93A1AE;margin-top:2px">妯酱锛氫笅娴巼鍖洪棿锛?锛夈€€绾佃酱锛氭姇鏍囨鏁?/div>';
+      '<div class="hint" style="font-size:11px;color:#93A1AE;margin-top:2px">横轴：下浮率区间（%）　纵轴：投标次数</div>';
   }
 
   function networkSVG(centerId, items) {
@@ -205,7 +206,7 @@
     }).join('');
   }
 
-  /* ---------------------------------------------------------- 鍖哄煙鏍?*/
+  /* ---------------------------------------------------------- 区域树 */
   var regionCount = {};
   function buildRegionCount() {
     regionCount = { R0: DB.projects.length };
@@ -222,7 +223,8 @@
   function treeHTML(rid, depth) {
     var r = DB.regionById[rid];
     var kids = r.children || [];
-    // 鐩磋緰甯傦細鐪佷笅鍙湁涓€涓悓鍚嶃€屽競銆嶈妭鐐癸紝鐩存帴灞曞紑鎴愪笅杈栧尯鍘匡紝閬垮厤閲嶅涓€灞?    if (kids.length === 1) {
+    // 直辖市：省下只有一个同名「市」节点，直接展开成下辖区县，避免重复一层
+    if (kids.length === 1) {
       var only = DB.regionById[kids[0]];
       if (only && only.name === r.name && only.children && only.children.length) kids = only.children;
     }
@@ -230,11 +232,11 @@
     var hasKids = kids.length > 0;
     var isOn = (rid === 'R0' && !S.regionId) || S.regionId === rid;
     var html = '<div class="tree-node ' + (isOn ? 'on' : '') + ' lv-' + depth + '" data-act="region" data-rid="' + rid + '">' +
-      '<span class="tree-caret ' + (open ? 'open' : '') + ' ' + (hasKids ? '' : 'leaf') + '" data-act="toggleRegion" data-rid="' + rid + '">鈻?/span>' +
+      '<span class="tree-caret ' + (open ? 'open' : '') + ' ' + (hasKids ? '' : 'leaf') + '" data-act="toggleRegion" data-rid="' + rid + '">▶</span>' +
       '<span class="tree-name">' + esc(r.name) + '</span>' +
       '<span class="tree-count">' + (regionCount[rid] || 0) + '</span></div>';
     if (hasKids) {
-      if (!open) return html; // 鎳掓覆鏌擄細鎶樺彔鏃朵笉鐢熸垚瀛愯妭鐐癸紝閬垮厤 3.8 涓囦釜鑺傜偣涓€娆℃€ц繘 DOM
+      if (!open) return html; // 懒渲染：折叠时不生成子节点，避免 3.8 万个节点一次性进 DOM
       html += '<div class="tree-children">';
       kids.forEach(function (kid) { html += treeHTML(kid, depth + 1); });
       html += '</div>';
@@ -242,17 +244,17 @@
     return html;
   }
 
-  /* ---------------------------------------------------------- 閲戦鍒嗙被 */
+  /* ---------------------------------------------------------- 金额分类 */
   function amtCell(c, count, total, activeKey) {
     var share = total ? count / total * 100 : 0;
     var missing = c.key === 'na';
-    var tip = missing ? '棰勭畻鏈浇鏄庯細涓嶈ˉ鍊笺€佷笉鍙備笌鍒嗘。' :
-      '閲戦鍒嗙被 ' + c.code + ' 绫?路 ' + c.name + '锛氶绠?' + c.range + '锛堝惈涓嬮檺銆佷笉鍚笂闄愶級';
+    var tip = missing ? '预算未载明：不补值、不参与分档' :
+      '金额分类 ' + c.code + ' 类 · ' + c.name + '：预算 ' + c.range + '（含下限、不含上限）';
     return '<button type="button" class="amt-cell' + (missing ? ' amt-na' : '') + (activeKey === c.key ? ' on' : '') +
       '" data-act="amt" data-v="' + c.key + '" title="' + esc(tip) + '">' +
       '<span class="amt-cell-top"><i class="amt-code">' + esc(c.code) + '</i><span class="amt-cell-name">' + esc(c.name) + '</span></span>' +
       '<span class="amt-cell-range">' + esc(c.range) + '</span>' +
-      '<span class="amt-cell-count"><b class="num">' + n(count) + '</b> 鏉?em>' + share.toFixed(1) + '%</em></span>' +
+      '<span class="amt-cell-count"><b class="num">' + n(count) + '</b> 条<em>' + share.toFixed(1) + '%</em></span>' +
       '<span class="amt-bar"><i style="width:' + share.toFixed(2) + '%"></i></span></button>';
   }
 
@@ -263,15 +265,15 @@
     var cells = AMT.classes.map(function (x) { return amtCell(x, c[x.key] || 0, total, activeKey); }).join('') +
       amtCell(AMT.missing, c[AMT.missing.key] || 0, total, activeKey);
     return '<div class="card amt-card">' +
-      '<div class="amt-card-head"><div><b>閲戦鍒嗙被</b><span>鎸夐噰璐绠楋紙涓囧厓锛夊垎 7 妗?路 鍚笅闄愪笉鍚笂闄?/span></div>' +
-      '<button type="button" class="amt-reset" data-act="amt" data-v="all"' + (activeKey === 'all' ? ' disabled' : '') + '>鏌ョ湅鍏ㄩ儴閲戦</button></div>' +
+      '<div class="amt-card-head"><div><b>金额分类</b><span>按采购预算（万元）分 7 档 · 含下限不含上限</span></div>' +
+      '<button type="button" class="amt-reset" data-act="amt" data-v="all"' + (activeKey === 'all' ? ' disabled' : '') + '>查看全部金额</button></div>' +
       '<div class="amt-grid">' + cells + '</div>' +
-      '<div class="amt-note">' + esc(scopeLabel || '鎸夊綋鍓嶇瓫閫夎寖鍥达紙涓嶅惈閲戦鏉′欢锛?) + ' 路 鍏?' + n(total) +
-      ' 鏉★紝鍏朵腑棰勭畻鏈浇鏄?' + n(c[AMT.missing.key] || 0) + ' 鏉°€傜己澶变笉琛ュ€硷紝鍗曞垪銆屾湭杞芥槑銆嶏紱鐐瑰嚮浠讳竴妗ｅ彲鎸夎閲戦鍒嗙被绛涢€夈€傞噾棰濆垎妗ｄ粎鐢ㄤ簬妫€绱㈠垎灞傦紝涓嶆瀯鎴愭硶瀹氬繀椤绘嫑鏍囪瀹氥€?/div>' +
+      '<div class="amt-note">' + esc(scopeLabel || '按当前筛选范围（不含金额条件）') + ' · 共 ' + n(total) +
+      ' 条，其中预算未载明 ' + n(c[AMT.missing.key] || 0) + ' 条。缺失不补值，单列「未载明」；点击任一档可按该金额分类筛选。金额分档仅用于检索分层，不构成法定必须招标认定。</div>' +
       '</div>';
   }
 
-  /* ---------------------------------------------------------- 绛涢€?*/
+  /* ---------------------------------------------------------- 筛选 */
   function filtered(skipAmt) {
     var list = DB.projects.filter(function (p) {
       if (S.regionId && S.regionId !== 'R0') {
@@ -299,12 +301,14 @@
     if (S.sort === 'rec') {
       list.sort(function (a, b) {
         var ao = a.daysLeft > 0 ? 1 : 0, bo = b.daysLeft > 0 ? 1 : 0;
-        if (ao !== bo) return bo - ao;            // 鏈紑鏍囦紭鍏堬紝宸叉埅姝㈢殑娌夊簳
+        if (ao !== bo) return bo - ao;            // 未开标优先，已截止的沉底
         var sa = risk(a).score, sb = risk(b).score;
-        if (sa == null && sb != null) return 1;   // 鎷掑垽锛堟棤璇勫垎锛夐」娌夊簳
+        if (sa == null && sb != null) return 1;   // 拒判（无评分）项沉底
         if (sb == null && sa != null) return -1;
-        var d = (sb == null ? 0 : sb) - (sa == null ? 0 : sa);   // 鍏跺唴鎸夋帹婕旇瘎鍒?        if (d !== 0) return d;
-        return tieKey(a) - tieKey(b);            // 鍚屽垎闅忔満杞崲锛屾瘡娆℃墦寮€鐪嬪埌鐨勪笉瀹屽叏涓€鏍?      });
+        var d = (sb == null ? 0 : sb) - (sa == null ? 0 : sa);   // 其内按推演评分
+        if (d !== 0) return d;
+        return tieKey(a) - tieKey(b);            // 同分随机轮换，每次打开看到的不完全一样
+      });
     } else if (S.sort === 'new') list.sort(function (a, b) { return a.publishDate < b.publishDate ? 1 : -1; });
     else if (S.sort === 'deadline') list.sort(function (a, b) {
       var ao = a.daysLeft >= 0, bo = b.daysLeft >= 0;
@@ -316,10 +320,10 @@
     return list;
   }
 
-  /* ---------------------------------------------------------- 缁勪欢鐗囨 */
+  /* ---------------------------------------------------------- 组件片段 */
   function lightTag(r, big) {
     var L = LIGHT[r.light];
-    return '<span class="tag ' + L.cls + ' tag-dot">' + (r.score == null ? '鏁版嵁涓嶈冻 路 涓嶅弬涓庤瘎鍒嗘帓搴? : L.short + ' 路 ' + r.score + ' 鍒?) + '</span>';
+    return '<span class="tag ' + L.cls + ' tag-dot">' + (r.score == null ? '数据不足 · 不参与评分排序' : L.short + ' · ' + r.score + ' 分') + '</span>';
   }
 
   function tenderCard(p) {
@@ -334,32 +338,32 @@
       '<div class="tender-top"><div style="min-width:0">' +
       '<div class="tender-title">' + esc(p.title) + '</div>' +
       '<div class="tender-meta">' +
-      '<span class="m"><span class="lbl">閲囪喘浜?/span><b>' + esc(p.buyerName) + '</b></span>' +
-      '<span class="m"><span class="lbl">鍦板尯</span><b>' + esc(p.county || p.city || p.province || '鏈爣娉?) + '</b></span>' +
-      '<span class="m"><span class="lbl">寮€鏍?/span><b>' + p.deadline + '</b><span class="countdown ' + c.cls + '">' + c.t + '</span></span>' +
+      '<span class="m"><span class="lbl">采购人</span><b>' + esc(p.buyerName) + '</b></span>' +
+      '<span class="m"><span class="lbl">地区</span><b>' + esc(p.county || p.city || p.province || '未标注') + '</b></span>' +
+      '<span class="m"><span class="lbl">开标</span><b>' + p.deadline + '</b><span class="countdown ' + c.cls + '">' + c.t + '</span></span>' +
       '</div></div>' +
-      '<div class="tender-budget"><div class="v num">' + (acMissing ? '鏈浇鏄? : n(Math.round(p.budget))) + '</div>' +
-      '<div class="u">' + (acMissing ? '棰勭畻缂哄け涓嶈ˉ鍊? : '涓囧厓 路 ' + esc(p.category)) + '</div>' +
-      '<div class="amt-badge' + (acMissing ? ' amt-na' : '') + '" title="' + esc(acMissing ? '棰勭畻鏈浇鏄庯細涓嶅弬涓庨噾棰濆垎妗? : '閲戦鍒嗙被锛氶绠?' + ac.range + '锛堝惈涓嬮檺銆佷笉鍚笂闄愶級') + '">' +
-      (acMissing ? '閲戦鏈浇鏄? : esc(ac.code + ' 绫?路 ' + ac.name)) + '</div></div>' +
+      '<div class="tender-budget"><div class="v num">' + (acMissing ? '未载明' : n(Math.round(p.budget))) + '</div>' +
+      '<div class="u">' + (acMissing ? '预算缺失不补值' : '万元 · ' + esc(p.category)) + '</div>' +
+      '<div class="amt-badge' + (acMissing ? ' amt-na' : '') + '" title="' + esc(acMissing ? '预算未载明：不参与金额分档' : '金额分类：预算 ' + ac.range + '（含下限、不含上限）') + '">' +
+      (acMissing ? '金额未载明' : esc(ac.code + ' 类 · ' + ac.name)) + '</div></div>' +
       '</div>' +
       '<div class="tender-bottom">' +
       '<div class="tender-tags">' +
       '<span class="tag ' + L.cls + ' tag-dot">' + L.short + '</span>' +
-      '<span class="tag tag-blue" title="' + esc(p.sources.join('銆?)) + '">' + esc(srcShort(p.source)) + (p.sourceCount > 1 ? ' +' + (p.sourceCount - 1) : '') + '</span>' +
-      (p.real ? '<span class="tag tag-green">鐪熷疄鎶撳彇</span>' : (p.imported ? '<span class="tag tag-amber">澶栭儴瀵煎叆</span>' : '')) +
+      '<span class="tag tag-blue" title="' + esc(p.sources.join('、')) + '">' + esc(srcShort(p.source)) + (p.sourceCount > 1 ? ' +' + (p.sourceCount - 1) : '') + '</span>' +
+      (p.real ? '<span class="tag tag-green">真实抓取</span>' : (p.imported ? '<span class="tag tag-amber">外部导入</span>' : '')) +
       '<span class="tag">' + esc(p.industry) + '</span>' +
-      (p.imported ? '<span class="tag tag-ink">鏃犲師鏂囨潯娆?路 涓嶅仛璧勬牸鍒ゅ畾</span>' : '<span class="tag ' + (q.passed === q.total ? 'tag-green' : 'tag-red') + '">璧勬牸 ' + q.passed + '/' + q.total + '</span>' +
-      '<span class="tag">閲嶅彔瀵规墜 ' + r.strongCount + ' 瀹?/span>') +
-      (p.buyer && p.buyer.topShare >= 0.7 ? '<span class="tag tag-red">鐢叉柟缁戝畾 ' + Math.round(p.buyer.topShare * 100) + '%</span>' : '') +
+      (p.imported ? '<span class="tag tag-ink">无原文条款 · 不做资格判定</span>' : '<span class="tag ' + (q.passed === q.total ? 'tag-green' : 'tag-red') + '">资格 ' + q.passed + '/' + q.total + '</span>' +
+      '<span class="tag">重叠对手 ' + r.strongCount + ' 家</span>') +
+      (p.buyer && p.buyer.topShare >= 0.7 ? '<span class="tag tag-red">甲方绑定 ' + Math.round(p.buyer.topShare * 100) + '%</span>' : '') +
       '</div>' +
       '<div class="tender-actions">' +
-      '<button class="mini-btn" data-act="watch" data-id="' + p.id + '">' + (watches ? '鈽?宸插叧娉? : '鈽?鍏虫敞') + '</button>' +
-      '<button class="mini-btn" data-act="open" data-id="' + p.id + '">璁炬矙鐩樻帹婕?鈫?/button>' +
+      '<button class="mini-btn" data-act="watch" data-id="' + p.id + '">' + (watches ? '★ 已关注' : '☆ 关注') + '</button>' +
+      '<button class="mini-btn" data-act="open" data-id="' + p.id + '">设沙盘推演 →</button>' +
       '</div></div></article>';
   }
 
-  /* ---------------------------------------------------------- 鐪嬫澘 */
+  /* ---------------------------------------------------------- 看板 */
   function renderBoard() {
     var co = DB.companyById[S.companyId];
     var st = A.stats();
@@ -401,7 +405,7 @@
     var myPast = DB.projects.filter(function (p) { return p.daysLeft < 0 && p.bidderIds.indexOf(S.companyId) >= 0; });
     var hits = myPast.filter(function (p) {
       var rr = risk(p);
-      var won = DB.bidsOf(p.id).some(function (b) { return b.companyId === S.companyId && b.result === '涓爣'; });
+      var won = DB.bidsOf(p.id).some(function (b) { return b.companyId === S.companyId && b.result === '中标'; });
       return (rr.light === 'green') === won;
     });
     var reviews = myPast.slice().sort(function (a, b) { return a.deadline < b.deadline ? 1 : -1; }).slice(0, 4);
@@ -415,84 +419,84 @@
 
     html(
       '<div class="page-head"><div>' +
-      '<h1 class="page-title">鎯呮姤鐪嬫澘<span class="accent"> 路 </span>' + esc(co.short) + '</h1>' +
-      '<p class="page-desc">鏁版嵁鎴嚦 ' + DB.today + ' 路 瑕嗙洊 ' + st.counties + ' 涓尯鍘?/ 涔￠晣琛楅亾 路 ' + st.sources + ' 涓嫑鏍囧钩鍙? + (realCount ? ' 路 鍏朵腑鐪熷疄鎶撳彇 ' + realCount + ' 鏉? : '') + ' 路 鍏ㄩ儴鎸囨爣鍩轰簬鎶曟爣鏄庣粏瀹炴椂璁＄畻</p>' +
+      '<h1 class="page-title">情报看板<span class="accent"> · </span>' + esc(co.short) + '</h1>' +
+      '<p class="page-desc">数据截至 ' + DB.today + ' · 覆盖 ' + st.counties + ' 个区县 / 乡镇街道 · ' + st.sources + ' 个招标平台' + (realCount ? ' · 其中真实抓取 ' + realCount + ' 条' : '') + ' · 全部指标基于投标明细实时计算</p>' +
       '</div><div class="page-head-right">' +
-      '<button class="btn btn-ghost btn-sm" data-act="switch-co">鍒囨崲浼佷笟韬唤</button>' +
-      '<a class="btn btn-green btn-sm" href="#/search">杩涘叆鏍囪妫€绱?/a>' +
+      '<button class="btn btn-ghost btn-sm" data-act="switch-co">切换企业身份</button>' +
+      '<a class="btn btn-green btn-sm" href="#/search">进入标讯检索</a>' +
       '</div></div>' +
 
       '<div class="grid g-4">' +
-      kpi('k-blue', '鍦ㄥ簱鏍囪', n(st.total) + '<small>鏉?/small>', '杩?30 澶╂柊澧?' + recent.length + ' 鏉?) +
-      kpi('k-amber', '鏈潵 7 澶╁紑鏍?, n(hot) + '<small>鏉?/small>', '闇€浼樺厛鍐崇瓥鐨勬爣娈?) +
-      kpi('k-red', '楂樺嵄鏍囨', n(st.highRisk) + '<small>鏉?/small>', '閲囪喘鏂归珮搴︾粦瀹氬崟涓€渚涘簲鍟?) +
-      kpi('k-green', '鎴戠殑绔炰簤鍦?, n(circle.length) + '<small>瀹?/small>', '杩?3 骞村悓鍦?鈮?3 娆?) +
+      kpi('k-blue', '在库标讯', n(st.total) + '<small>条</small>', '近 30 天新增 ' + recent.length + ' 条') +
+      kpi('k-amber', '未来 7 天开标', n(hot) + '<small>条</small>', '需优先决策的标段') +
+      kpi('k-red', '高危标段', n(st.highRisk) + '<small>条</small>', '采购方高度绑定单一供应商') +
+      kpi('k-green', '我的竞争圈', n(circle.length) + '<small>家</small>', '近 3 年同场 ≥ 3 次') +
       '</div>' +
 
-      '<div style="margin-top:16px">' + amountOverview(DB.projects, '鍏ㄥ簱锛堝惈婕旂ず鏍蜂緥锛?, 'all') + '</div>' +
+      '<div style="margin-top:16px">' + amountOverview(DB.projects, '全库（含演示样例）', 'all') + '</div>' +
 
       '<div class="grid g-2" style="margin-top:16px">' +
-      '<div class="card"><div class="card-head"><h3>浠婃棩鍐崇瓥鎽樿</h3><span class="hint">鐢辩粨鏋勫寲鏁版嵁鐢熸垚 路 鍙函婧?/span></div>' +
+      '<div class="card"><div class="card-head"><h3>今日决策摘要</h3><span class="hint">由结构化数据生成 · 可溯源</span></div>' +
       '<div class="card-pad" style="display:flex;flex-direction:column;gap:10px">' + digest(co, heroes, circle) + '</div></div>' +
-      '<div class="card"><div class="card-head"><h3>鎴戠殑灞ョ害瀹炲姏</h3><a class="hint" href="#/company/' + S.companyId + '">鏌ョ湅瀹屾暣鐢诲儚 鈫?/a></div>' +
+      '<div class="card"><div class="card-head"><h3>我的履约实力</h3><a class="hint" href="#/company/' + S.companyId + '">查看完整画像 →</a></div>' +
       '<div class="card-pad">' +
       '<div style="display:flex;gap:26px;margin-bottom:6px">' +
-      '<div><div class="kpi-label">杩?3 骞翠腑鏍?/div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + awards.length + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">椤?/span></div></div>' +
-      '<div><div class="kpi-label">涓爣鎬婚</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + money(totalAmt) + '</div></div>' +
-      '<div><div class="kpi-label">鑳滅巼</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + pct(A.fingerprint(S.companyId).winRate) + '</div></div>' +
+      '<div><div class="kpi-label">近 3 年中标</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + awards.length + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">项</span></div></div>' +
+      '<div><div class="kpi-label">中标总额</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + money(totalAmt) + '</div></div>' +
+      '<div><div class="kpi-label">胜率</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + pct(A.fingerprint(S.companyId).winRate) + '</div></div>' +
       '</div>' + trendSVG(trend) + '</div></div>' +
       '</div>' +
 
-      '<div class="section"><div class="section-head"><h2>涓夌洀鐏?路 浠婃棩閲嶇偣鏍囩殑</h2><span class="hint" style="font-size:12px;color:#93A1AE">浠?' + up.length + ' 涓湭寮€鏍囨爣娈典腑鍙栫孩 / 榛?/ 缁夸笁绉嶅吀鍨嬬粨璁?/span></div>' +
+      '<div class="section"><div class="section-head"><h2>三盏灯 · 今日重点标的</h2><span class="hint" style="font-size:12px;color:#93A1AE">从 ' + up.length + ' 个未开标标段中取红 / 黄 / 绿三种典型结论</span></div>' +
       '<div class="grid g-3">' + heroes.map(heroCard).join('') + '</div></div>' +
 
-      '<div class="section"><div class="section-head"><h2>楂樻綔鏈轰細鎺ㄨ崘</h2><a class="more" href="#/search">鍏ㄩ儴鏍囪 鈫?/a></div>' +
-      (recs.length ? recs.map(function (x) { return tenderCard(x.p); }).join('') : '<div class="empty">鏆傛棤绗﹀悎鏉′欢鐨勬満浼?/div>') +
+      '<div class="section"><div class="section-head"><h2>高潜机会推荐</h2><a class="more" href="#/search">全部标讯 →</a></div>' +
+      (recs.length ? recs.map(function (x) { return tenderCard(x.p); }).join('') : '<div class="empty">暂无符合条件的机会</div>') +
       '</div>' +
 
-      '<div class="section"><div class="section-head"><h2>寮€鏍囩粨鏋滃鐩?路 鎺ㄦ紨鏍￠獙<span style="font-size:11px;font-weight:400;color:#A9761F;margin-left:8px">婕旂ず鏍蜂緥鏁版嵁锛堝悎鎴愶級</span></h2>' +
-      '<span class="hint" style="font-size:12px;color:#93A1AE">鍘嗗彶 ' + myPast.length + ' 涓悓鍦烘爣娈典腑锛屾帹婕旂粨璁轰笌瀹為檯缁撴灉涓€鑷?' + hits.length + ' 涓紙' + (myPast.length ? Math.round(hits.length / myPast.length * 100) : 0) + '%锛?/span></div>' +
+      '<div class="section"><div class="section-head"><h2>开标结果复盘 · 推演校验<span style="font-size:11px;font-weight:400;color:#A9761F;margin-left:8px">演示样例数据（合成）</span></h2>' +
+      '<span class="hint" style="font-size:12px;color:#93A1AE">历史 ' + myPast.length + ' 个同场标段中，推演结论与实际结果一致 ' + hits.length + ' 个（' + (myPast.length ? Math.round(hits.length / myPast.length * 100) : 0) + '%）</span></div>' +
       '<div class="card">' + reviews.map(reviewRow).join('') + '</div></div>' +
 
-      '<div class="section"><div class="section-head"><h2>鏁版嵁婧愯鐩?路 ' + st.sources + ' 涓嫑鏍囧钩鍙?/h2>' +
-      '<span class="hint" style="font-size:12px;color:#93A1AE">鍚屼竴鏍囨澶氬钩鍙板悓姝ユ椂鎸夐」鐩紪鍙峰綊涓€锛屾爣璁笉閲嶅璁℃暟</span></div>' +
+      '<div class="section"><div class="section-head"><h2>数据源覆盖 · ' + st.sources + ' 个招标平台</h2>' +
+      '<span class="hint" style="font-size:12px;color:#93A1AE">同一标段多平台同步时按项目编号归一，标讯不重复计数</span></div>' +
       '<div class="grid g-2">' +
-      '<div class="card"><div class="card-head"><h3>鍚勫钩鍙版敹褰曢噺</h3><span class="hint">鍘婚噸鍚庢潯鏁?/span></div><div class="card-pad">' +
+      '<div class="card"><div class="card-head"><h3>各平台收录量</h3><span class="hint">去重后条数</span></div><div class="card-pad">' +
       (function () {
         var all = DB.sourceStats.slice().sort(function (a, b) { return b.count - a.count; });
         var rows = S.srcOpen ? all : all.slice(0, 10);
-        var out = barRows(rows.map(function (x) { return { label: x.name, value: x.count, text: n(x.count) + ' 鏉? }; }), '#2A527A');
+        var out = barRows(rows.map(function (x) { return { label: x.name, value: x.count, text: n(x.count) + ' 条' }; }), '#2A527A');
         if (all.length > 10) {
           out += '<div style="display:flex;justify-content:center;margin-top:12px">' +
             '<button class="btn btn-ghost btn-sm" data-act="srcToggle">' +
-            (S.srcOpen ? '鏀惰捣 鈻? : '灞曞紑鍏ㄩ儴 ' + all.length + ' 涓钩鍙?鈻?) + '</button></div>';
+            (S.srcOpen ? '收起 ▴' : '展开全部 ' + all.length + ' 个平台 ▾') + '</button></div>';
         }
         return out;
       })() +
       '</div></div>' +
-      '<div class="card"><div class="card-head"><h3>鑱氬悎涓庡幓閲?/h3><span class="hint">瀹樻柟婧愪负涓伙紝鑱氬悎骞冲彴浜屾鍒嗗彂</span></div><div class="card-pad">' +
+      '<div class="card"><div class="card-head"><h3>聚合与去重</h3><span class="hint">官方源为主，聚合平台二次分发</span></div><div class="card-pad">' +
       '<div style="display:flex;gap:26px;margin-bottom:12px">' +
-      '<div><div class="kpi-label">鍘婚噸鍚庢爣璁?/div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + n(st.total) + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">鏉?/span></div></div>' +
-      '<div><div class="kpi-label">骞冲彴鍘熷鏀跺綍</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + n(sourceRaw) + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">鏉?/span></div></div>' +
-      '<div><div class="kpi-label">鍗曟爣骞冲潎鏉ユ簮</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + (st.total ? (sourceRaw / st.total).toFixed(1) : '0') + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">涓?/span></div></div>' +
+      '<div><div class="kpi-label">去重后标讯</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + n(st.total) + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">条</span></div></div>' +
+      '<div><div class="kpi-label">平台原始收录</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + n(sourceRaw) + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">条</span></div></div>' +
+      '<div><div class="kpi-label">单标平均来源</div><div style="font-family:var(--serif);font-size:24px;font-weight:700">' + (st.total ? (sourceRaw / st.total).toFixed(1) : '0') + ' <span style="font-size:12px;font-weight:400;color:#6E7E8E">个</span></div></div>' +
       '</div>' +
       '<div style="font-size:12px;color:#6E7E8E;line-height:1.9">' +
-      '<b>瀹樻柟婧?/b>锛氬叏鍥藉叕鍏辫祫婧愪氦鏄撳钩鍙般€佷腑鍥芥斂搴滈噰璐綉銆佷腑鍥芥嫑鏍囨姇鏍囧叕鍏辨湇鍔″钩鍙般€佷腑鍥芥嫑鏍囨姇鏍囩綉 鈥斺€?鎸夎涓氳嚜鍔ㄥ綊浣嶏紝浣滀负鏍囪涓绘潵婧愩€?br>' +
-      '<b>鑱氬悎婧?/b>锛氬崈閲岄┈鎷涙爣缃戙€佸墤楸兼爣璁€佸鏍囧疂锛堢櫨搴︼級銆佷箼鏂瑰疂鎷涙爣銆佺珛杈炬爣璁€佹瘮鍦版爣璁綉銆侀噰璐笌鎷涙爣缃?鈥斺€?浣滀负浜屾鍒嗗彂婧愶紝' + n(st.multiSource) + ' 鏉℃爣璁 2 涓互涓婂钩鍙板悓鏃舵敹褰曪紝椤甸潰宸插悎骞跺睍绀哄苟淇濈暀鍏ㄩ儴鏉ユ簮銆? +
+      '<b>官方源</b>：全国公共资源交易平台、中国政府采购网、中国招标投标公共服务平台、中国招标投标网 —— 按行业自动归位，作为标讯主来源。<br>' +
+      '<b>聚合源</b>：千里马招标网、剑鱼标讯、寻标宝（百度）、乙方宝招标、立达标讯、比地标讯网、采购与招标网 —— 作为二次分发源，' + n(st.multiSource) + ' 条标讯被 2 个以上平台同时收录，页面已合并展示并保留全部来源。' +
       '</div></div></div></div></div>' +
 
       '<div class="section"><div class="grid g-2">' +
-      '<div class="card"><div class="card-head"><h3>鏍稿績绔炰簤鍦?/h3><span class="hint">鎸夊悓鍦烘鏁版帓搴?/span></div><div class="card-pad">' +
+      '<div class="card"><div class="card-head"><h3>核心竞争圈</h3><span class="hint">按同场次数排序</span></div><div class="card-pad">' +
       circle.slice(0, 5).map(function (c) {
         return '<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed #EDF0F2">' +
           '<div style="flex:1;min-width:0">' + coLink(c.company.id, c.company.name) +
-          '<div style="font-size:11.5px;color:#6E7E8E">鑳滅巼 ' + pct(c.winRate) + ' 路 寮傚父鎸囨暟 ' + c.abnormal + '</div></div>' +
+          '<div style="font-size:11.5px;color:#6E7E8E">胜率 ' + pct(c.winRate) + ' · 异常指数 ' + c.abnormal + '</div></div>' +
           '<div style="width:110px"><div class="bar-track"><div class="bar-fill" style="width:' + (c.overlap / Math.max(1, circle[0].overlap) * 100) + '%"></div></div></div>' +
-          '<div class="num" style="font-size:12px;color:#4A5C6E;width:52px;text-align:right">' + c.overlap + ' 娆?/div></div>';
+          '<div class="num" style="font-size:12px;color:#4A5C6E;width:52px;text-align:right">' + c.overlap + ' 次</div></div>';
       }).join('') +
-      (circle.length ? '' : '<div class="empty" style="padding:24px">鏆傛棤鍚屽満璁板綍</div>') +
+      (circle.length ? '' : '<div class="empty" style="padding:24px">暂无同场记录</div>') +
       '</div></div>' +
-      '<div class="card"><div class="card-head"><h3>鎴戠殑涓爣鍖哄煙鍒嗗竷</h3><span class="hint">鎸変腑鏍囬噾棰?/span></div><div class="card-pad">' +
+      '<div class="card"><div class="card-head"><h3>我的中标区域分布</h3><span class="hint">按中标金额</span></div><div class="card-pad">' +
       barRows(regions, '#2A527A') + '</div></div>' +
       '</div></div>'
     );
@@ -504,19 +508,19 @@
   }
 
   function digest(co, heroes, circle) {
-    if (!heroes.length) return '<div class="empty" style="padding:20px">鏆傛棤鏈紑鏍囨爣娈?/div>';
+    if (!heroes.length) return '<div class="empty" style="padding:20px">暂无未开标标段</div>';
     var h1 = heroes[0], h3 = heroes[2] || heroes[1] || heroes[0];
     var r1 = risk(h1), r3 = risk(h3);
     var fp = A.fingerprint(S.companyId);
     var strong = circle.filter(function (c) { return c.overlap >= 8; });
     var avgComp = strong.length ? strong.reduce(function (s, c) { return s + (A.fingerprint(c.company.id).avgDisc || 0); }, 0) / strong.length : 0;
-    var topName = circle.length ? esc(coName(circle[0].company.id)) : '鈥?;
+    var topName = circle.length ? esc(coName(circle[0].company.id)) : '—';
     var topOverlap = circle.length ? circle[0].overlap : 0;
     var items = [
-      ['椋庨櫓棰勮', '<b>' + esc(h1.buyerName) + '</b>锛? + esc(r1.factors[0].t) + ' 鈥斺€?' + esc(r1.factors[0].v) + '銆傛帹婕旂粨璁猴細' + LIGHT[r1.light].short + '銆?],
-      ['绔炰簤鏍煎眬', '涓庝綘鍚屽満 鈮?8 娆＄殑浼佷笟鍏?<b>' + strong.length + '</b> 瀹讹紝鍏朵腑 <b>' + topName + '</b> 鍚屽満 ' + topOverlap + ' 娆★紝鏄綘鍦ㄦ湰鍦版渶澶х殑闅愬舰瀵规墜銆?],
-      ['鎶ヤ环绌洪棿', '浣犵殑鍘嗗彶涓嬫诞鐜囦腑鏋负 <b>' + fp.avgDisc + '%</b>锛岀珵浜夊湀鍧囧€间负 <b>' + (avgComp ? avgComp.toFixed(1) : '鈥?) + '%</b>锛岃嫢鎸夊钩琛″瀷绛栫暐搴旀姤涓嬫诞 ' + (avgComp ? (avgComp * 0.6 + fp.avgDisc * 0.4).toFixed(1) : fp.avgDisc) + '% 闄勮繎銆?],
-      ['鏈轰細鎻愮ず', '<b>' + esc(h3.title.slice(0, 18)) + '鈥?/b> 璧勬牸鏉′欢 ' + qual(h3).passed + '/' + qual(h3).total + '锛岄噰璐柟鏂版嫇锛屾帹婕旂粨璁猴細' + LIGHT[r3.light].short + '銆?]
+      ['风险预警', '<b>' + esc(h1.buyerName) + '</b>：' + esc(r1.factors[0].t) + ' —— ' + esc(r1.factors[0].v) + '。推演结论：' + LIGHT[r1.light].short + '。'],
+      ['竞争格局', '与你同场 ≥ 8 次的企业共 <b>' + strong.length + '</b> 家，其中 <b>' + topName + '</b> 同场 ' + topOverlap + ' 次，是你在本地最大的隐形对手。'],
+      ['报价空间', '你的历史下浮率中枢为 <b>' + fp.avgDisc + '%</b>，竞争圈均值为 <b>' + (avgComp ? avgComp.toFixed(1) : '—') + '%</b>，若按平衡型策略应报下浮 ' + (avgComp ? (avgComp * 0.6 + fp.avgDisc * 0.4).toFixed(1) : fp.avgDisc) + '% 附近。'],
+      ['机会提示', '<b>' + esc(h3.title.slice(0, 18)) + '…</b> 资格条件 ' + qual(h3).passed + '/' + qual(h3).total + '，采购方新拓，推演结论：' + LIGHT[r3.light].short + '。']
     ];
     return items.map(function (it) {
       return '<div style="display:flex;gap:10px;font-size:12.5px;line-height:1.7">' +
@@ -527,20 +531,20 @@
 
   function reviewRow(p) {
     var bids = DB.bidsOf(p.id);
-    var win = bids.filter(function (b) { return b.result === '涓爣'; })[0];
+    var win = bids.filter(function (b) { return b.result === '中标'; })[0];
     var mine = bids.filter(function (b) { return b.companyId === S.companyId; })[0];
     var r = risk(p);
     var L = LIGHT[r.light];
-    var hit = (r.light === 'green') === !!(mine && mine.result === '涓爣');
+    var hit = (r.light === 'green') === !!(mine && mine.result === '中标');
     return '<div style="display:flex;align-items:center;gap:16px;padding:13px 18px;border-bottom:1px solid #EDF0F2">' +
       '<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;line-height:1.5">' + esc(p.title) + '</div>' +
-      '<div style="font-size:11.5px;color:#6E7E8E;margin-top:3px">寮€鏍?' + p.deadline + ' 路 ' + esc(p.county + p.town) + ' 路 棰勭畻 ' + n(Math.round(p.budget)) + ' 涓?/div></div>' +
+      '<div style="font-size:11.5px;color:#6E7E8E;margin-top:3px">开标 ' + p.deadline + ' · ' + esc(p.county + p.town) + ' · 预算 ' + n(Math.round(p.budget)) + ' 万</div></div>' +
       '<div style="text-align:right;min-width:150px">' +
-      (win ? '<div style="font-size:12.5px">' + esc(coName(win.companyId)) + ' <span class="num">' + n(win.price) + ' 涓?/span></div>' +
-        '<div style="font-size:11px;color:#93A1AE">涓爣涓嬫诞 ' + win.discount.toFixed(1) + '%</div>' : '') +
+      (win ? '<div style="font-size:12.5px">' + esc(coName(win.companyId)) + ' <span class="num">' + n(win.price) + ' 万</span></div>' +
+        '<div style="font-size:11px;color:#93A1AE">中标下浮 ' + win.discount.toFixed(1) + '%</div>' : '') +
       '</div>' +
-      '<div style="text-align:right;min-width:112px"><span class="tag ' + L.cls + ' tag-dot">鎺ㄦ紨 ' + L.short + '</span>' +
-      '<div style="font-size:11px;color:' + (hit ? '#1F6B4E' : '#A83229') + ';margin-top:4px">' + (hit ? '缁撹鍛戒腑' : '涓庣粨鏋滀笉绗?) + '</div></div></div>';
+      '<div style="text-align:right;min-width:112px"><span class="tag ' + L.cls + ' tag-dot">推演 ' + L.short + '</span>' +
+      '<div style="font-size:11px;color:' + (hit ? '#1F6B4E' : '#A83229') + ';margin-top:4px">' + (hit ? '结论命中' : '与结果不符') + '</div></div></div>';
   }
 
   function heroCard(p) {    var r = risk(p);
@@ -552,60 +556,60 @@
       '<span class="tag ' + L.cls + ' tag-dot">' + L.label + '</span>' +
       '<span class="countdown ' + c.cls + '">' + c.t + '</span></div>' +
       '<div style="font-size:14.5px;font-weight:600;line-height:1.5;margin:10px 0 8px;min-height:44px">' + esc(p.title) + '</div>' +
-      '<div style="display:flex;align-items:baseline;gap:6px"><span class="num" style="font-family:var(--serif);font-size:22px;font-weight:700">' + n(Math.round(p.budget)) + '</span><span style="font-size:11.5px;color:#6E7E8E">涓囧厓</span>' +
+      '<div style="display:flex;align-items:baseline;gap:6px"><span class="num" style="font-family:var(--serif);font-size:22px;font-weight:700">' + n(Math.round(p.budget)) + '</span><span style="font-size:11.5px;color:#6E7E8E">万元</span>' +
       '<span style="margin-left:auto;font-size:11.5px;color:#6E7E8E">' + esc(p.county + p.town) + '</span></div>' +
       '<div style="margin-top:10px;padding-top:9px;border-top:1px dashed #EDF0F2;font-size:12px;color:#6E7E8E;line-height:1.6">' +
-      '<b style="color:' + L.color + '">' + r.label + '锛? + r.score + ' 鍒嗭級</b> 路 ' + esc(top.t) + '</div></div>';
+      '<b style="color:' + L.color + '">' + r.label + '（' + r.score + ' 分）</b> · ' + esc(top.t) + '</div></div>';
   }
 
-  /* ---------------------------------------------------------- 妫€绱㈤〉 */
+  /* ---------------------------------------------------------- 检索页 */
   function renderSearch() {
     S.limit = 60;
     var baseInds = DB.industries;
     var list = filtered();
     var baseList = filtered(true);
-    var amtChips = [['all', '涓嶉檺']].concat(AMT.classes.map(function (x) {
+    var amtChips = [['all', '不限']].concat(AMT.classes.map(function (x) {
       return [x.key, x.code + ' ' + x.name + ' ' + x.range];
-    }), [[AMT.missing.key, '鏈浇鏄?]]);
+    }), [[AMT.missing.key, '未载明']]);
     setPageSources(list);
     html(
       '<div class="page-head"><div>' +
-      '<h1 class="page-title">鏍囪妫€绱?span class="accent"> 路 </span>鍥涚骇涓嬫矇</h1>' +
-      '<p class="page-desc">鐪?鈫?甯?鈫?鍖哄幙 鈫?涔￠晣琛楅亾閫愮骇閿佸畾锛岃鐩?31 涓渷绾ц鏀垮尯 路 鏀寔琛屼笟鐭╅樀銆佹暟鎹潵婧愪笌璐熷悜鎺掗櫎</p></div>' +
-      '<div class="page-head-right"><span class="tag tag-ink">褰撳墠韬唤 ' + esc(DB.companyById[S.companyId].short) + '</span></div></div>' +
+      '<h1 class="page-title">标讯检索<span class="accent"> · </span>四级下沉</h1>' +
+      '<p class="page-desc">省 → 市 → 区县 → 乡镇街道逐级锁定，覆盖 31 个省级行政区 · 支持行业矩阵、数据来源与负向排除</p></div>' +
+      '<div class="page-head-right"><span class="tag tag-ink">当前身份 ' + esc(DB.companyById[S.companyId].short) + '</span></div></div>' +
 
       '<div class="search-layout">' +
       '<aside class="filter-panel">' +
-      '<div class="filter-head"><strong>绛涢€夋潯浠?/strong><button data-act="clearFilters">娓呯┖</button></div>' +
+      '<div class="filter-head"><strong>筛选条件</strong><button data-act="clearFilters">清空</button></div>' +
       '<div class="filter-body">' +
-      '<div class="filter-group"><div class="fg-title">鎵€鍦ㄥ尯鍩?<span>鍙€愮骇涓嬮捇</span></div>' +
+      '<div class="filter-group"><div class="fg-title">所在区域 <span>可逐级下钻</span></div>' +
       '<div class="tree" id="tree">' + treeHTML('R0', 0) + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">鎵€灞炶涓? +
-      '<button class="fg-reset" data-act="resetInd">閲嶇疆</button></div>' +
+      '<div class="filter-group"><div class="fg-title">所属行业' +
+      '<button class="fg-reset" data-act="resetInd">重置</button></div>' +
       '<div class="chips">' + baseInds.map(function (ind) {
         return '<button class="chip ' + (S.inds.indexOf(ind) >= 0 ? 'on' : '') + '" data-act="ind" data-ind="' + ind + '">' + ind + '</button>';
       }).join('') +
       (S.moreOpen ? (DB.extraIndustries || []).map(function (ind) {
         return '<button class="chip ' + (S.inds.indexOf(ind) >= 0 ? 'on' : '') + '" data-act="ind" data-ind="' + ind + '">' + ind + '</button>';
       }).join('') : '') +
-      '<button class="chip chip-more" data-act="moreInd">' + (S.moreOpen ? '鏀惰捣 鈻? : '灞曞紑 鈻?) + '</button>' +
+      '<button class="chip chip-more" data-act="moreInd">' + (S.moreOpen ? '收起 ▴' : '展开 ▾') + '</button>' +
       '</div></div>' +
 
-      '<div class="filter-group"><div class="fg-title">鍏抽敭璇?/div>' +
-      '<input class="input" id="qInput" placeholder="椤圭洰鍚嶇О / 閲囪喘浜?/ 缂栧彿" value="' + esc(S.q) + '">' +
-      '<div class="fg-title" style="margin:10px 0 6px">鎺掗櫎璇?/div>' +
-      '<input class="input" id="exclInput" placeholder="濡傦細鐗╀笟銆侀鍫傦紝鍛戒腑鍗冲墧闄? value="' + esc(S.excl) + '">' +
+      '<div class="filter-group"><div class="fg-title">关键词</div>' +
+      '<input class="input" id="qInput" placeholder="项目名称 / 采购人 / 编号" value="' + esc(S.q) + '">' +
+      '<div class="fg-title" style="margin:10px 0 6px">排除词</div>' +
+      '<input class="input" id="exclInput" placeholder="如：物业、食堂，命中即剔除" value="' + esc(S.excl) + '">' +
       '</div>' +
-      '<div class="filter-group"><div class="fg-title">鍙戝竷鏃堕棿</div><div class="chips">' +
-      [['all', '涓嶉檺'], ['7', '杩?7 澶?], ['30', '杩?30 澶?], ['90', '杩?90 澶?]].map(function (t) {
+      '<div class="filter-group"><div class="fg-title">发布时间</div><div class="chips">' +
+      [['all', '不限'], ['7', '近 7 天'], ['30', '近 30 天'], ['90', '近 90 天']].map(function (t) {
         return '<button class="chip ' + (S.time === t[0] ? 'on' : '') + '" data-act="time" data-v="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">閲戦鍒嗙被 <span>棰勭畻 路 鍚笅闄愪笉鍚笂闄?/span></div><div class="chips">' +
+      '<div class="filter-group"><div class="fg-title">金额分类 <span>预算 · 含下限不含上限</span></div><div class="chips">' +
       amtChips.map(function (t) {
         return '<button class="chip ' + (S.amt === t[0] ? 'on' : '') + '" data-act="amt" data-v="' + t[0] + '">' + esc(t[1]) + '</button>';
       }).join('') + '</div></div>' +
-      '<div class="filter-group"><div class="fg-title">鏍囨鐘舵€?/div><div class="chips">' +
-      [['all', '鍏ㄩ儴'], ['open', '鏈紑鏍?], ['closed', '宸插紑鏍?]].map(function (t) {
+      '<div class="filter-group"><div class="fg-title">标段状态</div><div class="chips">' +
+      [['all', '全部'], ['open', '未开标'], ['closed', '已开标']].map(function (t) {
         return '<button class="chip ' + (S.status === t[0] ? 'on' : '') + '" data-act="status" data-v="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div></div>' +
       '</div></aside>' +
@@ -614,7 +618,7 @@
       '<div class="result-bar">' +
       '<div class="result-count" id="resultCount"></div>' +
       '<div class="result-tools">' +
-      '<div class="seg">' + [['rec', '鎺ㄨ崘'], ['new', '鏈€鏂板彂甯?], ['deadline', '寮€鏍囨椂闂?], ['budget', '棰勭畻']].map(function (t) {
+      '<div class="seg">' + [['rec', '推荐'], ['new', '最新发布'], ['deadline', '开标时间'], ['budget', '预算']].map(function (t) {
         return '<button data-act="sort" data-v="' + t[0] + '" class="' + (S.sort === t[0] ? 'on' : '') + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
       '</div></div>' +
@@ -630,17 +634,17 @@
     var html_ = shown.length ? shown.map(tenderCard).join('') : '';
     if (!list.length) {
       var indHasData = S.inds.length ? DB.projects.some(function (p) { return S.inds.indexOf(p.industry) >= 0; }) : true;
-      html_ = '<div class="empty card"><div class="big">娌℃湁鍖归厤鐨勬爣娈?/div>' +
-        (!indHasData ? '鎵€閫夎涓氭殏鏃犳敹褰曟爣璁紙鍒嗙被宸查鐣欙紝鏁版嵁鎺ュ叆鍚庤嚜鍔ㄥ嚭鐜帮級' : '璇曡瘯鏀惧鍖哄煙銆佽涓氭垨鏃堕棿鏉′欢') + '</div>';
+      html_ = '<div class="empty card"><div class="big">没有匹配的标段</div>' +
+        (!indHasData ? '所选行业暂无收录标讯（分类已预留，数据接入后自动出现）' : '试试放宽区域、行业或时间条件') + '</div>';
     } else if (list.length > shown.length) {
-      html_ += '<button class="btn btn-ghost" style="width:100%;height:38px;margin-top:4px" data-act="more">鍔犺浇鏇村锛堣繕鏈?' + (list.length - shown.length) + ' 鏉★級</button>';
+      html_ += '<button class="btn btn-ghost" style="width:100%;height:38px;margin-top:4px" data-act="more">加载更多（还有 ' + (list.length - shown.length) + ' 条）</button>';
     }
     return html_;
   }
 
   function updateResultCount(count) {
     var el = $('#resultCount');
-    if (el) el.innerHTML = '鍏?<b>' + count + '</b> 鏉℃爣璁?路 褰撳墠韬唤 <b>' + esc(DB.companyById[S.companyId].short) + '</b> 瑙嗚鎺ㄦ紨';
+    if (el) el.innerHTML = '共 <b>' + count + '</b> 条标讯 · 当前身份 <b>' + esc(DB.companyById[S.companyId].short) + '</b> 视角推演';
   }
 
   function rerenderResults() {
@@ -651,7 +655,7 @@
     if (ov) ov.innerHTML = amountOverview(filtered(true));
   }
 
-  /* ---------------------------------------------------------- 璇︽儏椤?*/
+  /* ---------------------------------------------------------- 详情页 */
   function renderProject(id) {
     var p = DB.projectById(id);
     if (!p) { location.hash = '#/search'; return; }
@@ -662,28 +666,28 @@
     var c = cd(p);
     var buyer = p.buyer;
     var ac = AMT.classify(p.budget);
-    var tabs = [['overview', '鏍囩殑姒傚喌'], ['decision', '鑳滅巼鎺ㄦ紨'], ['compete', '绔炰簤鐢诲儚'], ['qualify', '璧勬牸瀹℃煡'], ['source', '鍘熸枃婧簮'], ['risk', '灞ョ害椋庨櫓'], ['finance', '璐㈠姟涓庝粯娆?]];
+    var tabs = [['overview', '标的概况'], ['decision', '胜率推演'], ['compete', '竞争画像'], ['qualify', '资格审查'], ['source', '原文溯源'], ['risk', '履约风险'], ['finance', '财务与付款']];
 
     html(
-      '<div class="crumbs"><a href="#/board">鎯呮姤鐪嬫澘</a><span class="sep">/</span><a href="#/search">鏍囪妫€绱?/a>' +
-      '<span class="sep">/</span><span>' + esc(p.province) + ' 路 ' + esc(p.county + p.town) + '</span><span class="sep">/</span><span>' + esc(p.industry) + '</span></div>' +
+      '<div class="crumbs"><a href="#/board">情报看板</a><span class="sep">/</span><a href="#/search">标讯检索</a>' +
+      '<span class="sep">/</span><span>' + esc(p.province) + ' · ' + esc(p.county + p.town) + '</span><span class="sep">/</span><span>' + esc(p.industry) + '</span></div>' +
 
       '<div class="detail-head risk-' + r.light + '">' +
       '<h1 class="detail-title">' + esc(p.title) + '</h1>' +
       '<div class="detail-meta">' +
-      '<span class="item"><span class="lbl">椤圭洰缂栧彿</span><b class="num">' + (p.code || '鏈浇鏄?) + '</b></span>' +
-      '<span class="item"><span class="lbl">閲囪喘浜?/span><b>' + esc(p.buyerName || '鏈浇鏄?) + '</b></span>' +
-      '<span class="item"><span class="lbl">浠ｇ悊鏈烘瀯</span><b>' + esc(p.agent) + '</b></span>' +
-      '<span class="item"><span class="lbl">寮€鏍?/span><b>' + (p.deadline ? p.deadline + ' 09:30' : '鏈浇鏄?) + '</b><span class="countdown ' + c.cls + '">' + c.t + '</span></span>' +
-      '<span class="item"><span class="lbl">鏉ユ簮</span><b>' + esc(p.source) + '</b></span>' +
+      '<span class="item"><span class="lbl">项目编号</span><b class="num">' + (p.code || '未载明') + '</b></span>' +
+      '<span class="item"><span class="lbl">采购人</span><b>' + esc(p.buyerName || '未载明') + '</b></span>' +
+      '<span class="item"><span class="lbl">代理机构</span><b>' + esc(p.agent) + '</b></span>' +
+      '<span class="item"><span class="lbl">开标</span><b>' + (p.deadline ? p.deadline + ' 09:30' : '未载明') + '</b><span class="countdown ' + c.cls + '">' + c.t + '</span></span>' +
+      '<span class="item"><span class="lbl">来源</span><b>' + esc(p.source) + '</b></span>' +
       '</div>' +
       '<div class="detail-toolbar">' +
-      '<div class="budget-big"><span class="v num">' + (p.budget > 0 ? n(Math.round(p.budget)) : '鏈浇鏄?) + '</span><span class="u">' + (p.budget > 0 ? '涓囧厓 閲囪喘棰勭畻' : '棰勭畻锛堢己澶变笉琛ュ€硷級') + ' 路 ' + esc(p.category) + ' 路 ' + esc(ac.key === 'na' ? '閲戦鏈浇鏄庯紙涓嶅弬涓庡垎妗ｏ級' : '閲戦 ' + ac.code + ' 绫?路 ' + ac.name + '锛? + ac.range + '锛?) + '</span></div>' +
+      '<div class="budget-big"><span class="v num">' + (p.budget > 0 ? n(Math.round(p.budget)) : '未载明') + '</span><span class="u">' + (p.budget > 0 ? '万元 采购预算' : '预算（缺失不补值）') + ' · ' + esc(p.category) + ' · ' + esc(ac.key === 'na' ? '金额未载明（不参与分档）' : '金额 ' + ac.code + ' 类 · ' + ac.name + '（' + ac.range + '）') + '</span></div>' +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-      '<span class="tag ' + L.cls + ' tag-dot">' + (r.score == null ? '鏁版嵁涓嶈冻 路 鏆備笉鍒ゆ柇' : L.short + ' 路 ' + r.score + ' 鍒?) + '</span>' +
-      (p.daysLeft == null ? '<span class="tag tag-ink">寮€鏍囨椂闂存湭杞芥槑</span>' : p.daysLeft < 0 ? '<span class="tag tag-ink">宸插紑鏍?路 澶嶇洏</span>' : '<span class="tag tag-ink">鏈紑鏍?/span>') +
-      '<button class="btn btn-ghost btn-sm" data-act="watch" data-id="' + p.id + '">' + (S.watched[p.id] ? '鈽?宸插叧娉? : '鈽?鍔犲叆鍏虫敞') + '</button>' +
-      '<button class="btn btn-sm" data-act="doc" data-id="' + p.id + '" data-clause="c2">鏌ョ湅鎷涙爣鍘熸枃</button>' +
+      '<span class="tag ' + L.cls + ' tag-dot">' + (r.score == null ? '数据不足 · 暂不判断' : L.short + ' · ' + r.score + ' 分') + '</span>' +
+      (p.daysLeft == null ? '<span class="tag tag-ink">开标时间未载明</span>' : p.daysLeft < 0 ? '<span class="tag tag-ink">已开标 · 复盘</span>' : '<span class="tag tag-ink">未开标</span>') +
+      '<button class="btn btn-ghost btn-sm" data-act="watch" data-id="' + p.id + '">' + (S.watched[p.id] ? '★ 已关注' : '☆ 加入关注') + '</button>' +
+      '<button class="btn btn-sm" data-act="doc" data-id="' + p.id + '" data-clause="c2">查看招标原文</button>' +
       '</div></div></div>' +
 
       '<div class="tabs">' + tabs.map(function (t) {
@@ -712,53 +716,53 @@
 
     var payCard;
     if (!pay || pay.unknown) {
-      payCard = '<div class="card"><div class="card-head"><h3>閲囪喘鏂逛粯娆剧姸鍐?/h3><span class="hint">' + esc(p.buyerName) + '</span></div>' +
-        '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">璇ラ噰璐柟涓哄閮ㄩ噰闆?瀵煎叆涓讳綋锛岀郴缁熶腑鏆傛棤鍘嗗彶浠樻璁板綍涓庤储鎶ユ暟鎹€?br>' +
-        '涓嶈噯閫犱粯娆惧懆鏈熶笌娑夎瘔鎯呭喌锛涙帴鍏ュ伐鍟嗕笌鍙告硶鏁版嵁鍚庝細鑷姩琛ュ叏銆?/div></div>';
+      payCard = '<div class="card"><div class="card-head"><h3>采购方付款状况</h3><span class="hint">' + esc(p.buyerName) + '</span></div>' +
+        '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">该采购方为外部采集/导入主体，系统中暂无历史付款记录与财报数据。<br>' +
+        '不臆造付款周期与涉诉情况；接入工商与司法数据后会自动补全。</div></div>';
     } else {
-      payCard = '<div class="card"><div class="card-head"><h3>閲囪喘鏂硅繎 5 骞翠粯娆捐〃鐜?/h3><span class="hint">' + esc(p.buyerName) + '</span></div>' +
+      payCard = '<div class="card"><div class="card-head"><h3>采购方近 5 年付款表现</h3><span class="hint">' + esc(p.buyerName) + '</span></div>' +
         '<div class="card-pad"><div style="display:flex;gap:24px;align-items:center;margin-bottom:12px">' +
-        '<div><div class="kpi-label">浠樻鑳藉姏璇勫垎</div><div style="font-family:var(--serif);font-size:28px;font-weight:700;color:' + riskColor[pay.risk] + '">' + pay.score + '<span style="font-size:12px;color:#6E7E8E"> /100</span></div></div>' +
-        '<div><div class="kpi-label">骞冲潎浠樻鍛ㄦ湡</div><div style="font-family:var(--serif);font-size:22px;font-weight:700">' + pay.avgDelay + ' <span style="font-size:12px">澶?/span></div></div>' +
-        '<div><div class="kpi-label">5 骞磋秼鍔?/div><div style="font-size:14px;font-weight:600;color:' + (pay.trend > 5 ? '#A83229' : pay.trend < -5 ? '#1F6B4E' : '#4A5C6E') + '">' + (pay.trend > 0 ? '+' : '') + pay.trend + ' 澶?/div></div>' +
+        '<div><div class="kpi-label">付款能力评分</div><div style="font-family:var(--serif);font-size:28px;font-weight:700;color:' + riskColor[pay.risk] + '">' + pay.score + '<span style="font-size:12px;color:#6E7E8E"> /100</span></div></div>' +
+        '<div><div class="kpi-label">平均付款周期</div><div style="font-family:var(--serif);font-size:22px;font-weight:700">' + pay.avgDelay + ' <span style="font-size:12px">天</span></div></div>' +
+        '<div><div class="kpi-label">5 年趋势</div><div style="font-size:14px;font-weight:600;color:' + (pay.trend > 5 ? '#A83229' : pay.trend < -5 ? '#1F6B4E' : '#4A5C6E') + '">' + (pay.trend > 0 ? '+' : '') + pay.trend + ' 天</div></div>' +
         '</div>' +
-        '<table class="table"><thead><tr><th>骞村害</th><th class="num">骞冲潎浠樻鍛ㄦ湡</th><th class="num">鍑嗘椂浠樻鐜?/th><th class="num">娑夎瘔浠舵暟</th></tr></thead><tbody>' +
+        '<table class="table"><thead><tr><th>年度</th><th class="num">平均付款周期</th><th class="num">准时付款率</th><th class="num">涉诉件数</th></tr></thead><tbody>' +
         pay.rows.map(function (x) {
-          return '<tr><td>' + x.year + '</td><td class="num">' + x.delay + ' 澶?/td><td class="num">' + x.timely + '%</td><td class="num">' + x.disputes + ' 浠?/td></tr>';
+          return '<tr><td>' + x.year + '</td><td class="num">' + x.delay + ' 天</td><td class="num">' + x.timely + '%</td><td class="num">' + x.disputes + ' 件</td></tr>';
         }).join('') + '</tbody></table>' +
         '<div style="margin-top:12px;padding:11px 13px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:#4A5C6E;line-height:1.8">' +
-        '<b style="color:#1F6B4E">AI 鎽樿</b>銆€' + esc(A.paySummary(p.buyerName)) + '</div></div></div>';
+        '<b style="color:#1F6B4E">AI 摘要</b>　' + esc(A.paySummary(p.buyerName)) + '</div></div></div>';
     }
 
     var peers = r.comps.slice(0, 3).map(function (c) {
       return { c: c.company, f: A.finOf(c.id) };
     }).filter(function (x) { return x.f; });
 
-    var peerCard = '<div class="card" style="margin-top:14px"><div class="card-head"><h3>涓昏绔炰簤瀵规墜杩?5 骞磋储鎶?/h3><span class="hint">鎸夌珵浜夊叧鑱斿害鍙栧墠 3 瀹?/span></div>' +
-      '<div class="card-pad" style="padding:0 0 6px"><table class="table"><thead><tr><th>浼佷笟</th><th class="num">2025 钀ユ敹</th><th class="num">5 骞?CAGR</th><th class="num">鍑€鍒╃巼</th><th class="num">璧勪骇璐熷€虹巼</th><th class="num">鐜伴噾娴?鍑€鍒?/th><th>璐㈠姟璇勭骇</th></tr></thead><tbody>' +
+    var peerCard = '<div class="card" style="margin-top:14px"><div class="card-head"><h3>主要竞争对手近 5 年财报</h3><span class="hint">按竞争关联度取前 3 家</span></div>' +
+      '<div class="card-pad" style="padding:0 0 6px"><table class="table"><thead><tr><th>企业</th><th class="num">2025 营收</th><th class="num">5 年 CAGR</th><th class="num">净利率</th><th class="num">资产负债率</th><th class="num">现金流/净利</th><th>财务评级</th></tr></thead><tbody>' +
       peers.map(function (x) {
         var f = x.f;
         return '<tr><td>' + coLink(x.c.id, x.c.short) + '</td>' +
-          '<td class="num">' + n(f.rows[4].rev) + ' 涓?/td>' +
+          '<td class="num">' + n(f.rows[4].rev) + ' 万</td>' +
           '<td class="num" style="color:' + (f.cagr >= 0 ? '#1F6B4E' : '#A83229') + '">' + (f.cagr * 100).toFixed(1) + '%</td>' +
           '<td class="num">' + (f.avgMargin * 100).toFixed(1) + '%</td>' +
           '<td class="num">' + (f.debtRatio * 100).toFixed(0) + '%</td>' +
           '<td class="num">' + f.cashRatio.toFixed(2) + '</td>' +
-          '<td><span class="tag ' + (f.risk === 'low' ? 'tag-green' : f.risk === 'mid' ? 'tag-amber' : 'tag-red') + '">' + f.score + ' 鍒?/span></td></tr>';
+          '<td><span class="tag ' + (f.risk === 'low' ? 'tag-green' : f.risk === 'mid' ? 'tag-amber' : 'tag-red') + '">' + f.score + ' 分</span></td></tr>';
       }).join('') + '</tbody></table></div></div>' +
-      '<div class="card-pad" style="font-size:11.5px;color:#93A1AE;line-height:1.8">璐㈠姟璇勭骇鍙栬嚜钀ユ敹澧為€熴€佸噣鍒╃巼銆佽祫浜ц礋鍊虹巼銆佺粡钀ョ幇閲戞祦/鍑€鍒╂鼎銆佸簲鏀惰处娆惧懆杞簲椤瑰姞鏉冿紱瀵规墜璐㈡姤涓烘紨绀烘暟鎹紝鐪熷疄鎺ュ叆鍚庤嚜鍔ㄦ浛鎹€?/div>';
+      '<div class="card-pad" style="font-size:11.5px;color:#93A1AE;line-height:1.8">财务评级取自营收增速、净利率、资产负债率、经营现金流/净利润、应收账款周转五项加权；对手财报为演示数据，真实接入后自动替换。</div>';
 
     var myFin = A.finOf(S.companyId);
     var myCard = '';
     if (myFin) {
-      myCard = '<div class="card" style="margin-top:14px"><div class="card-head"><h3>鏈紒涓氳储鎶ュ鐓?/h3><span class="hint">' + esc(DB.companyById[S.companyId].short) + '</span></div>' +
-        '<div class="card-pad" style="padding:0 0 6px"><table class="table"><thead><tr><th>骞村害</th><th class="num">钀ヤ笟鏀跺叆</th><th class="num">鍑€鍒╂鼎</th><th class="num">璧勪骇璐熷€虹巼</th><th class="num">缁忚惀鐜伴噾娴?/th></tr></thead><tbody>' +
+      myCard = '<div class="card" style="margin-top:14px"><div class="card-head"><h3>本企业财报对照</h3><span class="hint">' + esc(DB.companyById[S.companyId].short) + '</span></div>' +
+        '<div class="card-pad" style="padding:0 0 6px"><table class="table"><thead><tr><th>年度</th><th class="num">营业收入</th><th class="num">净利润</th><th class="num">资产负债率</th><th class="num">经营现金流</th></tr></thead><tbody>' +
         myFin.rows.map(function (r2) {
-          return '<tr><td>' + r2.year + '</td><td class="num">' + n(r2.rev) + ' 涓?/td><td class="num">' + n(r2.np) + ' 涓?/td>' +
-            '<td class="num">' + (r2.liab / r2.assets * 100).toFixed(0) + '%</td><td class="num">' + n(r2.ocf) + ' 涓?/td></tr>';
+          return '<tr><td>' + r2.year + '</td><td class="num">' + n(r2.rev) + ' 万</td><td class="num">' + n(r2.np) + ' 万</td>' +
+            '<td class="num">' + (r2.liab / r2.assets * 100).toFixed(0) + '%</td><td class="num">' + n(r2.ocf) + ' 万</td></tr>';
         }).join('') + '</tbody></table></div>' +
         '<div class="card-pad" style="padding-top:0"><div style="padding:11px 13px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:#4A5C6E;line-height:1.8">' +
-        '<b style="color:#1F6B4E">AI 鎽樿</b>銆€' + esc(A.finSummary(S.companyId)) + '</div></div></div>';
+        '<b style="color:#1F6B4E">AI 摘要</b>　' + esc(A.finSummary(S.companyId)) + '</div></div></div>';
     }
 
     return payCard + peerCard + myCard;
@@ -766,32 +770,32 @@
 
   function overviewTab(p, r, q) {
     var ac = AMT.classify(p.budget);
-    var budgetCell = ac.key === 'na' ? '鏈浇鏄庯紙缂哄け涓嶈ˉ鍊硷紝涓嶅弬涓庨噾棰濆垎妗ｏ級' :
-      '<b class="num">' + n(Math.round(p.budget)) + '</b> 涓囧厓锛堟渶楂橀檺浠凤級 <span class="amt-badge" title="' +
-      esc('閲戦鍒嗙被锛氶绠?' + ac.range + '锛堝惈涓嬮檺銆佷笉鍚笂闄愶級') + '">' + esc(ac.code + ' 绫?路 ' + ac.name + '锛? + ac.range + '锛?) + '</span>';
-    return '<div class="card"><div class="card-head"><h3>鏍囩殑姒傚喌</h3><span class="hint">鏁版嵁鏉ユ簮锛? + esc(p.source) + '</span></div>' +
+    var budgetCell = ac.key === 'na' ? '未载明（缺失不补值，不参与金额分档）' :
+      '<b class="num">' + n(Math.round(p.budget)) + '</b> 万元（最高限价） <span class="amt-badge" title="' +
+      esc('金额分类：预算 ' + ac.range + '（含下限、不含上限）') + '">' + esc(ac.code + ' 类 · ' + ac.name + '（' + ac.range + '）') + '</span>';
+    return '<div class="card"><div class="card-head"><h3>标的概况</h3><span class="hint">数据来源：' + esc(p.source) + '</span></div>' +
       '<div class="card-pad"><div class="kv kv-2">' +
-      kv('椤圭洰缂栧彿', '<span class="num">' + p.code + '</span>') +
-      kv('閲囪喘棰勭畻', budgetCell) +
-      kv('閲囪喘浜?, esc(p.buyerName)) +
-      kv('鎷涙爣浠ｇ悊', esc(p.agent)) +
-      kv('鎵€灞炶涓?, esc(p.industry)) +
-      kv('椤圭洰绫诲瀷', esc(p.category) + '绫?) +
-      kv('琛屾斂灞傜骇', esc(p.regionPath)) +
-      kv('鍏憡鍙戝竷', p.publishDate) +
-      kv('寮€鏍囨椂闂?, p.deadline + ' 09:30') +
-      kv('淇℃伅鏉ユ簮', esc(p.source) + (p.sourceCount > 1 ? ' 绛?' + p.sourceCount + ' 涓钩鍙板悓姝ュ彂甯? : '') + ' <a class="check-src" data-act="tab" data-v="source">鏌ョ湅鍘熸枃閿氱偣</a>') +
-      kv('鎶曟爣淇濊瘉閲?, bondText(p) + ' <a class="check-src" data-act="doc" data-id="' + p.id + '" data-clause="c8">鍘熸枃</a>') +
-      kv('褰撳墠璧勬牸鍖归厤', q.passed + '/' + q.total + ' 椤?<a class="check-src" data-act="tab" data-v="qualify">鏌ョ湅宸窛</a>') +
+      kv('项目编号', '<span class="num">' + p.code + '</span>') +
+      kv('采购预算', budgetCell) +
+      kv('采购人', esc(p.buyerName)) +
+      kv('招标代理', esc(p.agent)) +
+      kv('所属行业', esc(p.industry)) +
+      kv('项目类型', esc(p.category) + '类') +
+      kv('行政层级', esc(p.regionPath)) +
+      kv('公告发布', p.publishDate) +
+      kv('开标时间', p.deadline + ' 09:30') +
+      kv('信息来源', esc(p.source) + (p.sourceCount > 1 ? ' 等 ' + p.sourceCount + ' 个平台同步发布' : '') + ' <a class="check-src" data-act="tab" data-v="source">查看原文锚点</a>') +
+      kv('投标保证金', bondText(p) + ' <a class="check-src" data-act="doc" data-id="' + p.id + '" data-clause="c8">原文</a>') +
+      kv('当前资格匹配', q.passed + '/' + q.total + ' 项 <a class="check-src" data-act="tab" data-v="qualify">查看差距</a>') +
       '</div></div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>鍏抽敭鏃堕棿鑺傜偣</h3><span class="hint">鍊掕鏃朵互寮€鏍囨椂闂翠负鍑?/span></div>' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>关键时间节点</h3><span class="hint">倒计时以开标时间为准</span></div>' +
       '<div class="card-pad"><div class="timeline">' +
-      tl(p.publishDate, '鍙戝竷鎷涙爣鍏憡锛屾爣璁叆搴?, 'done') +
-      tl(addDaysStr(p.publishDate, 5), '鎷涙爣鏂囦欢鑾峰彇鎴', p.daysLeft < 0 ? 'done' : '') +
-      tl(p.deadline, '鎶曟爣鏂囦欢閫掍氦鎴 / 寮€鏍?, p.daysLeft <= 3 && p.daysLeft >= 0 ? 'now' : (p.daysLeft < 0 ? 'done' : '')) +
-      tl('', '涓爣鍊欓€変汉鍏ず锛堥璁″紑鏍囧悗 5 涓伐浣滄棩锛?, '') +
-      tl('', '鍚堝悓绛捐涓庡饱绾︼紙棰勮 30 鏃ュ唴锛?, '') +
+      tl(p.publishDate, '发布招标公告，标讯入库', 'done') +
+      tl(addDaysStr(p.publishDate, 5), '招标文件获取截止', p.daysLeft < 0 ? 'done' : '') +
+      tl(p.deadline, '投标文件递交截止 / 开标', p.daysLeft <= 3 && p.daysLeft >= 0 ? 'now' : (p.daysLeft < 0 ? 'done' : '')) +
+      tl('', '中标候选人公示（预计开标后 5 个工作日）', '') +
+      tl('', '合同签订与履约（预计 30 日内）', '') +
       '</div></div></div>' +
 
       '<div class="card" style="margin-top:14px">' + bidSection(p) + '</div>';
@@ -800,33 +804,33 @@
   function bidSection(p) {
     if (p.daysLeft >= 0) {
       var preds = A.predictBidders(p, S.companyId);
-      return '<div class="card-head" style="border-bottom:1px solid #EDF0F2"><h3>鎺ㄦ紨鎶曟爣闃靛</h3><span class="hint">鏈」鐩皻鏈紑鏍?路 鎶ヤ环涓庝腑鏍囩粨鏋滀笉浜堝叕绀?/span></div>' +
-        '<div style="padding:0 0 6px"><table class="table"><thead><tr><th>鎺ㄦ紨瀵规墜</th><th style="width:170px">鍙傛姇姒傜巼</th><th>鍘嗗彶涓嬫诞鐜囦腑鏋?/th><th class="num">涓庢垜鍚屽満</th><th class="num">璇ラ噰璐柟涓爣</th></tr></thead><tbody>' +
+      return '<div class="card-head" style="border-bottom:1px solid #EDF0F2"><h3>推演投标阵容</h3><span class="hint">本项目尚未开标 · 报价与中标结果不予公示</span></div>' +
+        '<div style="padding:0 0 6px"><table class="table"><thead><tr><th>推演对手</th><th style="width:170px">参投概率</th><th>历史下浮率中枢</th><th class="num">与我同场</th><th class="num">该采购方中标</th></tr></thead><tbody>' +
         preds.map(function (x) {
           return '<tr><td>' + coLink(x.company.id, x.company.name) + '</td>' +
             '<td><div style="display:flex;align-items:center;gap:7px"><div class="disc-bar" style="flex:1"><i style="width:' + (x.prob * 100) + '%;background:#2A527A"></i></div><span class="num" style="font-size:11.5px">' + pct(x.prob) + '</span></div></td>' +
             '<td class="num">' + x.predDisc + '% <span style="color:#93A1AE;font-size:11px">(' + x.discRange[0] + '~' + x.discRange[1] + ')</span></td>' +
-            '<td class="num">' + x.overlap + ' 娆?/td><td class="num">' + x.buyerWins + ' 娆?/td></tr>';
+            '<td class="num">' + x.overlap + ' 次</td><td class="num">' + x.buyerWins + ' 次</td></tr>';
         }).join('') + '</tbody></table>' +
-        '<div style="padding:10px 16px;font-size:11.5px;color:#93A1AE;line-height:1.7;border-top:1px solid #F2F4F5">鎶曟爣浜哄悕鍗曚笌鎶ヤ环浠呭湪寮€鏍囧悗鐢卞畼鏂瑰叕绀猴紝骞冲彴涓嶅仛鎻愬墠娉勯湶锛涗笂琛ㄤ负鍩轰簬鍘嗗彶鍚屽満鏁版嵁涓庨噰璐汉鍏崇郴鐨勬鐜囨帹婕旓紝涓嶆瀯鎴愪簨瀹為檲杩般€?/div></div>';
+        '<div style="padding:10px 16px;font-size:11.5px;color:#93A1AE;line-height:1.7;border-top:1px solid #F2F4F5">投标人名单与报价仅在开标后由官方公示，平台不做提前泄露；上表为基于历史同场数据与采购人关系的概率推演，不构成事实陈述。</div></div>';
     }
     var bidsRows = DB.bidsOf(p.id).slice().sort(function (a, b) { return a.price - b.price; });
     if (!bidsRows.length) {
-      return '<div class="card-head" style="border-bottom:1px solid #EDF0F2"><h3>鎶曟爣浜哄悕鍗曚笌鎶ヤ环</h3><span class="hint">澶栭儴瀵煎叆鏍囪 路 鏆傛棤鎶曟爣鍏ず鏁版嵁</span></div>' +
-        '<div style="padding:18px;font-size:12.5px;color:#6E7E8E;line-height:1.9">璇ユ爣娈电敱澶栭儴琛ㄦ牸瀵煎叆锛屾湭鍖呭惈鎶曟爣鍚嶅崟涓庢姤浠锋槑缁嗐€?br>' +
-        '璧勬牸鑷祴銆佽儨鐜囨帹婕斾笌鎶ヤ环寤鸿浠嶅彲姝ｅ父浣跨敤锛涚珵浜夌敾鍍忎笌澶嶇洏鏁版嵁浼氬湪琛ラ綈鎶曟爣鏄庣粏鍚庤嚜鍔ㄦ洿鏂般€?/div>';
+      return '<div class="card-head" style="border-bottom:1px solid #EDF0F2"><h3>投标人名单与报价</h3><span class="hint">外部导入标讯 · 暂无投标公示数据</span></div>' +
+        '<div style="padding:18px;font-size:12.5px;color:#6E7E8E;line-height:1.9">该标段由外部表格导入，未包含投标名单与报价明细。<br>' +
+        '资格自测、胜率推演与报价建议仍可正常使用；竞争画像与复盘数据会在补齐投标明细后自动更新。</div>';
     }
     var maxD = Math.max.apply(null, bidsRows.map(function (b) { return b.discount; }).concat([1]));
-    return '<div class="card-head"><h3>鎶曟爣浜哄悕鍗曚笌鎶ヤ环</h3><span class="hint">寮€鏍囧悗瀹樻柟鍏ず 路 鍏?' + bidsRows.length + ' 瀹?路 缁煎悎璇勫垎娉?/span></div>' +
+    return '<div class="card-head"><h3>投标人名单与报价</h3><span class="hint">开标后官方公示 · 共 ' + bidsRows.length + ' 家 · 综合评分法</span></div>' +
       '<div style="padding:0 0 6px">' +
-      '<table class="table"><thead><tr><th>鎶曟爣浜?/th><th class="num">鎶曟爣鎶ヤ环锛堜竾鍏冿級</th><th style="width:150px">涓嬫诞鐜?/th><th class="num">杈冮绠?/th><th>缁撴灉</th></tr></thead><tbody>' +
+      '<table class="table"><thead><tr><th>投标人</th><th class="num">投标报价（万元）</th><th style="width:150px">下浮率</th><th class="num">较预算</th><th>结果</th></tr></thead><tbody>' +
       bidsRows.map(function (b) {
         var cmp = DB.companyById[b.companyId];
-        var tag = b.result === '涓爣' ? '<span class="tag tag-green">涓爣</span>' :
-          b.result === '搴熸爣' ? '<span class="tag tag-red">搴熸爣</span>' :
-            b.result === '寮冩爣' ? '<span class="tag tag-amber">寮冩爣</span>' : '<span class="tag">鏈腑鏍?/span>';
-        return '<tr><td>' + coLink(b.companyId, cmp.name) + (b.consortium ? ' <span class="tag tag-blue">鑱斿悎浣?/span>' : '') + (b.note ? '<div style="font-size:11px;color:#93A1AE">' + esc(b.note) + '</div>' : '') + '</td>' +
-          '<td class="num' + (b.result === '涓爣' ? ' win' : '') + '">' + n(b.price) + '</td>' +
+        var tag = b.result === '中标' ? '<span class="tag tag-green">中标</span>' :
+          b.result === '废标' ? '<span class="tag tag-red">废标</span>' :
+            b.result === '弃标' ? '<span class="tag tag-amber">弃标</span>' : '<span class="tag">未中标</span>';
+        return '<tr><td>' + coLink(b.companyId, cmp.name) + (b.consortium ? ' <span class="tag tag-blue">联合体</span>' : '') + (b.note ? '<div style="font-size:11px;color:#93A1AE">' + esc(b.note) + '</div>' : '') + '</td>' +
+          '<td class="num' + (b.result === '中标' ? ' win' : '') + '">' + n(b.price) + '</td>' +
           '<td><div style="display:flex;align-items:center;gap:7px"><div class="disc-bar" style="flex:1"><i style="width:' + (b.discount / maxD * 100) + '%"></i></div><span class="num" style="font-size:11.5px">' + b.discount.toFixed(1) + '%</span></div></td>' +
           '<td class="num" style="color:#6E7E8E">-' + n(Math.round(p.budget - b.price)) + '</td>' +
           '<td>' + tag + '</td></tr>';
@@ -837,21 +841,21 @@
 
   function bondText(p) {
     var c = p.clauses.filter(function (x) { return x.id === 'c8'; })[0];
-    var m = c ? c.text.match(/鎶曟爣淇濊瘉閲戦噾棰漒s*([\d.]+\s*涓囧厓)/) : null;
-    return m ? m[1] + '锛堢數瀛愪繚鍑芥垨杞处锛? : '璇﹁鎷涙爣鏂囦欢';
+    var m = c ? c.text.match(/投标保证金金额\s*([\d.]+\s*万元)/) : null;
+    return m ? m[1] + '（电子保函或转账）' : '详见招标文件';
   }
   function tl(date, text, cls) {
     return '<div class="tl-item ' + cls + '"><div class="tl-t">' + text + '</div>' + (date ? '<div class="tl-d">' + date + '</div>' : '') + '</div>';
   }
 
   function abstainBlock(p, r) {
-    return '<div class="card"><div class="card-head"><h3>鑳滅巼鎺ㄦ紨</h3><span class="hint">闃舵 0 路 鏁版嵁涓嶈冻鎷掑垽</span></div>' +
-      '<div class="card-pad"><div style="font-family:var(--serif);font-size:24px;font-weight:700;color:' + LIGHT.unknown.color + ';margin-bottom:8px">鏁版嵁涓嶈冻锛屾殏涓嶅垽鏂?/div>' +
+    return '<div class="card"><div class="card-head"><h3>胜率推演</h3><span class="hint">阶段 0 · 数据不足拒判</span></div>' +
+      '<div class="card-pad"><div style="font-family:var(--serif);font-size:24px;font-weight:700;color:' + LIGHT.unknown.color + ';margin-bottom:8px">数据不足，暂不判断</div>' +
       '<div style="font-size:13px;color:#4A5C6E;line-height:1.9">' + esc(r.abstainReason) + '</div>' +
       '<div style="margin-top:14px;padding:12px 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;font-size:12.5px;color:#4A5C6E;line-height:2">' +
-      '鏈爣娈电己灏戯細<b>鍘嗗彶鎶曟爣鏄庣粏</b>锛堟棤娉曡绠楀悓鍦洪噸鍙犱笌鎶ヤ环鎸囩汗锛壜?<b>閲囪喘鏂瑰巻鍙插悎鍚屼笌渚涘簲鍟嗘暟鎹?/b>锛堟棤娉曡瘎浼板亸濂戒笌鍥炴锛壜?<b>缁撴瀯鍖栨嫑鏍囨枃浠舵潯娆?/b>锛堟棤娉曟牳瀵硅祫鏍硷級銆?br>' +
-      '鎸夈€岀己澶卞嵆绂佺敤銆嶅師鍒欙紝绯荤粺涓嶈緭鍑鸿儨鐜囧垎銆佺珵瀵归娴嬩笌涓夋。鎶ヤ环锛屼篃涓嶅仛闅忔満琛ュ€笺€傛帴鍏ョ湡瀹炴暟鎹悗鏈〉浼氳嚜鍔ㄦ仮澶嶈绠椼€?/div>' +
-      '<div style="margin-top:12px;font-size:11.5px;color:#93A1AE;line-height:1.8">瀛楁鐘舵€侊細椤圭洰缂栧彿 ' + (p.code ? '鏈? : '缂哄け') + ' 路 棰勭畻 ' + (p.budget > 0 ? '鏈? : '缂哄け') + ' 路 寮€鏍囨椂闂?' + (p.deadline ? '鏈? : '缂哄け') + ' 路 鏉ユ簮閾炬帴 ' + (p.url ? '鏈? : '缂哄け') + '</div>' +
+      '本标段缺少：<b>历史投标明细</b>（无法计算同场重叠与报价指纹）· <b>采购方历史合同与供应商数据</b>（无法评估偏好与回款）· <b>结构化招标文件条款</b>（无法核对资格）。<br>' +
+      '按「缺失即禁用」原则，系统不输出胜率分、竞对预测与三档报价，也不做随机补值。接入真实数据后本页会自动恢复计算。</div>' +
+      '<div style="margin-top:12px;font-size:11.5px;color:#93A1AE;line-height:1.8">字段状态：项目编号 ' + (p.code ? '有' : '缺失') + ' · 预算 ' + (p.budget > 0 ? '有' : '缺失') + ' · 开标时间 ' + (p.deadline ? '有' : '缺失') + ' · 来源链接 ' + (p.url ? '有' : '缺失') + '</div>' +
       '</div></div>';
   }
 
@@ -860,10 +864,10 @@
     var L = LIGHT[r.light];
     var preds = A.predictBidders(p, S.companyId);
     var quotes = A.quoteTiers(p);
-    return '<div class="card"><div class="card-head"><h3>Go / No-Go 鑳滅巼鐏?/h3><span class="hint">鍙В閲婂洜瀛愬姞鏉?路 婊″垎 100</span></div>' +
-      (p.imported ? '<div style="margin:14px 18px 0;padding:9px 12px;background:#FAF1E0;border:1px solid #F0DFC0;border-radius:8px;font-size:11.5px;color:#7A5310;line-height:1.6">璇ユ爣娈典负澶栭儴' + (p.real ? '閲囬泦' : '瀵煎叆') + '鏁版嵁锛氶噰璐柟鍘嗗彶鐢诲儚涓庢姇鏍囨槑缁嗙己澶憋紝涓嬪垪瀵规墜涓鸿涓氫紒涓氭睜鎺ㄧ畻锛屼粎渚涘弬鑰冦€?/div>' : '') +
+    return '<div class="card"><div class="card-head"><h3>Go / No-Go 胜率灯</h3><span class="hint">可解释因子加权 · 满分 100</span></div>' +
+      (p.imported ? '<div style="margin:14px 18px 0;padding:9px 12px;background:#FAF1E0;border:1px solid #F0DFC0;border-radius:8px;font-size:11.5px;color:#7A5310;line-height:1.6">该标段为外部' + (p.real ? '采集' : '导入') + '数据：采购方历史画像与投标明细缺失，下列对手为行业企业池推算，仅供参考。</div>' : '') +
       '<div class="card-pad"><div class="gauge-wrap">' +
-      '<div class="gauge">' + gaugeSVG(r.score, L.color) + '<div class="gv"><b style="color:' + L.color + '">' + r.score + '</b><span>鎺ㄦ紨寰楀垎</span></div></div>' +
+      '<div class="gauge">' + gaugeSVG(r.score, L.color) + '<div class="gv"><b style="color:' + L.color + '">' + r.score + '</b><span>推演得分</span></div></div>' +
       '<div><div class="light-title" style="color:' + L.color + '">' + r.label + '</div>' +
       '<div class="light-desc">' + decisionText(r, p) + '</div></div></div>' +
       '<div style="margin-top:14px;padding-top:10px;border-top:1px solid #EDF0F2">' +
@@ -873,107 +877,107 @@
           '<span><span class="ft">' + esc(f.t) + '</span><div class="fv">' + esc(f.v) + '</div></span></div>';
       }).join('') + '</div></div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>娼滃湪鍏ュ眬鑰呮帹婕?/h3><span class="hint">渚濇嵁鎶曟爣閲嶅彔 脳 閲囪喘浜哄巻鍙?脳 鍖哄煙娲昏穬搴?/span></div>' +
-      '<div class="card-pad" style="padding:0 0 6px"><table class="table"><thead><tr><th>浼佷笟</th><th style="width:120px">鍙傛姇姒傜巼</th><th>鍘嗗彶涓嬫诞鐜?/th><th class="num">涓庢垜鍚屽満</th><th class="num">璇ョ敳鏂逛腑鏍?/th></tr></thead><tbody>' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>潜在入局者推演</h3><span class="hint">依据投标重叠 × 采购人历史 × 区域活跃度</span></div>' +
+      '<div class="card-pad" style="padding:0 0 6px"><table class="table"><thead><tr><th>企业</th><th style="width:120px">参投概率</th><th>历史下浮率</th><th class="num">与我同场</th><th class="num">该甲方中标</th></tr></thead><tbody>' +
       preds.map(function (x) {
         return '<tr><td>' + coLink(x.company.id, x.company.name) + '</td>' +
           '<td><div style="display:flex;align-items:center;gap:7px"><div class="disc-bar" style="flex:1"><i style="width:' + (x.prob * 100) + '%;background:#2A527A"></i></div><span class="num" style="font-size:11.5px">' + pct(x.prob) + '</span></div></td>' +
           '<td class="num">' + x.predDisc + '% <span style="color:#93A1AE;font-size:11px">(' + x.discRange[0] + '~' + x.discRange[1] + ')</span></td>' +
-          '<td class="num">' + x.overlap + ' 娆?/td><td class="num">' + x.buyerWins + ' 娆?/td></tr>';
+          '<td class="num">' + x.overlap + ' 次</td><td class="num">' + x.buyerWins + ' 次</td></tr>';
       }).join('') + '</tbody></table></div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>涓夋。鎶ヤ环寤鸿</h3><span class="hint">閲囪喘鏂瑰巻鍙插潎浠?' + (p.buyer ? p.buyer.avgDiscount : '鈥?) + '% 路 瀵规墜鎸囩汗涓灑宸茶鍏?/span></div>' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>三档报价建议</h3><span class="hint">采购方历史均价 ' + (p.buyer ? p.buyer.avgDiscount : '—') + '% · 对手指纹中枢已计入</span></div>' +
       '<div class="card-pad"><div class="quote-grid">' + quotes.map(function (qt, i) {
         return '<div class="quote ' + (i === 1 ? 'rec' : '') + '"><span class="quote-name">' + qt.name + '</span>' +
-          '<div><div class="quote-price">' + n(Math.round(qt.price)) + ' 涓囧厓</div><div class="quote-sub">涓嬫诞 ' + qt.discount.toFixed(1) + '% 路 ' + qt.note + '</div></div>' +
-          (i === 1 ? '<span class="tag tag-green quote-badge">鎺ㄨ崘</span>' : '') + '</div>';
+          '<div><div class="quote-price">' + n(Math.round(qt.price)) + ' 万元</div><div class="quote-sub">下浮 ' + qt.discount.toFixed(1) + '% · ' + qt.note + '</div></div>' +
+          (i === 1 ? '<span class="tag tag-green quote-badge">推荐</span>' : '') + '</div>';
       }).join('') + '</div>' +
-      '<div style="margin-top:10px;font-size:11.5px;color:#93A1AE;line-height:1.7">娴嬬畻鍙ｅ緞锛氫互閲囪喘鏂硅繎 3 骞村悓绫婚」鐩钩鍧囦笅娴巼 ' + (p.buyer ? p.buyer.avgDiscount : '鈥?) + '% 涓庝富瑕佸鎵嬩笅娴巼涓灑鍔犳潈锛岀粨鍚堟湰椤圭洰棰勮鍙傛姇 ' + (p.bidderIds.length || 5) + ' 瀹舵祴绠楃患鍚堣瘎鍒嗘渶浼樺尯闂淬€?/div>' +
+      '<div style="margin-top:10px;font-size:11.5px;color:#93A1AE;line-height:1.7">测算口径：以采购方近 3 年同类项目平均下浮率 ' + (p.buyer ? p.buyer.avgDiscount : '—') + '% 与主要对手下浮率中枢加权，结合本项目预计参投 ' + (p.bidderIds.length || 5) + ' 家测算综合评分最优区间。</div>' +
       '</div></div>';
   }
 
   function decisionText(r, p) {
-    if (r.light === 'red') return '鏈」鐩瓨鍦ㄧ粨鏋勬€ч殰纰嶏細' + r.factors.filter(function (f) { return f.d < 0; }).slice(0, 2).map(function (f) { return f.t; }).join('銆?) + '銆傛姇鍏ユ爣娉ㄦ垚鏈墠寤鸿鍏堜簤鍙栨妧鏈弬鏁版緞娓呮垨瀵绘眰鑱斿悎浣撱€?;
-    if (r.light === 'amber') return '鏈轰細涓庨闄╁苟瀛橈細璧勬牸鏉′欢鍏ㄩ儴婊¤冻锛屼絾鍚屽満瀵规墜瀵嗛泦锛屼环鏍肩珵浜夋縺鐑堬紝寤鸿浠ュ钩琛″瀷鎶ヤ环鍒囧叆銆?;
-    return '閲囪喘鏂规棤闀挎湡鍗犱綅渚涘簲鍟嗭紝浣犵殑璧勮川涓庝笟缁╁畬鏁村尮閰嶏紝灞炰簬鍏稿瀷鐨勨€滄柊鎷撳鎴封€濇満浼氾紝寤鸿浼樺厛鎶曞叆銆?;
+    if (r.light === 'red') return '本项目存在结构性障碍：' + r.factors.filter(function (f) { return f.d < 0; }).slice(0, 2).map(function (f) { return f.t; }).join('、') + '。投入标注成本前建议先争取技术参数澄清或寻求联合体。';
+    if (r.light === 'amber') return '机会与风险并存：资格条件全部满足，但同场对手密集，价格竞争激烈，建议以平衡型报价切入。';
+    return '采购方无长期占位供应商，你的资质与业绩完整匹配，属于典型的“新拓客户”机会，建议优先投入。';
   }
 
   function competeTab(p, r) {
-    if (r.abstain) return '<div class="card"><div class="card-head"><h3>绔炰簤鐢诲儚</h3><span class="hint">闃舵 0 路 鏁版嵁涓嶈冻鎷掑垽</span></div>' +
-      '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">璇ユ爣娈垫潵鑷叕寮€鍏憡閲囬泦鎴栧閮ㄥ鍏ワ細娌℃湁鍘嗗彶鎶曟爣鍚嶅崟銆佹姤浠蜂笌涓爣鏄庣粏锛岀郴缁熸棤娉曡绠楀悓鍦洪噸鍙犮€佽涓烘寚绾逛笌绔炰簤鍏崇郴缃戠粶锛?b>涓嶅睍绀烘帹婕斿鎵?/b>銆?br>鏁版嵁琛ラ綈鍚庯紙瀵煎叆鍚姇鏍囨槑缁嗙殑鏁版嵁锛夋湰椤典細鑷姩鎭㈠銆?/div></div>';
+    if (r.abstain) return '<div class="card"><div class="card-head"><h3>竞争画像</h3><span class="hint">阶段 0 · 数据不足拒判</span></div>' +
+      '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">该标段来自公开公告采集或外部导入：没有历史投标名单、报价与中标明细，系统无法计算同场重叠、行为指纹与竞争关系网络，<b>不展示推演对手</b>。<br>数据补齐后（导入含投标明细的数据）本页会自动恢复。</div></div>';
     var top = r.comps.filter(function (c) { return c.overlap > 0; }).slice(0, 7);
-    return '<div class="card"><div class="card-head"><h3>绔炰簤鍏崇郴缃戠粶</h3><span class="hint">绾垮 = 鍚屽満娆℃暟</span></div>' +
+    return '<div class="card"><div class="card-head"><h3>竞争关系网络</h3><span class="hint">线宽 = 同场次数</span></div>' +
       '<div class="card-pad net-wrap">' + networkSVG(S.companyId, top) +
-      '<div class="net-legend"><span><i style="background:#A83229"></i>楂樺紓甯告寚鏁?/span><span><i style="background:#A9761F"></i>琛屼负鍙枒</span><span><i style="background:#4A5C6E"></i>姝ｅ父</span><span><i style="background:#1F6B4E"></i>涓庢湰浼佷笟鍚屽満</span></div>' +
+      '<div class="net-legend"><span><i style="background:#A83229"></i>高异常指数</span><span><i style="background:#A9761F"></i>行为可疑</span><span><i style="background:#4A5C6E"></i>正常</span><span><i style="background:#1F6B4E"></i>与本企业同场</span></div>' +
       '</div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>瀵规墜琛屼负鎸囩汗</h3><span class="hint">閲嶅彔鐜?= 鍚屽満娆℃暟 / 鏈紒涓氬弬鎶曟鏁?/span></div>' +
-      '<div class="card-pad" style="padding:0 0 6px"><table class="table"><thead><tr><th>浼佷笟</th><th class="num">鍚屽満</th><th class="num">閲嶅彔鐜?/th><th>涓嬫诞鐜囧尯闂?/th><th class="num">鑳滅巼</th><th class="num">寮傚父</th><th></th></tr></thead><tbody>' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>对手行为指纹</h3><span class="hint">重叠率 = 同场次数 / 本企业参投次数</span></div>' +
+      '<div class="card-pad" style="padding:0 0 6px"><table class="table"><thead><tr><th>企业</th><th class="num">同场</th><th class="num">重叠率</th><th>下浮率区间</th><th class="num">胜率</th><th class="num">异常</th><th></th></tr></thead><tbody>' +
       r.comps.slice(0, 8).map(function (c) {
         var fp = A.fingerprint(c.id);
         return '<tr><td>' + coLink(c.id, c.company.name) + '</td>' +
           '<td class="num">' + c.overlap + '</td>' +
           '<td class="num">' + pct(c.overlap / Math.max(1, A.fingerprint(S.companyId).n)) + '</td>' +
-          '<td class="num">' + fp.minDisc + '% 鈥?' + fp.maxDisc + '% <span style="color:#93A1AE;font-size:11px">鍧?' + fp.avgDisc + '%</span></td>' +
+          '<td class="num">' + fp.minDisc + '% – ' + fp.maxDisc + '% <span style="color:#93A1AE;font-size:11px">均 ' + fp.avgDisc + '%</span></td>' +
           '<td class="num">' + pct(c.winRate) + '</td>' +
           '<td class="num" style="color:' + (c.abnormal >= 55 ? '#A83229' : c.abnormal >= 35 ? '#A9761F' : '#6E7E8E') + '">' + c.abnormal + '</td>' +
-          '<td><a class="check-src" href="#/company/' + c.id + '">鐢诲儚</a></td></tr>';
+          '<td><a class="check-src" href="#/company/' + c.id + '">画像</a></td></tr>';
       }).join('') + '</tbody></table></div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>绠楁硶璇存槑</h3></div><div class="card-pad" style="font-size:12.5px;color:#4A5C6E;line-height:1.9">' +
-      '绔炲涓嶄粠鈥滆涓氶噷杩樻湁璋佲€濅富瑙傚垪涓撅紝鑰屾槸浠庡巻鍙叉姇鏍囧ぇ鍚嶅崟涓绠楋細鍚屼竴鏍囨銆佸悓涓€閲囪喘浜恒€佺浉閭绘椂闂存鍐咃紝鍙嶅涓庢湰浼佷笟鍚屾椂鍑虹幇鍦ㄦ姇鏍囦汉鍚嶅崟涓殑浼佷笟鍗充负鐪熷疄绔炰簤瀵规墜銆傚悓鍦洪娆¤秺楂橈紝绔炰簤鍏崇郴瓒婄揣瀵嗐€? +
-      '鏈〉鎵€鏈夋暟瀛楀潎鐢辨姇鏍囨槑缁嗗疄鏃舵眹鎬伙紝鐐瑰嚮浼佷笟鍙煡鐪嬪叾瀹屾暣琛屼负鎸囩汗銆?/div></div>';
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>算法说明</h3></div><div class="card-pad" style="font-size:12.5px;color:#4A5C6E;line-height:1.9">' +
+      '竞对不从“行业里还有谁”主观列举，而是从历史投标大名单中计算：同一标段、同一采购人、相邻时间段内，反复与本企业同时出现在投标人名单中的企业即为真实竞争对手。同场频次越高，竞争关系越紧密。' +
+      '本页所有数字均由投标明细实时汇总，点击企业可查看其完整行为指纹。</div></div>';
   }
 
   function qualifyTab(p, q) {
     var gaps = q.items.filter(function (i) { return !i.pass; });
     var pctv = Math.round(q.passed / q.total * 100);
-    return '<div class="card"><div class="card-head"><h3>' + (p.imported ? '璧勬牸瀹℃煡 路 琛屼笟妯℃澘鍙傝€冿紙闈炲師鏂囩粨璁猴級' : '璧勬牸鑷祴锛堟寜缁撴瀯鍖栨潯浠堕€愰」姣斿锛?) + '</h3><span class="hint">姣斿瀵硅薄锛? + esc(DB.companyById[S.companyId].name) + '</span></div>' +
+    return '<div class="card"><div class="card-head"><h3>' + (p.imported ? '资格审查 · 行业模板参考（非原文结论）' : '资格自测（按结构化条件逐项比对）') + '</h3><span class="hint">比对对象：' + esc(DB.companyById[S.companyId].name) + '</span></div>' +
       '<div class="card-pad">' +
       (p.imported ? '<div style="margin-bottom:12px;padding:10px 13px;background:#FAF1E0;border:1px solid #F0DFC0;border-radius:8px;font-size:12px;color:#7A5310;line-height:1.7">' +
-        '<b>娉ㄦ剰锛?/b>璇ユ爣娈典负澶栭儴' + (p.real ? '閲囬泦' : '瀵煎叆') + '鏍囪锛岀郴缁熷彧鎷垮埌浜嗗叕鍛婃爣棰樹笌鍩虹瀛楁锛屼笅闈㈢殑璧勬牸鏉′欢鏄寜銆? + esc(p.industry) + '銆嶈涓氶€氱敤妯℃澘鎺ㄦ柇鐨勶紝<b>涓嶆槸璇ュ叕鍛婄殑鐪熷疄鏉℃</b>銆傝浠ュ師鏂囦笌鎷涙爣鏂囦欢涓哄噯銆?/div>' : '') +
+        '<b>注意：</b>该标段为外部' + (p.real ? '采集' : '导入') + '标讯，系统只拿到了公告标题与基础字段，下面的资格条件是按「' + esc(p.industry) + '」行业通用模板推断的，<b>不是该公告的真实条款</b>。请以原文与招标文件为准。</div>' : '') +
       '<div class="score-strip">' +
-      '<div><div class="lbl">璧勬牸鍖归厤搴?/div><div class="big">' + pctv + '%</div></div>' +
+      '<div><div class="lbl">资格匹配度</div><div class="big">' + pctv + '%</div></div>' +
       '<div style="flex:1"><div class="bar-track" style="height:8px"><div class="bar-fill" style="width:' + pctv + '%;background:' + (gaps.length ? '#A9761F' : '#1F6B4E') + '"></div></div>' +
-      '<div style="font-size:12px;color:#6E7E8E;margin-top:7px">宸叉瘮瀵?<b>' + q.total + '</b> 椤圭‖鎬ф潯浠讹紝閫氳繃 <b style="color:#1F6B4E">' + q.passed + '</b> 椤? + (gaps.length ? '锛岀己鍙?<b style="color:#A83229">' + gaps.length + '</b> 椤? : '') + '</div></div></div>' +
+      '<div style="font-size:12px;color:#6E7E8E;margin-top:7px">已比对 <b>' + q.total + '</b> 项硬性条件，通过 <b style="color:#1F6B4E">' + q.passed + '</b> 项' + (gaps.length ? '，缺口 <b style="color:#A83229">' + gaps.length + '</b> 项' : '') + '</div></div></div>' +
       q.items.map(function (it) {
         return '<div class="check-item ' + (it.pass ? 'ok' : 'ng') + '">' +
-          '<span class="ck-ico ' + (it.pass ? 'ok' : 'ng') + '">' + (it.pass ? '鉁? : '!') + '</span>' +
+          '<span class="ck-ico ' + (it.pass ? 'ok' : 'ng') + '">' + (it.pass ? '✓' : '!') + '</span>' +
           '<div class="check-body"><div class="check-need">' + esc(it.need) + '</div>' +
           '<div class="check-note">' + esc(it.note) + '</div></div>' +
-          '<button class="check-src" data-act="doc" data-id="' + p.id + '" data-clause="' + it.clause + '">鍘熸枃 P' + ((p.clauses.filter(function (c) { return c.id === it.clause; })[0] || {}).page || 2) + '</button>' +
+          '<button class="check-src" data-act="doc" data-id="' + p.id + '" data-clause="' + it.clause + '">原文 P' + ((p.clauses.filter(function (c) { return c.id === it.clause; })[0] || {}).page || 2) + '</button>' +
           '</div>';
       }).join('') +
       (!p.imported && gaps.length ? '<div style="margin-top:12px;padding:12px 14px;background:#FEF9F8;border:1px solid #F1D8D4;border-radius:9px;font-size:12.5px;color:#7A2A22;line-height:1.8">' +
-        '<b>缁撹锛?/b>瀛樺湪 ' + gaps.length + ' 椤硅祫鏍肩己鍙ｏ紝鑻ョ洿鎺ユ姇鏍囧皢瑙﹀彂搴熸爣鏉℃锛堢浜旂珷 5.4 绗?3 椤癸級銆傚缓璁細' +
-        (gaps.some(function (g) { return g.k === '浜哄憳'; }) ? '涓庡叿澶囦竴绾у缓閫犲笀鐨勪紒涓氱粍寤鸿仈鍚堜綋锛? : '') +
-        (gaps.some(function (g) { return g.k === '璐㈠姟'; }) ? '浠ユ瘝鍏徃璐㈠姟鎶ヨ〃鎴栭摱琛屾巿淇¤ˉ鍏呰瘉鏄庯紱' : '') +
-        (gaps.some(function (g) { return g.k === '璧勮川'; }) ? '琛ュ厖鐢熶骇鍘傚鎺堟潈鎴栦笓涓氬垎鍖呰祫璐紱' : '') + '鎴栧湪婢勬竻鏈熷唴灏辩浉鍏虫潯娆炬彁鍑轰功闈㈣川鐤戙€?/div>' : '') +
+        '<b>结论：</b>存在 ' + gaps.length + ' 项资格缺口，若直接投标将触发废标条款（第五章 5.4 第 3 项）。建议：' +
+        (gaps.some(function (g) { return g.k === '人员'; }) ? '与具备一级建造师的企业组建联合体；' : '') +
+        (gaps.some(function (g) { return g.k === '财务'; }) ? '以母公司财务报表或银行授信补充证明；' : '') +
+        (gaps.some(function (g) { return g.k === '资质'; }) ? '补充生产厂家授权或专业分包资质；' : '') + '或在澄清期内就相关条款提出书面质疑。</div>' : '') +
       '</div></div>';
   }
 
   function sourceTab(p) {
-    return '<div class="card" style="margin-bottom:14px"><div class="card-head"><h3>淇℃伅婧愪笌鍘婚噸</h3><span class="hint">鍚屼竴鏍囨澶氬钩鍙板悓姝ユ椂鎸夐」鐩紪鍙峰綊涓€</span></div>' +
+    return '<div class="card" style="margin-bottom:14px"><div class="card-head"><h3>信息源与去重</h3><span class="hint">同一标段多平台同步时按项目编号归一</span></div>' +
       '<div class="card-pad"><div class="chips">' + p.sources.map(function (n) {
         return '<span class="tag tag-blue">' + esc(n) + '</span>';
       }).join('') + '</div>' +
-      '<div style="font-size:12px;color:#6E7E8E;margin-top:10px">璇ユ爣娈靛叡琚?<b>' + p.sourceCount + '</b> 涓钩鍙版敹褰曪紝缁忛」鐩紪鍙蜂笌閲囪喘浜恒€侀绠楅噾棰濇瘮瀵瑰悗鍘婚噸涓?1 鏉℃爣璁€?/div></div></div>' +
-      '<div class="card"><div class="card-head"><h3>鎷涙爣鏂囦欢鍘熸枃閿氱偣</h3><span class="hint">AI 缁撹鍧囧彲鍙屽悜璺宠浆鍥炲師鏂?/span></div>' +
+      '<div style="font-size:12px;color:#6E7E8E;margin-top:10px">该标段共被 <b>' + p.sourceCount + '</b> 个平台收录，经项目编号与采购人、预算金额比对后去重为 1 条标讯。</div></div></div>' +
+      '<div class="card"><div class="card-head"><h3>招标文件原文锚点</h3><span class="hint">AI 结论均可双向跳转回原文</span></div>' +
       '<div class="card-pad">' +
-      '<div style="font-size:12.5px;color:#6E7E8E;margin-bottom:12px;line-height:1.8">涓嬪垪鏉＄洰涓虹郴缁熶粠 PDF 鎷涙爣鏂囦欢涓粨鏋勫寲鎶藉彇鐨勬潯娆鹃敋鐐癸紝鐐瑰嚮浠绘剰鏉℃鍙墦寮€鍘熸枃骞惰嚜鍔ㄥ畾浣嶉珮浜€傝祫鏍煎鏌ャ€佹姤浠锋祴绠椾腑鐨勬瘡涓€涓寚鏍囬兘缁戝畾鍒板叿浣撴潯娆撅紝鏉滅粷澶фā鍨嬭嚜鐢卞彂鎸ャ€?/div>' +
+      '<div style="font-size:12.5px;color:#6E7E8E;margin-bottom:12px;line-height:1.8">下列条目为系统从 PDF 招标文件中结构化抽取的条款锚点，点击任意条款可打开原文并自动定位高亮。资格审查、报价测算中的每一个指标都绑定到具体条款，杜绝大模型自由发挥。</div>' +
       p.clauses.map(function (c) {
         return '<div class="clause" data-act="doc" data-id="' + p.id + '" data-clause="' + c.id + '">' +
           '<span class="cn">' + c.no + '</span>' +
-          '<div><div class="ct"><b>' + esc(c.title) + '</b> 路 ' + esc(c.text.slice(0, 62)) + '鈥?/div>' +
-          '<div class="cp">鍘熸枃绗?' + c.page + ' 椤?/div></div></div>';
+          '<div><div class="ct"><b>' + esc(c.title) + '</b> · ' + esc(c.text.slice(0, 62)) + '…</div>' +
+          '<div class="cp">原文第 ' + c.page + ' 页</div></div></div>';
       }).join('') +
       '</div></div>';
   }
 
   function riskTab(p, buyer, r) {
     if (!buyer || buyer.unknown) {
-      return '<div class="card"><div class="card-head"><h3>閲囪喘鏂瑰洖娆句笌灞ョ害鐢诲儚</h3><span class="hint">' + esc(p.buyerName || '閲囪喘浜烘湭杞芥槑') + '</span></div>' +
-        '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">璇ラ噰璐柟鏆傛棤鍘嗗彶鍚堝悓銆佷粯娆句笌娑夎瘔鏁版嵁锛岀郴缁熶笉鐢熸垚璧勯噾闆嗕腑搴︺€佷粯娆惧懆鏈熴€侀獙鏀跺懆鏈熺瓑鎸囨爣锛屼篃涓嶅仛琛ュ€笺€?br>鏁版嵁鎺ュ叆鍚庢湰椤典細鑷姩琛ュ叏銆?/div></div>';
+      return '<div class="card"><div class="card-head"><h3>采购方回款与履约画像</h3><span class="hint">' + esc(p.buyerName || '采购人未载明') + '</span></div>' +
+        '<div class="card-pad" style="font-size:12.5px;color:#6E7E8E;line-height:1.9">该采购方暂无历史合同、付款与涉诉数据，系统不生成资金集中度、付款周期、验收周期等指标，也不做补值。<br>数据接入后本页会自动补全。</div></div>';
     }
     var bAwards = A.buyerAwards(p.buyerName);
     var suppliers = {};
@@ -981,33 +985,33 @@
     var sup = Object.keys(suppliers).map(function (k) { return { id: k, v: suppliers[k] }; }).sort(function (a, b) { return b.v - a.v; });
     var totalAmt = sup.reduce(function (s, x) { return s + x.v; }, 0) || 1;
 
-    return '<div class="card"><div class="card-head"><h3>閲囪喘鏂瑰洖娆句笌灞ョ害鐢诲儚</h3><span class="hint">' + esc(buyer ? buyer.name : p.buyerName) + '</span></div>' +
+    return '<div class="card"><div class="card-head"><h3>采购方回款与履约画像</h3><span class="hint">' + esc(buyer ? buyer.name : p.buyerName) + '</span></div>' +
       '<div class="card-pad">' +
-      '<div class="risk-row"><span class="rk">璧勯噾闆嗕腑搴?/span><span class="rv" style="color:' + (buyer.topShare >= 0.7 ? '#A83229' : buyer.topShare >= 0.5 ? '#A9761F' : '#1F6B4E') + '">杩?3 骞?' + Math.round(buyer.topShare * 100) + '% 鍚堝悓棰濇祦鍚?' + esc(coName(buyer.topSupplier)) + '</span><div class="risk-meter"><i style="width:' + (buyer.topShare * 100) + '%;background:' + LIGHT[buyer.topShare >= 0.7 ? 'red' : buyer.topShare >= 0.5 ? 'amber' : 'green'].color + '"></i></div></div>' +
-      '<div class="risk-row"><span class="rk">骞冲潎浠樻鍛ㄦ湡</span><span class="rv">' + buyer.payDelay + ' 澶?<span style="color:#93A1AE">锛堝悎鍚岀害瀹?30 澶╋級</span></span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.payDelay / 2.2) + '%;background:' + (buyer.payDelay > 120 ? '#A83229' : '#A9761F') + '"></i></div></div>' +
-      '<div class="risk-row"><span class="rk">楠屾敹缁撶畻鍛ㄦ湡</span><span class="rv">' + buyer.acceptDays + ' 澶?<span style="color:#93A1AE">锛堜腑鏍囧叕鍛娾啋灞ョ害楠屾敹鍏憡锛?/span></span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.acceptDays / 1.9) + '%;background:#A9761F"></i></div></div>' +
-      '<div class="risk-row"><span class="rk">鍙告硶绾犵悍</span><span class="rv">娑変拱鍗栧悎鍚?寤鸿宸ョ▼鏂藉伐鍚堝悓绾犵悍琚瘔 ' + buyer.disputes + ' 浠讹紝鏍囩殑鍚堣 ' + n(buyer.disputeAmount) + ' 涓囧厓</span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.disputes * 8) + '%;background:' + (buyer.disputes > 6 ? '#A83229' : '#1F6B4E') + '"></i></div></div>' +
-      '<div class="risk-row"><span class="rk">鍘嗗彶鎷涙爣</span><span class="rv">杩?3 骞村叡 ' + buyer.histAwards + ' 涓爣娈碉紝绱鍚堝悓棰濈害 ' + money(buyer.contract3y) + '</span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.histAwards) + '%;background:#2A527A"></i></div></div>' +
+      '<div class="risk-row"><span class="rk">资金集中度</span><span class="rv" style="color:' + (buyer.topShare >= 0.7 ? '#A83229' : buyer.topShare >= 0.5 ? '#A9761F' : '#1F6B4E') + '">近 3 年 ' + Math.round(buyer.topShare * 100) + '% 合同额流向 ' + esc(coName(buyer.topSupplier)) + '</span><div class="risk-meter"><i style="width:' + (buyer.topShare * 100) + '%;background:' + LIGHT[buyer.topShare >= 0.7 ? 'red' : buyer.topShare >= 0.5 ? 'amber' : 'green'].color + '"></i></div></div>' +
+      '<div class="risk-row"><span class="rk">平均付款周期</span><span class="rv">' + buyer.payDelay + ' 天 <span style="color:#93A1AE">（合同约定 30 天）</span></span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.payDelay / 2.2) + '%;background:' + (buyer.payDelay > 120 ? '#A83229' : '#A9761F') + '"></i></div></div>' +
+      '<div class="risk-row"><span class="rk">验收结算周期</span><span class="rv">' + buyer.acceptDays + ' 天 <span style="color:#93A1AE">（中标公告→履约验收公告）</span></span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.acceptDays / 1.9) + '%;background:#A9761F"></i></div></div>' +
+      '<div class="risk-row"><span class="rk">司法纠纷</span><span class="rv">涉买卖合同/建设工程施工合同纠纷被诉 ' + buyer.disputes + ' 件，标的合计 ' + n(buyer.disputeAmount) + ' 万元</span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.disputes * 8) + '%;background:' + (buyer.disputes > 6 ? '#A83229' : '#1F6B4E') + '"></i></div></div>' +
+      '<div class="risk-row"><span class="rk">历史招标</span><span class="rv">近 3 年共 ' + buyer.histAwards + ' 个标段，累计合同额约 ' + money(buyer.contract3y) + '</span><div class="risk-meter"><i style="width:' + Math.min(100, buyer.histAwards) + '%;background:#2A527A"></i></div></div>' +
       '</div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>渚涘簲鍟嗛泦涓害</h3><span class="hint">鎸夌疮璁′腑鏍囬噾棰?/span></div><div class="card-pad">' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>供应商集中度</h3><span class="hint">按累计中标金额</span></div><div class="card-pad">' +
       (sup.length ? barRows(sup.slice(0, 4).map(function (x) {
         return { label: coName(x.id), value: x.v, text: pct(x.v / totalAmt) };
-      }), '#A9761F', totalAmt) : '<div class="empty" style="padding:20px">璇ラ噰璐柟鏃犲凡鍏ず鐨勪腑鏍囪褰?/div>') +
+      }), '#A9761F', totalAmt) : '<div class="empty" style="padding:20px">该采购方无已公示的中标记录</div>') +
       '</div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>鍖垮悕鍚岃灞ョ害璇勪环</h3><span class="hint">瀹炲悕渚涘簲鍟嗚劚鏁忓悗寮€鏀?/span></div><div class="card-pad">' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>匿名同行履约评价</h3><span class="hint">实名供应商脱敏后开放</span></div><div class="card-pad">' +
       buyer.reviews.map(function (rv) {
-        return '<div class="review"><div class="rh"><span class="stars">' + '鈽?.repeat(rv.stars) + '鈽?.repeat(5 - rv.stars) + '</span><span>' + esc(rv.by) + '</span></div>' +
+        return '<div class="review"><div class="rh"><span class="stars">' + '★'.repeat(rv.stars) + '☆'.repeat(5 - rv.stars) + '</span><span>' + esc(rv.by) + '</span></div>' +
           '<div class="rt">' + esc(rv.text) + '</div></div>';
       }).join('') + '</div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>璇ラ噰璐柟杩戞湡涓爣璁板綍</h3></div><div class="card-pad" style="padding:0 0 6px">' +
-      (bAwards.length ? '<table class="table"><thead><tr><th>鏍囨</th><th>涓爣浜?/th><th class="num">閲戦</th><th>鏃ユ湡</th></tr></thead><tbody>' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>该采购方近期中标记录</h3></div><div class="card-pad" style="padding:0 0 6px">' +
+      (bAwards.length ? '<table class="table"><thead><tr><th>标段</th><th>中标人</th><th class="num">金额</th><th>日期</th></tr></thead><tbody>' +
         bAwards.slice(0, 5).map(function (x) {
           return '<tr><td style="max-width:280px">' + esc(x.project.title) + '</td><td>' + coLink(x.bid.companyId, coName(x.bid.companyId)) + '</td>' +
-            '<td class="num">' + n(x.bid.price) + ' 涓?/td><td class="num" style="color:#93A1AE">' + x.project.deadline + '</td></tr>';
-        }).join('') + '</tbody></table>' : '<div class="empty" style="padding:24px">鏆傛棤璁板綍</div>') +
+            '<td class="num">' + n(x.bid.price) + ' 万</td><td class="num" style="color:#93A1AE">' + x.project.deadline + '</td></tr>';
+        }).join('') + '</tbody></table>' : '<div class="empty" style="padding:24px">暂无记录</div>') +
       '</div></div>';
   }
 
@@ -1017,49 +1021,49 @@
       return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span style="color:#6E7E8E">' + k + '</span>' +
         '<span class="num" style="font-weight:600;color:' + (color || '#28394A') + '">' + v + '</span></div>';
     }
-    return row('璧勯噾闆嗕腑搴?, Math.round(b.topShare * 100) + '%', b.topShare >= 0.7 ? '#A83229' : b.topShare >= 0.5 ? '#A9761F' : '#1F6B4E') +
-      row('鍘嗗彶鎷涙爣', b.histAwards + ' 涓爣娈?) +
-      row('骞冲潎浠樻鍛ㄦ湡', b.payDelay + ' 澶?, b.payDelay > 120 ? '#A83229' : '#28394A') +
-      row('鍙告硶绾犵悍', b.disputes + ' 浠?, b.disputes > 6 ? '#A83229' : '#28394A');
+    return row('资金集中度', Math.round(b.topShare * 100) + '%', b.topShare >= 0.7 ? '#A83229' : b.topShare >= 0.5 ? '#A9761F' : '#1F6B4E') +
+      row('历史招标', b.histAwards + ' 个标段') +
+      row('平均付款周期', b.payDelay + ' 天', b.payDelay > 120 ? '#A83229' : '#28394A') +
+      row('司法纠纷', b.disputes + ' 件', b.disputes > 6 ? '#A83229' : '#28394A');
   }
 
   function sidePanel(p, r, q) {
     var L = LIGHT[r.light];
     if (r.abstain) {
-      return '<div class="card"><div class="card-head"><h3>鍐崇瓥閫熻</h3><span class="hint">鏁版嵁涓嶈冻</span></div>' +
+      return '<div class="card"><div class="card-head"><h3>决策速览</h3><span class="hint">数据不足</span></div>' +
         '<div class="card-pad">' +
-        '<div style="font-family:var(--serif);font-size:17px;font-weight:700;color:' + LIGHT.unknown.color + '">鏁版嵁涓嶈冻锛屾殏涓嶅垽鏂?/div>' +
+        '<div style="font-family:var(--serif);font-size:17px;font-weight:700;color:' + LIGHT.unknown.color + '">数据不足，暂不判断</div>' +
         '<div style="font-size:12px;color:#6E7E8E;line-height:1.9;margin-top:8px">' + esc(r.abstainReason) + '</div>' +
-        '<button class="btn btn-green" style="width:100%;margin-top:14px" data-act="watch" data-id="' + p.id + '">' + (S.watched[p.id] ? '鈽?宸插姞鍏ュ叧娉? : '鈽?鍔犲叆鍏虫敞骞舵帹閫佸紑鏍囨彁閱?) + '</button>' +
+        '<button class="btn btn-green" style="width:100%;margin-top:14px" data-act="watch" data-id="' + p.id + '">' + (S.watched[p.id] ? '★ 已加入关注' : '☆ 加入关注并推送开标提醒') + '</button>' +
         '</div></div>';
     }
     var pctv = Math.round(q.passed / q.total * 100);
-    return '<div class="card"><div class="card-head"><h3>鍐崇瓥閫熻</h3><span class="hint">' + L.label + '</span></div>' +
+    return '<div class="card"><div class="card-head"><h3>决策速览</h3><span class="hint">' + L.label + '</span></div>' +
       '<div class="card-pad">' +
       '<div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">' +
       '<div class="gauge" style="width:78px;height:78px">' + gaugeSVG(r.score, L.color).replace('viewBox="0 0 106 106"', 'viewBox="0 0 106 106"') +
       '<div class="gv"><b style="font-size:19px;color:' + L.color + '">' + r.score + '</b></div></div>' +
       '<div><div style="font-family:var(--serif);font-size:17px;font-weight:700;color:' + L.color + '">' + r.label + '</div>' +
-      '<div style="font-size:11.5px;color:#6E7E8E">鑳滅巼鐏?路 婊″垎 100</div></div></div>' +
+      '<div style="font-size:11.5px;color:#6E7E8E">胜率灯 · 满分 100</div></div></div>' +
       r.factors.slice(0, 3).map(function (f) {
         return '<div style="display:flex;gap:8px;font-size:12px;padding:5px 0;color:#4A5C6E"><span class="num" style="width:34px;text-align:right;color:' + (f.d < 0 ? '#A83229' : '#1F6B4E') + '">' + (f.d > 0 ? '+' : '') + f.d + '</span><span>' + esc(f.t) + '</span></div>';
       }).join('') +
       '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #EDF0F2">' +
-      '<div class="fg-title" style="font-size:11px;color:#93A1AE;letter-spacing:.1em;margin-bottom:8px">閲囪喘鏂圭敾鍍?/div>' +
+      '<div class="fg-title" style="font-size:11px;color:#93A1AE;letter-spacing:.1em;margin-bottom:8px">采购方画像</div>' +
       buyerMini(p.buyer) +
-      '<a class="check-src" data-act="tab" data-v="risk" style="display:inline-block;margin-top:8px">鏌ョ湅灞ョ害涓庡洖娆鹃闄?鈫?/a>' +
+      '<a class="check-src" data-act="tab" data-v="risk" style="display:inline-block;margin-top:8px">查看履约与回款风险 →</a>' +
       '</div>' +
       '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #EDF0F2">' +
-      '<div class="fg-title" style="font-size:11px;color:#93A1AE;letter-spacing:.1em;margin-bottom:6px">璧勬牸鑷祴</div>' +
+      '<div class="fg-title" style="font-size:11px;color:#93A1AE;letter-spacing:.1em;margin-bottom:6px">资格自测</div>' +
       '<div style="display:flex;align-items:center;gap:8px"><div class="bar-track" style="flex:1"><div class="bar-fill" style="width:' + pctv + '%;background:' + (q.passed === q.total ? '#1F6B4E' : '#A9761F') + '"></div></div>' +
       '<span class="num" style="font-size:12px">' + q.passed + '/' + q.total + '</span></div>' +
-      '<a class="check-src" data-act="tab" data-v="qualify" style="display:inline-block;margin-top:8px">鏌ョ湅閫愰」姣斿 鈫?/a>' +
+      '<a class="check-src" data-act="tab" data-v="qualify" style="display:inline-block;margin-top:8px">查看逐项比对 →</a>' +
       '</div>' +
-      '<button class="btn btn-green" style="width:100%;margin-top:14px" data-act="watch" data-id="' + p.id + '">' + (S.watched[p.id] ? '鈽?宸插姞鍏ュ叧娉? : '鈽?鍔犲叆鍏虫敞骞舵帹閫佸紑鏍囨彁閱?) + '</button>' +
+      '<button class="btn btn-green" style="width:100%;margin-top:14px" data-act="watch" data-id="' + p.id + '">' + (S.watched[p.id] ? '★ 已加入关注' : '☆ 加入关注并推送开标提醒') + '</button>' +
       '</div></div>';
   }
 
-  /* ---------------------------------------------------------- 浼佷笟鐢诲儚 */
+  /* ---------------------------------------------------------- 企业画像 */
   function halfYearPoints(cid) {
     var awards = A.awardsOf(cid);
     var myProjects = awards.map(function (a) { return DB.projectById(a.projectId); }).filter(Boolean);
@@ -1116,62 +1120,62 @@
       .sort(function (a, b) { return b.value - a.value; }).slice(0, 4);
 
     html(
-      '<div class="crumbs"><a href="#/board">鎯呮姤鐪嬫澘</a><span class="sep">/</span><span>绔炰簤鐢诲儚</span></div>' +
+      '<div class="crumbs"><a href="#/board">情报看板</a><span class="sep">/</span><span>竞争画像</span></div>' +
       '<div class="page-head"><div>' +
-      '<h1 class="page-title">' + esc(c.name) + (isMe ? '<span class="tag tag-green" style="margin-left:10px;vertical-align:6px">褰撳墠韬唤</span>' : '') + '</h1>' +
-      '<p class="page-desc">' + esc(c.city) + ' 路 鎴愮珛 ' + c.founded + ' 路 缁熶竴绀句細淇＄敤浠ｇ爜 9133' + ('000' + cid.slice(1)).slice(-4) + 'MA' + ('0000' + cid.slice(1)).slice(-4) + 'X 路 ' + esc(c.contact) + '</p>' +
+      '<h1 class="page-title">' + esc(c.name) + (isMe ? '<span class="tag tag-green" style="margin-left:10px;vertical-align:6px">当前身份</span>' : '') + '</h1>' +
+      '<p class="page-desc">' + esc(c.city) + ' · 成立 ' + c.founded + ' · 统一社会信用代码 9133' + ('000' + cid.slice(1)).slice(-4) + 'MA' + ('0000' + cid.slice(1)).slice(-4) + 'X · ' + esc(c.contact) + '</p>' +
       '</div><div class="page-head-right">' +
-      (isMe ? '' : '<button class="btn btn-ghost btn-sm" data-act="setCo" data-id="' + cid + '">鍒囨崲涓鸿浼佷笟瑙嗚</button>') +
-      '<button class="btn btn-sm" data-act="switch-co">閫夋嫨浼佷笟</button>' +
+      (isMe ? '' : '<button class="btn btn-ghost btn-sm" data-act="setCo" data-id="' + cid + '">切换为该企业视角</button>') +
+      '<button class="btn btn-sm" data-act="switch-co">选择企业</button>' +
       '</div></div>' +
 
       '<div class="grid g-4">' +
-      kpi('k-green', '杩?3 骞翠腑鏍?, awards.length + '<small>椤?/small>', '涓爣鎬婚 ' + money(totalAmt)) +
-      kpi('k-blue', '缁煎悎鑳滅巼', pct(fp.winRate), '鍏卞弬鎶?' + fp.n + ' 涓爣娈?) +
-      kpi('k-amber', '鎶ヤ环鎸囩汗涓灑', fp.avgDisc + '<small>%</small>', '鍖洪棿 ' + fp.minDisc + '% 鈥?' + fp.maxDisc + '%') +
-      kpi('k-red', '琛屼负寮傚父鎸囨暟', abn + '<small>/100</small>', abn >= 55 ? '鐤戜技涓撲笟闄窇鐗瑰緛' : abn >= 35 ? '瀛樺湪閮ㄥ垎寮傚父淇″彿' : '琛屼负鐗瑰緛姝ｅ父') +
+      kpi('k-green', '近 3 年中标', awards.length + '<small>项</small>', '中标总额 ' + money(totalAmt)) +
+      kpi('k-blue', '综合胜率', pct(fp.winRate), '共参投 ' + fp.n + ' 个标段') +
+      kpi('k-amber', '报价指纹中枢', fp.avgDisc + '<small>%</small>', '区间 ' + fp.minDisc + '% – ' + fp.maxDisc + '%') +
+      kpi('k-red', '行为异常指数', abn + '<small>/100</small>', abn >= 55 ? '疑似专业陪跑特征' : abn >= 35 ? '存在部分异常信号' : '行为特征正常') +
       '</div>' +
 
       '<div class="section"><div class="grid g-2">' +
-      '<div class="card"><div class="card-head"><h3>鐪熷疄灞ョ害瀹炲姏 路 涓爣閲戦璧板娍</h3><span class="hint">鐢ㄥ悎鍚屼唬鏇挎敞鍐岃祫鏈?/span></div>' +
-      '<div class="card-pad">' + (totalAmt > 0 ? trendSVG(halfYearPoints(cid)) : '<div class="empty" style="padding:40px 20px">璇ヤ紒涓氬湪杩?3 骞村唴鏃犱腑鏍囪褰?br><span style="font-size:12px">璧勬牸榻愬叏浣嗕粠涓嶄腑鏍?鈥斺€?杩欐鏄渶瑕佽鎯曠殑闄窇淇″彿</span></div>') + '</div></div>' +
-      '<div class="card"><div class="card-head"><h3>涓爣鍖哄煙鍒嗗竷</h3><span class="hint">鎸夌疮璁′腑鏍囬噾棰?/span></div><div class="card-pad">' +
-      (regionBreakdown(cid).length ? barRows(regionBreakdown(cid).slice(0, 5), '#2A527A') : '<div class="empty" style="padding:24px">鏆傛棤涓爣璁板綍</div>') +
+      '<div class="card"><div class="card-head"><h3>真实履约实力 · 中标金额走势</h3><span class="hint">用合同代替注册资本</span></div>' +
+      '<div class="card-pad">' + (totalAmt > 0 ? trendSVG(halfYearPoints(cid)) : '<div class="empty" style="padding:40px 20px">该企业在近 3 年内无中标记录<br><span style="font-size:12px">资格齐全但从不中标 —— 这正是需要警惕的陪跑信号</span></div>') + '</div></div>' +
+      '<div class="card"><div class="card-head"><h3>中标区域分布</h3><span class="hint">按累计中标金额</span></div><div class="card-pad">' +
+      (regionBreakdown(cid).length ? barRows(regionBreakdown(cid).slice(0, 5), '#2A527A') : '<div class="empty" style="padding:24px">暂无中标记录</div>') +
       '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed #EDF0F2">' +
-      '<div class="kpi-label" style="margin-bottom:6px">鏍囩帇椤圭洰</div>' +
+      '<div class="kpi-label" style="margin-bottom:6px">标王项目</div>' +
       (king ? '<div style="font-size:13px;line-height:1.6">' + esc(DB.projectById(king.projectId).title) + '</div>' +
-        '<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span class="num" style="font-family:var(--serif);font-size:20px;font-weight:700">' + n(king.amount) + '</span><span style="font-size:11.5px;color:#6E7E8E">涓囧厓 路 ' + king.date + '</span></div>' : '<div style="font-size:12.5px;color:#93A1AE">鏆傛棤涓爣璁板綍</div>') +
+        '<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span class="num" style="font-family:var(--serif);font-size:20px;font-weight:700">' + n(king.amount) + '</span><span style="font-size:11.5px;color:#6E7E8E">万元 · ' + king.date + '</span></div>' : '<div style="font-size:12.5px;color:#93A1AE">暂无中标记录</div>') +
       '</div></div></div>' +
       '</div></div>' +
 
-      '<div class="section"><div class="card"><div class="card-head"><h3>鎶曟爣琛屼负鎸囩汗</h3><span class="hint">鎸栨帢鈥滄€庝箞鎶曗€濈殑涔犳儻锛屽伐鍟嗕俊鎭棤娉曟彁渚?/span></div>' +
+      '<div class="section"><div class="card"><div class="card-head"><h3>投标行为指纹</h3><span class="hint">挖掘“怎么投”的习惯，工商信息无法提供</span></div>' +
       '<div class="card-pad"><div class="grid g-2" style="gap:26px"><div>' +
       histogramSVG(discVals) + '</div>' +
       '<div><div class="kv" style="grid-template-columns:104px minmax(0,1fr)">' +
-      kv('涓嬫诞鐜囧潎鍊?, '<b>' + fp.avgDisc + '%</b>锛堟爣鍑嗗樊 ' + fp.sd + ' 涓櫨鍒嗙偣锛?) +
-      kv('甯歌鍖洪棿', fp.minDisc + '% 鈥?' + fp.maxDisc + '%') +
-      kv('鑱斿悎浣撳亸濂?, pct(fp.consortiumRate) + ' 鐨勬爣娈典互鑱斿悎浣撳舰寮忔姇鏍?) +
-      kv('寮冩爣 / 搴熸爣鐜?, '<b style="color:' + (fp.abortRate > 0.15 ? '#A83229' : '#28394A') + '">' + pct(fp.abortRate) + '</b>') +
-      kv('澶嶆姇鑳滅巼', '瀵瑰悓涓€閲囪喘浜哄鎶?' + Math.max(1, Math.round(fp.n / 12)) + ' 娆★紝鑳滅巼 ' + pct(fp.winRate) + '') +
+      kv('下浮率均值', '<b>' + fp.avgDisc + '%</b>（标准差 ' + fp.sd + ' 个百分点）') +
+      kv('常见区间', fp.minDisc + '% – ' + fp.maxDisc + '%') +
+      kv('联合体偏好', pct(fp.consortiumRate) + ' 的标段以联合体形式投标') +
+      kv('弃标 / 废标率', '<b style="color:' + (fp.abortRate > 0.15 ? '#A83229' : '#28394A') + '">' + pct(fp.abortRate) + '</b>') +
+      kv('复投胜率', '对同一采购人复投 ' + Math.max(1, Math.round(fp.n / 12)) + ' 次，胜率 ' + pct(fp.winRate) + '') +
       '</div></div></div></div></div></div>' +
 
-      '<div class="section"><div class="card"><div class="card-head"><h3>杩?5 骞磋储鎶?路 璐㈠姟鍋ュ悍搴?' + (fin ? fin.score : '鈥?) + ' 鍒?/h3>' +
-      '<span class="hint">钀ユ敹澧為€?/ 鍑€鍒╃巼 / 璐熷€虹巼 / 鐜伴噾娴?/ 搴旀敹鍛ㄨ浆 浜旈」鍔犳潈</span></div>' +
-      '<div class="card-pad" style="padding:0 0 10px"><table class="table"><thead><tr><th>骞村害</th><th class="num">钀ヤ笟鏀跺叆</th><th class="num">鍑€鍒╂鼎</th><th class="num">鍑€鍒╃巼</th><th class="num">璧勪骇璐熷€虹巼</th><th class="num">缁忚惀鐜伴噾娴?/th><th class="num">搴旀敹璐︽</th></tr></thead><tbody>' +
+      '<div class="section"><div class="card"><div class="card-head"><h3>近 5 年财报 · 财务健康度 ' + (fin ? fin.score : '—') + ' 分</h3>' +
+      '<span class="hint">营收增速 / 净利率 / 负债率 / 现金流 / 应收周转 五项加权</span></div>' +
+      '<div class="card-pad" style="padding:0 0 10px"><table class="table"><thead><tr><th>年度</th><th class="num">营业收入</th><th class="num">净利润</th><th class="num">净利率</th><th class="num">资产负债率</th><th class="num">经营现金流</th><th class="num">应收账款</th></tr></thead><tbody>' +
       (fin ? fin.rows.map(function (r2) {
-        return '<tr><td>' + r2.year + '</td><td class="num">' + n(r2.rev) + ' 涓?/td><td class="num">' + n(r2.np) + ' 涓?/td>' +
+        return '<tr><td>' + r2.year + '</td><td class="num">' + n(r2.rev) + ' 万</td><td class="num">' + n(r2.np) + ' 万</td>' +
           '<td class="num">' + (r2.np / r2.rev * 100).toFixed(1) + '%</td>' +
           '<td class="num">' + (r2.liab / r2.assets * 100).toFixed(0) + '%</td>' +
-          '<td class="num">' + n(r2.ocf) + ' 涓?/td><td class="num">' + n(r2.ar) + ' 涓?/td></tr>';
+          '<td class="num">' + n(r2.ocf) + ' 万</td><td class="num">' + n(r2.ar) + ' 万</td></tr>';
       }).join('') : '') + '</tbody></table></div>' +
       '<div class="card-pad" style="padding-top:0"><div style="padding:12px 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;font-size:12.5px;color:#4A5C6E;line-height:1.85">' +
-      '<b style="color:#1F6B4E">AI 璐㈠姟鎽樿</b>銆€' + esc(A.finSummary(cid)) + '</div></div></div></div>' +
+      '<b style="color:#1F6B4E">AI 财务摘要</b>　' + esc(A.finSummary(cid)) + '</div></div></div></div>' +
 
       '<div class="section"><div class="grid g-2">' +
-      '<div class="card"><div class="card-head"><h3>绔炰簤鍏崇郴缃戠粶</h3><span class="hint">鍚屽満娆℃暟瓒婂锛岀嚎瓒婄矖</span></div>' +
-      '<div class="card-pad">' + (others.length ? networkSVG(cid, others.slice(0, 7)) : '<div class="empty" style="padding:30px">鏆傛棤鍚屽満璁板綍</div>') + '</div></div>' +
-      '<div class="card"><div class="card-head"><h3>鏍稿績绔炰簤鍦?/h3><span class="hint">鎸夐噸鍙犵巼鎺掑簭</span></div><div class="card-pad" style="padding:0 0 6px">' +
-      '<table class="table"><thead><tr><th>浼佷笟</th><th class="num">鍚屽満</th><th class="num">閲嶅彔鐜?/th><th class="num">鑳滅巼</th><th class="num">鍧囦环</th></tr></thead><tbody>' +
+      '<div class="card"><div class="card-head"><h3>竞争关系网络</h3><span class="hint">同场次数越多，线越粗</span></div>' +
+      '<div class="card-pad">' + (others.length ? networkSVG(cid, others.slice(0, 7)) : '<div class="empty" style="padding:30px">暂无同场记录</div>') + '</div></div>' +
+      '<div class="card"><div class="card-head"><h3>核心竞争圈</h3><span class="hint">按重叠率排序</span></div><div class="card-pad" style="padding:0 0 6px">' +
+      '<table class="table"><thead><tr><th>企业</th><th class="num">同场</th><th class="num">重叠率</th><th class="num">胜率</th><th class="num">均价</th></tr></thead><tbody>' +
       others.slice(0, 6).map(function (o) {
         return '<tr><td>' + coLink(o.company.id, o.company.name) + '</td><td class="num">' + o.overlap + '</td>' +
           '<td class="num">' + pct(o.overlap / Math.max(1, fp.n)) + '</td><td class="num">' + pct(o.winRate) + '</td>' +
@@ -1180,41 +1184,41 @@
       '</div></div>' +
 
       '<div class="section"><div class="grid g-2">' +
-      '<div class="card"><div class="card-head"><h3>瀹㈡埛锛堥噰璐柟锛夌敓鎬?/h3><span class="hint">鐪熷疄鍚堝悓鍏崇郴锛岄潪宸ュ晢鍏宠仈</span></div><div class="card-pad">' +
-      (buyersTop.length ? barRows(buyersTop, '#1F6B4E') : '<div class="empty" style="padding:24px">鏆傛棤涓爣璁板綍</div>') + '</div></div>' +
-      '<div class="card"><div class="card-head"><h3>涓爣鏄庣粏</h3><span class="hint">杩?3 骞?/span></div><div class="card-pad" style="padding:0 0 6px">' +
-      '<table class="table"><thead><tr><th>鏍囨</th><th class="num">閲戦</th><th>鏃ユ湡</th></tr></thead><tbody>' +
+      '<div class="card"><div class="card-head"><h3>客户（采购方）生态</h3><span class="hint">真实合同关系，非工商关联</span></div><div class="card-pad">' +
+      (buyersTop.length ? barRows(buyersTop, '#1F6B4E') : '<div class="empty" style="padding:24px">暂无中标记录</div>') + '</div></div>' +
+      '<div class="card"><div class="card-head"><h3>中标明细</h3><span class="hint">近 3 年</span></div><div class="card-pad" style="padding:0 0 6px">' +
+      '<table class="table"><thead><tr><th>标段</th><th class="num">金额</th><th>日期</th></tr></thead><tbody>' +
       awards.slice(0, 7).map(function (a) {
         var p = DB.projectById(a.projectId);
         return '<tr><td style="max-width:300px"><a href="#/project/' + a.projectId + '">' + esc(p ? p.title : a.projectId) + '</a></td>' +
-          '<td class="num">' + n(a.amount) + ' 涓?/td><td class="num" style="color:#93A1AE">' + a.date + '</td></tr>';
+          '<td class="num">' + n(a.amount) + ' 万</td><td class="num" style="color:#93A1AE">' + a.date + '</td></tr>';
       }).join('') + '</tbody></table></div></div>' +
       '</div></div>'
     );
   }
 
-  /* ---------------------------------------------------------- 鏂囨。鍘熸枃 */
+  /* ---------------------------------------------------------- 文档原文 */
   function openDoc(projectId, clauseId) {
     var p = DB.projectById(projectId);
     if (!p) return;
     var target = clauseId || 'c1';
     var body = p.clauses.map(function (c) {
       var hit = c.id === target;
-      return '<div class="doc-sec">' + esc(c.no + ' ' + c.title) + (hit ? '<span class="doc-flag">宸插畾浣?/span>' : '') + '</div>' +
+      return '<div class="doc-sec">' + esc(c.no + ' ' + c.title) + (hit ? '<span class="doc-flag">已定位</span>' : '') + '</div>' +
         '<p class="' + (hit ? 'hl' : '') + '">' + esc(c.text) + '</p>';
     }).join('');
     var page = (p.clauses.filter(function (c) { return c.id === target; })[0] || { page: 1 }).page;
 
     openModal(
-      '<div class="modal-head"><h3>鎷涙爣鏂囦欢鍘熸枃 路 ' + esc(p.title.slice(0, 22)) + '</h3>' +
-      '<button class="modal-close" data-act="close-modal">鉁?/button></div>' +
+      '<div class="modal-head"><h3>招标文件原文 · ' + esc(p.title.slice(0, 22)) + '</h3>' +
+      '<button class="modal-close" data-act="close-modal">✕</button></div>' +
       '<div class="modal-body"><div class="doc-paper">' +
       '<h4>' + esc(p.title) + '</h4>' +
-      '<div class="doc-sub">椤圭洰缂栧彿 ' + p.code + ' 路 鎷涙爣浜?' + esc(p.buyerName) + ' 路 鍘熸枃绗?' + page + ' 椤?/div>' +
+      '<div class="doc-sub">项目编号 ' + p.code + ' · 招标人 ' + esc(p.buyerName) + ' · 原文第 ' + page + ' 页</div>' +
       body + '</div></div>' +
-      '<div class="modal-foot"><span style="margin-right:auto;font-size:11.5px;color:#93A1AE">婕旂ず鏁版嵁锛氬師鏂囨钀界敱鎷涙爣鏂囦欢缁撴瀯鍖栨娊鍙栫敓鎴?/span>' +
-      '<button class="btn btn-ghost" data-act="close-modal">鍏抽棴</button>' +
-      '<a class="btn btn-green" href="#/project/' + p.id + '" data-act="close-modal">杩斿洖椤圭洰</a></div>'
+      '<div class="modal-foot"><span style="margin-right:auto;font-size:11.5px;color:#93A1AE">演示数据：原文段落由招标文件结构化抽取生成</span>' +
+      '<button class="btn btn-ghost" data-act="close-modal">关闭</button>' +
+      '<a class="btn btn-green" href="#/project/' + p.id + '" data-act="close-modal">返回项目</a></div>'
     );
     setTimeout(function () {
       var hl = $('.doc-paper .hl');
@@ -1241,45 +1245,45 @@
       var k = q.trim().toLowerCase();
       list = list.filter(function (c) { return (c.name + c.short + (c.city || '') + (c.id || '')).toLowerCase().indexOf(k) >= 0; });
     }
-    if (!list.length) return '<div class="empty" style="padding:24px">娌℃湁鍖归厤鐨勪紒涓氾紝鎹釜鍏抽敭璇嶈瘯璇?/div>';
+    if (!list.length) return '<div class="empty" style="padding:24px">没有匹配的企业，换个关键词试试</div>';
     return list.map(function (c) {
       return '<div class="co-pick ' + (c.id === S.companyId ? 'on' : '') + '" data-act="setCo" data-id="' + c.id + '">' +
         '<span class="av">' + esc(c.short.slice(0, 2)) + '</span>' +
-        '<div style="flex:1;min-width:0"><div class="nm">' + esc(c.name) + '</div><div class="sb">' + esc(c.city) + ' 路 涓爣 ' + c.awards.length + ' 椤?路 鑳滅巼 ' + pct(A.fingerprint(c.id).winRate) + '</div></div>' +
-        (c.id === S.companyId ? '<span class="tag tag-green">褰撳墠</span>' : '') + '</div>';
+        '<div style="flex:1;min-width:0"><div class="nm">' + esc(c.name) + '</div><div class="sb">' + esc(c.city) + ' · 中标 ' + c.awards.length + ' 项 · 胜率 ' + pct(A.fingerprint(c.id).winRate) + '</div></div>' +
+        (c.id === S.companyId ? '<span class="tag tag-green">当前</span>' : '') + '</div>';
     }).join('');
   }
 
   function openCompanyPicker() {
     openModal(
-      '<div class="modal-head"><h3>鍒囨崲婕旂ず韬唤</h3><button class="modal-close" data-act="close-modal">鉁?/button></div>' +
-      '<div class="modal-body" style="max-height:66vh"><div style="font-size:12.5px;color:#6E7E8E;margin-bottom:12px;line-height:1.8">鍒囨崲鍚庯紝鍏ㄧ珯鏍囪鐨勮儨鐜囩伅銆佽祫鏍艰嚜娴嬨€佺珵浜夊湀閮戒細浠ヨ浼佷笟瑙嗚閲嶆柊璁＄畻鈥斺€旇繖姝ｆ槸鏈钩鍙扳€滃満鏅祵鍏ュ紡鑳岃皟鈥濈殑鏍稿績銆?/div>' +
-      '<input class="input" id="coSearch" placeholder="鎼滅储浼佷笟锛氬悕绉?/ 绠€绉?/ 鍩庡競" autocomplete="off" style="margin-bottom:12px" />' +
+      '<div class="modal-head"><h3>切换演示身份</h3><button class="modal-close" data-act="close-modal">✕</button></div>' +
+      '<div class="modal-body" style="max-height:66vh"><div style="font-size:12.5px;color:#6E7E8E;margin-bottom:12px;line-height:1.8">切换后，全站标讯的胜率灯、资格自测、竞争圈都会以该企业视角重新计算——这正是本平台“场景嵌入式背调”的核心。</div>' +
+      '<input class="input" id="coSearch" placeholder="搜索企业：名称 / 简称 / 城市" autocomplete="off" style="margin-bottom:12px" />' +
       '<div id="coPickList">' + coPickListHTML('') + '</div></div>'
     );
   }
 
-  /* ---------------------------------------------------------- 鏍囪瀵煎叆 */
+  /* ---------------------------------------------------------- 标讯导入 */
   var IMP_COLS = [
-    { key: 'title', words: ['椤圭洰鍚嶇О', '鏍囪鏍囬', '鍏憡鏍囬', '鏍囬', '鍚嶇О'] },
-    { key: 'code', words: ['椤圭洰缂栧彿', '鎷涙爣缂栧彿', '鏍囨缂栧彿', '缂栧彿'] },
-    { key: 'buyer', words: ['閲囪喘浜?, '鎷涙爣浜?, '閲囪喘鍗曚綅', '鎷涙爣鍗曚綅', '寤鸿鍗曚綅', '閲囪喘鏂?] },
-    { key: 'budget', words: ['棰勭畻', '鎺у埗浠?, '闄愪环', '鎶曡祫棰?, '閲戦'] },
-    { key: 'publishDate', words: ['鍙戝竷', '鍏憡鏃堕棿'] },
-    { key: 'deadline', words: ['寮€鏍?, '鎴'] },
-    { key: 'region', words: ['鍦板尯', '鍖哄煙', '琛屾斂鍖?, '鍦扮偣'] },
-    { key: 'province', words: ['鐪佷唤', '鐪?] },
-    { key: 'city', words: ['鍩庡競', '甯?] },
-    { key: 'county', words: ['鍖哄幙', '鍘垮尯', '鍖?, '鍘?] },
-    { key: 'town', words: ['涔￠晣', '琛楅亾', '闀?, '涔?] },
-    { key: 'industry', words: ['琛屼笟', '绫诲埆'] },
-    { key: 'agent', words: ['浠ｇ悊'] },
-    { key: 'source', words: ['鏉ユ簮', '骞冲彴', '缃戠珯'] }
+    { key: 'title', words: ['项目名称', '标讯标题', '公告标题', '标题', '名称'] },
+    { key: 'code', words: ['项目编号', '招标编号', '标段编号', '编号'] },
+    { key: 'buyer', words: ['采购人', '招标人', '采购单位', '招标单位', '建设单位', '采购方'] },
+    { key: 'budget', words: ['预算', '控制价', '限价', '投资额', '金额'] },
+    { key: 'publishDate', words: ['发布', '公告时间'] },
+    { key: 'deadline', words: ['开标', '截止'] },
+    { key: 'region', words: ['地区', '区域', '行政区', '地点'] },
+    { key: 'province', words: ['省份', '省'] },
+    { key: 'city', words: ['城市', '市'] },
+    { key: 'county', words: ['区县', '县区', '区', '县'] },
+    { key: 'town', words: ['乡镇', '街道', '镇', '乡'] },
+    { key: 'industry', words: ['行业', '类别'] },
+    { key: 'agent', words: ['代理'] },
+    { key: 'source', words: ['来源', '平台', '网站'] }
   ];
 
-  var IMP_SAMPLE = '椤圭洰鍚嶇О,椤圭洰缂栧彿,閲囪喘浜?棰勭畻,寮€鏍囨椂闂?鐪?甯?鍖哄幙,涔￠晣,琛屼笟,鏉ユ簮\n' +
-    '妗愬簮鍘垮垎姘撮晣鍗敓闄㈠尰鐤楄澶囬噰璐」鐩?RT-2026-001,妗愬簮鍘垮垎姘撮晣鍗敓闄?860,2026-12-18,娴欐睙鐪?鏉窞甯?妗愬簮鍘?鍒嗘按闀?鍖荤枟鍣ㄦ,涓浗鏀垮簻閲囪喘缃慭n' +
-    '鏉窞甯備复瀹夊尯鏂兼綔闀囧啘鏉戠敓娲绘薄姘存不鐞嗗伐绋?RT-2026-002,鏉窞甯備复瀹夊尯鏂兼綔闀囦汉姘戞斂搴?2360,2026-12-25,娴欐睙鐪?鏉窞甯?涓村畨鍖?鏂兼綔闀?鐜繚姘村姟,鍏ㄥ浗鍏叡璧勬簮浜ゆ槗骞冲彴';
+  var IMP_SAMPLE = '项目名称,项目编号,采购人,预算,开标时间,省,市,区县,乡镇,行业,来源\n' +
+    '桐庐县分水镇卫生院医疗设备采购项目,RT-2026-001,桐庐县分水镇卫生院,860,2026-12-18,浙江省,杭州市,桐庐县,分水镇,医疗器械,中国政府采购网\n' +
+    '杭州市临安区於潜镇农村生活污水治理工程,RT-2026-002,杭州市临安区於潜镇人民政府,2360,2026-12-25,浙江省,杭州市,临安区,於潜镇,环保水务,全国公共资源交易平台';
 
   function parseTable(text) {
     text = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
@@ -1329,23 +1333,23 @@
 
   function openImport() {
     openModal(
-      '<div class="modal-head"><h3>瀵煎叆鐪熷疄鏍囪</h3><button class="modal-close" data-act="close-modal">鉁?/button></div>' +
+      '<div class="modal-head"><h3>导入真实标讯</h3><button class="modal-close" data-act="close-modal">✕</button></div>' +
       '<div class="modal-body">' +
       '<div style="font-size:12.5px;color:#4A5C6E;line-height:1.9;margin-bottom:12px">' +
-      '<b>鐢ㄦ硶</b>锛氭妸浠庢嫑鏍囧钩鍙板鍑虹殑琛ㄦ牸<b>鏁村潡澶嶅埗绮樿创</b>杩涙潵锛圗xcel 鐩存帴澶嶅埗鍗冲彲锛屾敮鎸佸埗琛ㄧ锛夛紝鎴栦笂浼?<code>.csv</code> / <code>.txt</code>銆? +
-      '绗竴琛屼繚鐣欒〃澶达紝鑷冲皯闇€瑕併€岄」鐩悕绉般€嶏紝寤鸿鍖呭惈锛氶」鐩紪鍙枫€侀噰璐汉銆侀绠楋紙涓囧厓锛夈€佸紑鏍囨椂闂淬€佺渷 / 甯?/ 鍖哄幙 / 涔￠晣銆佽涓氥€佹潵婧愬钩鍙般€? +
-      '缂哄皯鐨勫湴鍖轰細鑷姩鍦ㄨ鏀挎爲涓垱寤哄垎鏀紱閲嶅椤圭洰鎸夈€岄」鐩紪鍙?+ 鍚嶇О銆嶈嚜鍔ㄥ幓閲嶃€?/div>' +
+      '<b>用法</b>：把从招标平台导出的表格<b>整块复制粘贴</b>进来（Excel 直接复制即可，支持制表符），或上传 <code>.csv</code> / <code>.txt</code>。' +
+      '第一行保留表头，至少需要「项目名称」，建议包含：项目编号、采购人、预算（万元）、开标时间、省 / 市 / 区县 / 乡镇、行业、来源平台。' +
+      '缺少的地区会自动在行政树中创建分支；重复项目按「项目编号 + 名称」自动去重。</div>' +
       '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">' +
       '<input type="file" id="impFile" accept=".csv,.txt" style="font-size:12px;color:#4A5C6E">' +
-      '<button class="btn btn-ghost btn-sm" data-act="impSample">濉叆绀轰緥鏁版嵁</button>' +
-      '<span style="font-size:11.5px;color:#93A1AE">.xlsx 璇峰厛鍙﹀瓨涓?CSV锛屾垨鐩存帴鍦?Excel 閲岄€変腑鍖哄煙澶嶅埗</span>' +
+      '<button class="btn btn-ghost btn-sm" data-act="impSample">填入示例数据</button>' +
+      '<span style="font-size:11.5px;color:#93A1AE">.xlsx 请先另存为 CSV，或直接在 Excel 里选中区域复制</span>' +
       '</div>' +
-      '<textarea id="impText" class="input" style="height:230px;font-family:var(--mono);font-size:12px;padding:10px;line-height:1.7;resize:vertical" placeholder="椤圭洰鍚嶇О,椤圭洰缂栧彿,閲囪喘浜?棰勭畻,寮€鏍囨椂闂?鐪?甯?鍖哄幙,涔￠晣,琛屼笟,鏉ユ簮"></textarea>' +
+      '<textarea id="impText" class="input" style="height:230px;font-family:var(--mono);font-size:12px;padding:10px;line-height:1.7;resize:vertical" placeholder="项目名称,项目编号,采购人,预算,开标时间,省,市,区县,乡镇,行业,来源"></textarea>' +
       '<div id="impMsg" style="font-size:12px;margin-top:8px;color:#6E7E8E"></div>' +
       '</div>' +
-      '<div class="modal-foot"><span style="margin-right:auto;font-size:11.5px;color:#93A1AE">瀵煎叆鍚庣珛鍗冲苟鍏ユ绱€佽祫鏍煎鏌ヤ笌鑳滅巼鎺ㄦ紨</span>' +
-      '<button class="btn btn-ghost" data-act="close-modal">鍙栨秷</button>' +
-      '<button class="btn btn-green" data-act="doImport">寮€濮嬪鍏?/button></div>'
+      '<div class="modal-foot"><span style="margin-right:auto;font-size:11.5px;color:#93A1AE">导入后立即并入检索、资格审查与胜率推演</span>' +
+      '<button class="btn btn-ghost" data-act="close-modal">取消</button>' +
+      '<button class="btn btn-green" data-act="doImport">开始导入</button></div>'
     );
   }
 
@@ -1354,12 +1358,12 @@
     var text = ta ? ta.value : '';
     var table = parseTable(text);
     if (!table.length) {
-      $('#impMsg').textContent = '娌℃湁瑙ｆ瀽鍒颁换浣曟暟鎹紝璇峰厛绮樿创琛ㄦ牸鍐呭';
+      $('#impMsg').textContent = '没有解析到任何数据，请先粘贴表格内容';
       return;
     }
     var mapped = mapRows(table);
     if (!mapped.rows.length) {
-      $('#impMsg').textContent = '鏈瘑鍒埌銆岄」鐩悕绉般€嶅垪锛岃妫€鏌ヨ〃澶达紙绗竴琛岄渶瑕佸垪鍚嶏級';
+      $('#impMsg').textContent = '未识别到「项目名称」列，请检查表头（第一行需要列名）';
       return;
     }
     var res = DB.api.importProjects(mapped.rows);
@@ -1374,7 +1378,7 @@
     });
 
     closeModal();
-    toast('宸插鍏?' + res.added + ' 鏉? + (res.dup ? '锛屽幓閲嶈烦杩?' + res.dup + ' 鏉? : '') + (res.bad ? '锛? + res.bad + ' 鏉℃棤鏁? : ''), 'ok');
+    toast('已导入 ' + res.added + ' 条' + (res.dup ? '，去重跳过 ' + res.dup + ' 条' : '') + (res.bad ? '，' + res.bad + ' 条无效' : ''), 'ok');
     S.q = ''; S.excl = ''; S.regionId = null; S.limit = 60;
     if (parseHash().path === 'search') renderSearch();
     else location.hash = '#/search';
@@ -1386,25 +1390,25 @@
       var ta = $('#impText');
       if (ta) ta.value = String(reader.result || '');
       var msg = $('#impMsg');
-      if (msg) msg.textContent = '宸茶鍙栨枃浠讹細' + file.name + '锛岀偣鍑汇€屽紑濮嬪鍏ャ€?;
+      if (msg) msg.textContent = '已读取文件：' + file.name + '，点击「开始导入」';
     };
     reader.readAsText(file, 'utf-8');
   }
 
-  /* ---------------------------------------------------------- 璺敱 */
+  /* ---------------------------------------------------------- 路由 */
   function html(s) {
     var srcLine = '';
     if (pageSources && pageSources.length) {
       var total = pageSources.reduce(function (a, b) { return a + b.count; }, 0);
-      srcLine = '銆€|銆€鏁版嵁鏉ユ簮锛? + pageSources.length + ' 涓钩鍙?路 ' + n(total) + ' 鏉★級锛? +
-        pageSources.map(function (x) { return x.name + '(' + x.count + ')'; }).join('銆?);
+      srcLine = '　|　数据来源（' + pageSources.length + ' 个平台 · ' + n(total) + ' 条）：' +
+        pageSources.map(function (x) { return x.name + '(' + x.count + ')'; }).join('、');
     }
     $('#app').innerHTML = s +
-      '<div class="app-foot">鏍囧眬 路 婕旂ず鍘熷瀷銆€|銆€鏋勫缓 ' + BUILD + srcLine +
-      '銆€|銆€甯︺€岀湡瀹炴姄鍙栥€嶆爣绛剧殑鏍囪鏉ヨ嚜涓浗鏀垮簻閲囪喘缃戜笌婀栧寳鐪佸叕鍏辫祫婧愪氦鏄撳钩鍙板叕寮€椤甸潰锛? + (realCount || 0) + ' 鏉? + (realLatest ? '锛屾渶鏂?' + realLatest : '') + '锛夛紝鍏朵綑涓哄悎鎴愭牱渚嬫暟鎹€?/div>';
+      '<div class="app-foot">标局 · 演示原型　|　构建 ' + BUILD + srcLine +
+      '　|　带「真实抓取」标签的标讯来自中国政府采购网与湖北省公共资源交易平台公开页面（' + (realCount || 0) + ' 条' + (realLatest ? '，最新 ' + realLatest : '') + '），其余为合成样例数据。</div>';
   }
 
-  /* 褰撳墠椤甸潰灞曠ず鐨勬暟鎹墍娑夊強鐨勬潵婧愶紝鐢ㄤ簬椤佃剼姹囨€?*/
+  /* 当前页面展示的数据所涉及的来源，用于页脚汇总 */
   var pageSources = [];
   function setPageSources(projects) {
     var map = {};
@@ -1423,12 +1427,12 @@
   }
 
 
-  /* ---------------------------------------------------------- 鏉℃瀹℃煡锛堥樁娈?2锛?*/
+  /* ---------------------------------------------------------- 条款审查（阶段 2） */
   function renderClauses() {
     var D = window.CLAUSE_DATA;
-    if (!D) { html('<div class="empty">鏉℃瀹℃煡鏁版嵁鏈姞杞?/div>'); return; }
+    if (!D) { html('<div class="empty">条款审查数据未加载</div>'); return; }
     var m = D.meta;
-    var order = ['璧勮川', '涓氱哗', '璐㈠姟', '浜哄憳', '鑱斿悎浣?, '鍚﹀喅椤?];
+    var order = ['资质', '业绩', '财务', '人员', '联合体', '否决项'];
     var maxT = Math.max.apply(null, order.map(function (t) { return D.byType[t] || 0; }));
     var evalRows = (D.eval || []).map(function (e) {
       return '<tr><td>' + e.scheme + '</td><td class="num">' + e.type_accuracy + '</td><td class="num">' + e.macro_f1 + '</td><td class="num">' + e.veto_recall + '</td><td class="num">' + e.evidence_substring_rate + '</td><td class="num">' + e.no_evidence_rate + '</td><td class="num">' + e.rule_valid_rate + '</td></tr>';
@@ -1438,101 +1442,101 @@
       return '<tr><td>' + k + '</td><td class="num">' + (x.scenario_evals || '-') + '</td><td class="num">' + (x.agree == null ? '-' : x.agree) + '</td><td class="num">' + (x.fp_pass_rate == null ? '-' : x.fp_pass_rate) + '</td><td class="num">' + (x.fn_rate == null ? '-' : x.fn_rate) + '</td></tr>';
     }).join('') : '';
     var samples = (D.samples || []).map(function (s, i) {
-      return '<div class="card" style="margin-top:12px"><div class="card-head"><h3>' + esc((s.doc || '').slice(0, 44) || ('鏉℃ ' + s.clause_id)) + '</h3>' +
-        '<span class="hint">绗?' + s.page + ' 椤?路 ' + esc(s.type) + ' 路 缃俊 ' + s.confidence + '</span></div>' +
+      return '<div class="card" style="margin-top:12px"><div class="card-head"><h3>' + esc((s.doc || '').slice(0, 44) || ('条款 ' + s.clause_id)) + '</h3>' +
+        '<span class="hint">第 ' + s.page + ' 页 · ' + esc(s.type) + ' · 置信 ' + s.confidence + '</span></div>' +
         '<div class="card-pad"><div style="font-size:12.5px;line-height:1.8;color:#28394A">' + esc(s.quote) + '</div>' +
         '<pre style="margin-top:8px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11.5px;overflow:auto">' + esc(JSON.stringify(s.rule)) + '</pre>' +
-        '<div style="font-size:11px;color:#93A1AE">璇佹嵁锛氱 ' + s.page + ' 椤?路 ' + esc(s.clause_id) + '</div></div></div>';
+        '<div style="font-size:11px;color:#93A1AE">证据：第 ' + s.page + ' 页 · ' + esc(s.clause_id) + '</div></div></div>';
     }).join('');
 
     html(
-      '<div class="page-head"><div><h1 class="page-title">鏉℃瀹℃煡<span class="accent"> 路 </span>鎷涙爣鏂囦欢 鈫?鍙墽琛岃鍒?/h1>' +
-      '<p class="page-desc">闃舵 2 路 涓浗鏀垮簻閲囪喘缃戝叕寮€闄勪欢 ' + m.files + ' 涓?鈫?瑙ｆ瀽 ' + m.parsed + ' 浠芥枃妗ｃ€? + m.pages + ' 椤点€? + n(m.chars) + ' 瀛?路 瑙勫垯鐗堥鏍囨敞锛屾湭缁忎汉宸ュ弻杞爣娉?/p></div>' +
-      '<div class="page-head-right"><span class="tag tag-ink">闃舵 2 路 璇佹嵁閾?/span></div></div>' +
+      '<div class="page-head"><div><h1 class="page-title">条款审查<span class="accent"> · </span>招标文件 → 可执行规则</h1>' +
+      '<p class="page-desc">阶段 2 · 中国政府采购网公开附件 ' + m.files + ' 个 → 解析 ' + m.parsed + ' 份文档、' + m.pages + ' 页、' + n(m.chars) + ' 字 · 规则版预标注，未经人工双轮标注</p></div>' +
+      '<div class="page-head-right"><span class="tag tag-ink">阶段 2 · 证据链</span></div></div>' +
 
       '<div class="grid g-4">' +
-      kpi('k-blue', '瑙ｆ瀽鏂囨。', m.parsed + '<small>浠?/small>', m.files + ' 涓檮浠?路 ' + m.pages + ' 椤?) +
-      kpi('k-amber', '鍊欓€夋潯娆?, n(m.clauses) + '<small>鏉?/small>', '鍏被锛氳祫璐?涓氱哗/璐㈠姟/浜哄憳/鑱斿悎浣?鍚﹀喅椤?) +
-      kpi('k-green', '鎶藉彇瑙勫垯', m.rules + '<small>鏉?/small>', '甯﹂〉鐮?鍘熸枃鐗囨璇佹嵁') +
-      kpi('k-red', 'AI 澶嶆牳閲戞爣', m.gold + '<small>鏉?/small>', 'deepseek 棰勬爣娉?+ 瑙勫垯鏍￠獙澶嶆牳') +
+      kpi('k-blue', '解析文档', m.parsed + '<small>份</small>', m.files + ' 个附件 · ' + m.pages + ' 页') +
+      kpi('k-amber', '候选条款', n(m.clauses) + '<small>条</small>', '六类：资质/业绩/财务/人员/联合体/否决项') +
+      kpi('k-green', '抽取规则', m.rules + '<small>条</small>', '带页码+原文片段证据') +
+      kpi('k-red', 'AI 复核金标', m.gold + '<small>条</small>', 'deepseek 预标注 + 规则校验复核') +
       '</div>' +
 
       '<div class="grid g-2" style="margin-top:16px">' +
-      '<div class="card"><div class="card-head"><h3>鏉℃绫诲瀷鍒嗗竷</h3><span class="hint">瑙勫垯鐗堝垏鍒?路 ' + n(m.clauses) + ' 鏉?/span></div><div class="card-pad">' +
+      '<div class="card"><div class="card-head"><h3>条款类型分布</h3><span class="hint">规则版切分 · ' + n(m.clauses) + ' 条</span></div><div class="card-pad">' +
       order.map(function (t) {
         var v = D.byType[t] || 0;
         return '<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:52px;font-size:12px">' + t + '</span>' +
           '<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:' + (v / maxT * 100) + '%;background:#2A527A"></div></div><span class="num" style="width:48px;text-align:right;font-size:12px">' + v + '</span></div>';
       }).join('') + '</div></div>' +
 
-      '<div class="card"><div class="card-head"><h3>涓夋柟妗堝鐓э紙qwen-plus锛?/h3><span class="hint">閲戞爣 223 鏉?路 AI 棰勬爣娉?瑙勫垯澶嶆牳锛堥潪浜哄伐锛?/span></div><div class="card-pad">' +
-      '<table class="table"><thead><tr><th>鏂规</th><th class="num">绫诲瀷鍑嗙‘鐜?/th><th class="num">瀹?F1</th><th class="num">鍚﹀喅鍙洖</th><th class="num">璇佹嵁瀛愪覆鐜?/th><th class="num">鏃犺瘉鎹巼</th><th class="num">瑙勫垯鍚堟硶鐜?/th></tr></thead><tbody>' + evalRows + '</tbody></table>' +
-      '<div style="font-size:11.5px;color:#93A1AE;margin-top:8px;line-height:1.8">A 绾?LLM 路 B 妫€绱㈠寮?RAG) 路 C RAG+瑙勫垯鏍￠獙銆傚噯纭巼涓庡畯 F1 瀵?AI 澶嶆牳閲戞爣锛涗笁鏂规绫诲瀷鍑嗙‘鐜囧樊寮備笉鏄捐憲锛圡cNemar p=1.0锛夈€?/div></div></div>' +
+      '<div class="card"><div class="card-head"><h3>三方案对照（qwen-plus）</h3><span class="hint">金标 223 条 · AI 预标注+规则复核（非人工）</span></div><div class="card-pad">' +
+      '<table class="table"><thead><tr><th>方案</th><th class="num">类型准确率</th><th class="num">宏 F1</th><th class="num">否决召回</th><th class="num">证据子串率</th><th class="num">无证据率</th><th class="num">规则合法率</th></tr></thead><tbody>' + evalRows + '</tbody></table>' +
+      '<div style="font-size:11.5px;color:#93A1AE;margin-top:8px;line-height:1.8">A 纯 LLM · B 检索增强(RAG) · C RAG+规则校验。准确率与宏 F1 对 AI 复核金标；三方案类型准确率差异不显著（McNemar p=1.0）。</div></div></div>' +
       '</div>' +
 
-      '<div class="card" style="margin-top:16px"><div class="card-head"><h3>璧勬牸鍦烘櫙妯℃嫙 路 璇垽涓洪€氳繃鐜囷紙杩戜技锛?/h3><span class="hint">46 鏉￠噾鏍囪鍒?路 鍚堟垚璧勬牸涓婁笅鏂?/span></div><div class="card-pad">' +
-      '<table class="table"><thead><tr><th>鏂规</th><th class="num">鍦烘櫙鏁?/th><th class="num">涓€鑷寸巼</th><th class="num">璇垽涓洪€氳繃鐜?/th><th class="num">璇垽涓轰笉閫氳繃鐜?/th></tr></thead><tbody>' + scRows + '</tbody></table>' +
-      '<div style="font-size:11.5px;color:#93A1AE;margin-top:8px;line-height:1.8">璇垽涓洪€氳繃鐜囷細閲戞爣鍒?涓嶆弧瓒?鐨勫満鏅腑锛屾柟妗堝嵈鍒?閫氳繃"鐨勬瘮渚嬨€傚満鏅敱 gold DSL 瑙勫垯鐢熸垚锛岄潪鐪熷疄浼佷笟璧勮川妗ｆ銆?/div></div></div>' +
+      '<div class="card" style="margin-top:16px"><div class="card-head"><h3>资格场景模拟 · 误判为通过率（近似）</h3><span class="hint">46 条金标规则 · 合成资格上下文</span></div><div class="card-pad">' +
+      '<table class="table"><thead><tr><th>方案</th><th class="num">场景数</th><th class="num">一致率</th><th class="num">误判为通过率</th><th class="num">误判为不通过率</th></tr></thead><tbody>' + scRows + '</tbody></table>' +
+      '<div style="font-size:11.5px;color:#93A1AE;margin-top:8px;line-height:1.8">误判为通过率：金标判"不满足"的场景中，方案却判"通过"的比例。场景由 gold DSL 规则生成，非真实企业资质档案。</div></div></div>' +
 
-      '<div class="section" style="margin-top:18px"><div class="section-head"><h2>瑙勫垯涓庤瘉鎹ず渚?/h2><span class="hint" style="font-size:12px;color:#93A1AE">鎽樿嚜 data/clauses/rules_v1.json 路 鍏?' + m.rules + ' 鏉?/span></div>' +
+      '<div class="section" style="margin-top:18px"><div class="section-head"><h2>规则与证据示例</h2><span class="hint" style="font-size:12px;color:#93A1AE">摘自 data/clauses/rules_v1.json · 共 ' + m.rules + ' 条</span></div>' +
       samples +
       '</div>' +
-      '<div class="app-foot" style="margin-top:20px">璇存槑锛氭湰椤垫暟鎹潵鑷樁娈?2 鐨勮鍒欑増鎶藉彇锛坧dfplumber 瑙ｆ瀽 鈫?鍏抽敭璇嶅垏鍒?鈫?DSL 瑙勫垯锛夛紝涓嶆槸浜哄伐閲戞爣缁撹锛?AI 澶嶆牳閲戞爣" 涓?deepseek 棰勬爣娉ㄥ姞瑙勫垯鏍￠獙鐨勭粨鏋溿€?/div>'
+      '<div class="app-foot" style="margin-top:20px">说明：本页数据来自阶段 2 的规则版抽取（pdfplumber 解析 → 关键词切分 → DSL 规则），不是人工金标结论；"AI 复核金标" 为 deepseek 预标注加规则校验的结果。</div>'
     );
   }
 
 
-  /* ---------------------------------------------------------- 涓爣缁撴灉锛堥樁娈?3 鏁版嵁锛?*/
+  /* ---------------------------------------------------------- 中标结果（阶段 3 数据） */
   function renderAwards() {
     var D = window.AWARD_DATA;
-    if (!D) { html('<div class="empty">涓爣缁撴灉鏁版嵁鏈姞杞?/div>'); return; }
+    if (!D) { html('<div class="empty">中标结果数据未加载</div>'); return; }
     var m = D.meta, rs = D.results || [];
     var list = rs.map(function (r) {
       var bs = r.bidders || [];
       var rows = bs.map(function (b) {
-        return '<tr><td>' + (b.rank == null ? '鈥? : b.rank) + '</td><td>' + esc(b.name) + '</td><td class="num">' + esc(b.price || '鈥?) + '</td><td class="num">' + esc(b.score || '鈥?) + '</td></tr>';
+        return '<tr><td>' + (b.rank == null ? '—' : b.rank) + '</td><td>' + esc(b.name) + '</td><td class="num">' + esc(b.price || '—') + '</td><td class="num">' + esc(b.score || '—') + '</td></tr>';
       }).join('');
       return '<div class="card" style="margin-top:12px"><div class="card-head"><h3>' + esc(r.title) + '</h3>' +
-        '<span class="hint">' + esc(r.publishTime || '') + ' 路 ' + esc(r.provinceText || '') + ' 路 ' + esc(r.industryTypeText || '') + '</span></div>' +
+        '<span class="hint">' + esc(r.publishTime || '') + ' · ' + esc(r.provinceText || '') + ' · ' + esc(r.industryTypeText || '') + '</span></div>' +
         '<div class="card-pad">' + (bs.length ?
-          '<table class="table"><thead><tr><th style="width:48px">鎺掑悕</th><th>涓爣鍊欓€変汉 / 鎶曟爣浜?/th><th class="num">鎶曟爣鎶ヤ环</th><th class="num">寰楀垎</th></tr></thead><tbody>' + rows + '</tbody></table>'
-          : '<div style="font-size:12.5px;color:#93A1AE">璇ユ潯鍏ず鏈娊鍑哄€欓€変汉鍚嶅崟</div>') +
+          '<table class="table"><thead><tr><th style="width:48px">排名</th><th>中标候选人 / 投标人</th><th class="num">投标报价</th><th class="num">得分</th></tr></thead><tbody>' + rows + '</tbody></table>'
+          : '<div style="font-size:12.5px;color:#93A1AE">该条公示未抽出候选人名单</div>') +
         '<div style="margin-top:10px;font-size:11.5px;color:#93A1AE;line-height:1.9">' +
-        (r.sourceUrl ? '鍘熷鍏憡锛?a class="check-src" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">' + esc(r.platform || '鍘熸枃閾炬帴') + '</a>' : '') +
-        (r.platformUrl ? '銆€路銆€骞冲彴鍏ず椤碉細<a class="check-src" href="' + esc(r.platformUrl) + '" target="_blank" rel="noopener">ggzy.gov.cn</a>' : '') +
-        (r.buyer ? '銆€路銆€鎷涙爣浜猴細' + esc(r.buyer) : '') + (r.code ? '銆€路銆€椤圭洰缂栧彿锛? + esc(r.code) : '') +
+        (r.sourceUrl ? '原始公告：<a class="check-src" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">' + esc(r.platform || '原文链接') + '</a>' : '') +
+        (r.platformUrl ? '　·　平台公示页：<a class="check-src" href="' + esc(r.platformUrl) + '" target="_blank" rel="noopener">ggzy.gov.cn</a>' : '') +
+        (r.buyer ? '　·　招标人：' + esc(r.buyer) : '') + (r.code ? '　·　项目编号：' + esc(r.code) : '') +
         '</div></div></div>';
     }).join('');
     html(
-      '<div class="page-head"><div><h1 class="page-title">涓爣缁撴灉<span class="accent"> 路 </span>涓爣鍊欓€変汉鍏ず</h1>' +
-      '<p class="page-desc">闃舵 3 鏁版嵁鍥炴祦 路 鍏ㄥ浗鍏叡璧勬簮浜ゆ槗骞冲彴銆屼腑鏍囧€欓€変汉鍏ず銆? + rs.length + ' 鏉?鈫?鏃╂湡 qwen-plus 鎶藉彇 + 2026-12-22 瑙勫垯瑙ｆ瀽 路 鏈粡浜哄伐澶嶆牳</p></div>' +
-      '<div class="page-head-right"><span class="tag tag-ink">鐪熷疄鍏紑鏁版嵁</span></div></div>' +
+      '<div class="page-head"><div><h1 class="page-title">中标结果<span class="accent"> · </span>中标候选人公示</h1>' +
+      '<p class="page-desc">阶段 3 数据回流 · 全国公共资源交易平台「中标候选人公示」' + rs.length + ' 条 → 早期 qwen-plus 抽取 + 2026-12-22 规则解析 · 未经人工复核</p></div>' +
+      '<div class="page-head-right"><span class="tag tag-ink">真实公开数据</span></div></div>' +
       '<div class="grid g-4">' +
-      kpi('k-blue', '涓爣鍊欓€変汉鍏ず', rs.length + '<small>鏉?/small>', '鏉ヨ嚜鍏ㄥ浗鍏叡璧勬簮浜ゆ槗骞冲彴') +
-      kpi('k-amber', '鎶藉嚭鍊欓€変汉鍚嶅崟', (m.with_bidders || 0) + '<small>鏉?/small>', '姣忔潯鐨勫€欓€変汉 / 鎶曟爣浜?) +
-      kpi('k-green', '鎶曟爣浜鸿褰?, (m.total_bidders || 0) + '<small>鏉?/small>', '鍚姤浠?/ 寰楀垎 / 鎺掑悕') +
-      kpi('k-red', '涓嶅悓鎶曟爣浜?, (m.unique_names || 0) + '<small>瀹?/small>', '鎸夊悕绉板幓閲嶏紙鏈仛瀹炰綋瀵归綈锛?) +
+      kpi('k-blue', '中标候选人公示', rs.length + '<small>条</small>', '来自全国公共资源交易平台') +
+      kpi('k-amber', '抽出候选人名单', (m.with_bidders || 0) + '<small>条</small>', '每条的候选人 / 投标人') +
+      kpi('k-green', '投标人记录', (m.total_bidders || 0) + '<small>条</small>', '含报价 / 得分 / 排名') +
+      kpi('k-red', '不同投标人', (m.unique_names || 0) + '<small>家</small>', '按名称去重（未做实体对齐）') +
       '</div>' +
       '<div class="card" style="margin-top:16px"><div class="card-pad" style="font-size:12.5px;color:#4A5C6E;line-height:1.9">' +
-      '杩欐槸鐩墠骞冲彴閲?b>鍞竴鐨勭湡瀹炪€屾姇鏍囦汉鍚嶅崟 + 涓爣缁撴灉銆嶆暟鎹?/b>锛氭瘡鏉″叕绀哄寘鍚叏閮ㄥ€欓€変汉鐨勫悕瀛椼€佹姤浠枫€佺患鍚堝緱鍒嗕笌鎺掑悕銆? +
-      '鏁版嵁缁忓ぇ妯″瀷浠庣綉椤靛揩鐓т腑鎶藉彇锛屽皻鏈汉宸ュ鏍革紱鐢ㄤ簬璁粌鍓嶉』鎶芥牱纭銆? +
+      '这是目前平台里<b>唯一的真实「投标人名单 + 中标结果」数据</b>：每条公示包含全部候选人的名字、报价、综合得分与排名。' +
+      '数据经大模型从网页快照中抽取，尚未人工复核；用于训练前须抽样确认。' +
       '</div></div>' +
-      '<div class="section" style="margin-top:14px"><div class="section-head"><h2>鍊欓€変汉鍚嶅崟</h2><span class="hint" style="font-size:12px;color:#93A1AE">鎸夊叕鍛婂彂甯冩椂闂村€掑簭 路 鍏?' + rs.length + ' 鏉?/span></div>' +
+      '<div class="section" style="margin-top:14px"><div class="section-head"><h2>候选人名单</h2><span class="hint" style="font-size:12px;color:#93A1AE">按公告发布时间倒序 · 共 ' + rs.length + ' 条</span></div>' +
       list + '</div>' +
-      '<div class="app-foot" style="margin-top:20px">鏁版嵁鏉ユ簮锛氬叏鍥藉叕鍏辫祫婧愪氦鏄撳钩鍙帮紙ggzy.gov.cn锛変腑鏍囧€欓€変汉鍏ず椤甸潰蹇収锛涙娊鍙栨ā鍨?qwen-plus锛涢樁娈?3 鏁版嵁鍥炴祦 v1銆?/div>'
+      '<div class="app-foot" style="margin-top:20px">数据来源：全国公共资源交易平台（ggzy.gov.cn）中标候选人公示页面快照；抽取模型 qwen-plus；阶段 3 数据回流 v1。</div>'
     );
   }
 
 
 
-  /* ---------------------------------------------------------- 棣栭〉锛氱矑瀛愭枃瀛楋紙canvas锛?*/
+  /* ---------------------------------------------------------- 首页：粒子文字（canvas） */
   var hpRAF = 0;
   function initHomeParticles() {
     var canvas = document.getElementById('homeParticles');
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
     var host = canvas.parentNode;
-    var SLOGANS = ['鍏ュ眬涔嬪墠锛屽厛鐪嬫爣灞€', '鎶曟爣涓嶉潬鐚滐紝鍏堢湅鏍囧眬', '鍏堢湅灞€锛屽啀鍑烘爣', '鐪嬫噦杩欏眬锛屽啀鎶曚笉杩?];
+    var SLOGANS = ['入局之前，先看标局', '投标不靠猜，先看标局', '先看局，再出标', '看懂这局，再投不迟'];
     var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
     var particles = [], stars = [], idx = 0, lastSwitch = 0, mouse = { x: -9999, y: -9999 };
     var off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
@@ -1587,10 +1591,11 @@
         var p = particles[j]; if (!p.active) continue;
         var el = Math.max(0, ts - p.t0);
         var bx, by;
-        if (el < p.t1) {                                       // 绗竴闃舵锛氬厛鍚戝鍙戞暎
+        if (el < p.t1) {                                       // 第一阶段：先向外发散
           var q = el / p.t1, eo = 1 - Math.pow(1 - q, 2);
           bx = p.fx + (p.sx - p.fx) * eo; by = p.fy + (p.sy - p.fy) * eo;
-        } else {                                               // 绗簩闃舵锛氬啀鎱㈡參鏀舵嫝鎴愪笅涓€鍙?          var q2 = Math.min(1, (el - p.t1) / (p.dur - p.t1)), ee = q2 * q2 * (3 - 2 * q2);
+        } else {                                               // 第二阶段：再慢慢收拢成下一句
+          var q2 = Math.min(1, (el - p.t1) / (p.dur - p.t1)), ee = q2 * q2 * (3 - 2 * q2);
           bx = p.sx + (p.tx - p.sx) * ee; by = p.sy + (p.ty - p.sy) * ee;
         }
         var mx = bx - mouse.x, my = by - mouse.y, md = Math.sqrt(mx * mx + my * my);
@@ -1608,7 +1613,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------------------------------------------------------- 棣栭〉 */
+  /* ---------------------------------------------------------- 首页 */
   function renderHome() {
     var st = A.stats();
     var realN = (window.REAL_TENDERS || []).length;
@@ -1616,12 +1621,12 @@
       '<div class="hp">' +
       '<canvas id="homeParticles" class="hp-canvas" aria-hidden="true"></canvas>' +
       '<div class="hp-content">' +
-      '<div class="hp-kicker">鏍囧眬 路 鏅鸿兘鎷涙姇鏍囧喅绛栦笌绔炰簤鎯呮姤鎺ㄦ紨骞冲彴</div>' +
+      '<div class="hp-kicker">标局 · 智能招投标决策与竞争情报推演平台</div>' +
       '<div class="hp-spacer"></div>' +
-      '<div class="hp-sub">鍥涚骇鍖哄垝绌块€忔绱?路 178 涓钩鍙版潵婧愮櫥璁?路 鍙В閲婅儨鐜囨帹婕?路 鏉℃璇佹嵁閾?/div>' +
-      '<div class="hp-search"><input id="homeSearch" class="hp-input" autocomplete="off" placeholder="杈撳叆椤圭洰鍚嶇О銆侀噰璐汉銆佽涓氭垨鍏抽敭璇嶏紝渚嬪锛氶鍫傘€佷俊鎭寲銆侀亾璺? /><button class="hp-btn" data-act="homeSearch">鎼滅储</button></div>' +
-      '<div class="hp-links"><a href="#/board">鎯呮姤鐪嬫澘</a><a href="#/search">鏍囪妫€绱?/a><a href="#/company">绔炰簤鐢诲儚</a><a href="#/clauses">鏉℃瀹℃煡</a><a href="#/awards">涓爣缁撴灉</a></div>' +
-      '<div class="hp-stats">鍦ㄥ簱鏍囪 ' + n(st.total) + ' 鏉°€€路銆€鐪熷疄鎶撳彇 ' + n(realN) + ' 鏉°€€路銆€骞冲彴鏉ユ簮 ' + st.sources + ' 涓€€路銆€鍖哄垝鑺傜偣 ' + n(st.regions) + ' 涓?/div>' +
+      '<div class="hp-sub">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</div>' +
+      '<div class="hp-search"><input id="homeSearch" class="hp-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词，例如：食堂、信息化、道路" /><button class="hp-btn" data-act="homeSearch">搜索</button></div>' +
+      '<div class="hp-links"><a href="#/board">情报看板</a><a href="#/search">标讯检索</a><a href="#/company">竞争画像</a><a href="#/clauses">条款审查</a><a href="#/awards">中标结果</a></div>' +
+      '<div class="hp-stats">在库标讯 ' + n(st.total) + ' 条　·　真实抓取 ' + n(realN) + ' 条　·　平台来源 ' + st.sources + ' 个　·　区划节点 ' + n(st.regions) + ' 个</div>' +
       '</div></div>'
     );
     initHomeParticles();
@@ -1676,7 +1681,8 @@
     if (!b) return;
     var on = navStack.length > 0;
     b.disabled = !on;
-    b.style.visibility = on ? 'visible' : 'hidden';   // 棣栭〉锛堟棤涓婁竴椤碉級瀹屽叏涓嶆樉绀?  }
+    b.style.visibility = on ? 'visible' : 'hidden';   // 首页（无上一页）完全不显示
+  }
 
   function goBack() {
     if (!navStack.length) return;
@@ -1699,7 +1705,7 @@
     $('#identityBtn').innerHTML = '<span class="dot"></span>' + esc(c.short);
   }
 
-  /* ---------------------------------------------------------- 浜嬩欢 */
+  /* ---------------------------------------------------------- 事件 */
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
     if (!el) return;
@@ -1724,11 +1730,14 @@
     if (act === 'region') {
       if (rid === 'R0') {
         S.regionId = null;
-        S.openRegions = { R0: true };            // 鍥炲埌鍙樉绀虹渷/鐩磋緰甯?      } else if (S.regionId === rid) {
-        // 鍐嶇偣涓€娆★細鍙栨秷璇ュ尯鍩熺瓫閫夛紝骞舵敹璧峰畠鐨勪笅绾?        S.regionId = null;
+        S.openRegions = { R0: true };            // 回到只显示省/直辖市
+      } else if (S.regionId === rid) {
+        // 再点一次：取消该区域筛选，并收起它的下级
+        S.regionId = null;
         S.openRegions[rid] = false;
       } else {
-        // 棣栨鐐瑰嚮锛氶€変腑璇ュ尯鍩熷苟灞曞紑涓嬬骇锛堢渷 -> 甯?-> 鍘?-> 涔￠晣锛?        S.regionId = rid;
+        // 首次点击：选中该区域并展开下级（省 -> 市 -> 县 -> 乡镇）
+        S.regionId = rid;
         S.openRegions[rid] = true;
       }
       $('#tree').innerHTML = treeHTML('R0', 0);
@@ -1787,7 +1796,7 @@
     if (act === 'watch') {
       if (!id) return;
       S.watched[id] = !S.watched[id];
-      toast(S.watched[id] ? '宸插姞鍏ュ叧娉紝寮€鏍囧墠 48 灏忔椂鎺ㄩ€佹彁閱? : '宸插彇娑堝叧娉?, S.watched[id] ? 'ok' : '');
+      toast(S.watched[id] ? '已加入关注，开标前 48 小时推送提醒' : '已取消关注', S.watched[id] ? 'ok' : '');
       var rp = parseHash();
       if (rp.path === 'project') renderProject(rp.arg);
       else rerenderResults();
@@ -1814,7 +1823,7 @@
       var rp2 = parseHash();
       if (rp2.path === 'company') { closeModal(); location.hash = '#/company/' + id; }
       else { closeModal(); route(); }
-      toast('宸插垏鎹负 ' + DB.companyById[id].short + ' 瑙嗚', 'ok');
+      toast('已切换为 ' + DB.companyById[id].short + ' 视角', 'ok');
       return;
     }
   });
@@ -1836,10 +1845,10 @@
     }
   });
 
-  /* ---------------------------------------------------------- 鍚姩 */
+  /* ---------------------------------------------------------- 启动 */
   window.addEventListener('hashchange', route);
 
-  /* 棰勭儹锛氬悗鍙板垎鎵硅绠楄繎 14 澶╂爣璁殑鎺ㄦ紨璇勫垎锛屼繚璇併€屾帹鑽愩€嶆帓搴忕寮€ */
+  /* 预热：后台分批计算近 14 天标讯的推演评分，保证「推荐」排序秒开 */
   (function warmRecommend() {
     var list = DB.projects.slice().sort(function (x, y) { return x.publishDate < y.publishDate ? 1 : -1; });
     var i = 0;
@@ -1861,7 +1870,8 @@
         var d = t.publishDate || (t.deadline || '').slice(0, 10);
         if (d && d > realLatest) realLatest = d;
       });
-      // 鏁版嵁鏃ユ湡璺熼殢鏈€鏂扮湡瀹炴爣璁細鍚屾鍩哄噯鏃ュ苟閲嶇畻姣忔潯鏍囪鐨勮窛寮€鏍囧ぉ鏁?      if (realLatest && realLatest > DB.today) {
+      // 数据日期跟随最新真实标讯：同步基准日并重算每条标讯的距开标天数
+      if (realLatest && realLatest > DB.today) {
         DB.today = realLatest;
         DB.projects.forEach(function (p) {
           if (p.deadline) p.daysLeft = daysBetween(DB.today, p.deadline);
@@ -1869,13 +1879,13 @@
       }
       buildRegionCount();
     } catch (e) {
-      console.warn('鐪熷疄鏁版嵁瑁呰浇澶辫触', e);
+      console.warn('真实数据装载失败', e);
     }
   })();
 
   function clock() {
     var d = new Date(DB.today + 'T09:00:00');
-    var wd = ['鍛ㄦ棩', '鍛ㄤ竴', '鍛ㄤ簩', '鍛ㄤ笁', '鍛ㄥ洓', '鍛ㄤ簲', '鍛ㄥ叚'][d.getDay()];
+    var wd = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()];
     $('#clock').textContent = DB.today + ' ' + wd;
   }
 
@@ -1884,4 +1894,3 @@
   if (!location.hash) { location.hash = '#/home'; }
   route();
 })();
-
