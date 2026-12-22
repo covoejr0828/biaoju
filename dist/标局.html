@@ -645,6 +645,24 @@ mark{background:#FBEBC4;color:inherit;padding:0 1px;border-radius:2px}
 .home-hero>*:not(.home-particles){position:relative;z-index:1}
 .home-particles{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
+
+/* 首页：粒子文字（深色） */
+.hp{position:relative;min-height:calc(100vh - 56px);background:radial-gradient(1200px 620px at 50% 22%,#12222f 0%,#0a121b 46%,#05090e 100%);overflow:hidden;display:flex;justify-content:center}
+.hp-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hp-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:1100px;padding:16px 20px 30px;box-sizing:border-box;text-align:center}
+.hp-kicker{font-size:12px;letter-spacing:.26em;color:#8fa0af}
+.hp-spacer{flex:1;min-height:40px}
+.hp-sub{color:#c8d2db;font-size:13.5px;letter-spacing:.08em;margin:0 0 18px}
+.hp-search{display:flex;gap:8px;width:min(760px,92%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:6px}
+.hp-input{flex:1;border:0;background:transparent;color:#f2f5f7;padding:12px 14px;font-size:14px;outline:none;min-width:0}
+.hp-input::placeholder{color:#8b98a5}
+.hp-btn{border:0;border-radius:9px;padding:0 22px;font-size:13.5px;font-weight:700;cursor:pointer;background:linear-gradient(160deg,#D8B25C,#B98F32);color:#1B1206}
+.hp-btn:hover{filter:brightness(1.06)}
+.hp-links{display:flex;gap:20px;margin-top:18px;font-size:12.5px;flex-wrap:wrap;justify-content:center}
+.hp-links a{color:#e3c98b;text-decoration:none}
+.hp-links a:hover{text-decoration:underline}
+.hp-stats{margin-top:14px;font-size:11.5px;color:#7d8b99}
+
 </style>
 </head>
 <body>
@@ -5903,101 +5921,95 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
 
 
 
-  /* ---------------------------------------------------------- 首页粒子背景（canvas 粒子连线） */
-  var homeParticleRAF = 0;
+  /* ---------------------------------------------------------- 首页：粒子文字（canvas） */
+  var hpRAF = 0;
   function initHomeParticles() {
     var canvas = document.getElementById('homeParticles');
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
     var host = canvas.parentNode;
+    var SLOGANS = ['入局之前，先看标局', '投标不靠猜，先看标局', '先看局，再出标', '看懂这局，再投不迟'];
     var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-    var ps = [], mouse = { x: -9999, y: -9999 };
-    function seed() {
-      W = host.clientWidth || 1; H = host.clientHeight || 1;
+    var particles = [], stars = [], idx = 0, lastSwitch = 0, mouse = { x: -9999, y: -9999 };
+    var off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
+    function samplePoints(text) {
+      off.width = W; off.height = H;
+      octx.clearRect(0, 0, W, H);
+      octx.fillStyle = '#fff'; octx.textAlign = 'center'; octx.textBaseline = 'middle';
+      function font(s) { return '900 ' + s + 'px "Noto Serif SC","Songti SC","STSong","SimSun",serif'; }
+      var size = Math.min(W * 0.086, 150);
+      octx.font = font(size);
+      var w = octx.measureText(text).width; var maxW = W * 0.86;
+      if (w > maxW) { size = Math.floor(size * maxW / w); octx.font = font(size); }
+      octx.fillText(text, W / 2, Math.round(H * 0.40));
+      var img = octx.getImageData(0, 0, W, H).data; var pts = [];
+      for (var y = 0; y < H; y += 3) for (var x = 0; x < W; x += 3) { if (img[(y * W + x) * 4 + 3] > 140) pts.push([x, y]); }
+      if (pts.length > 4600) { var step = pts.length / 4600, out = []; for (var i = 0; i < 4600; i++) out.push(pts[Math.floor(i * step)]); return out; }
+      return pts;
+    }
+    function setText(i) {
+      idx = ((i % SLOGANS.length) + SLOGANS.length) % SLOGANS.length;
+      var pts = samplePoints(SLOGANS[idx]);
+      for (var k = 0; k < pts.length; k++) {
+        var p = particles[k];
+        if (!p) p = particles[k] = { x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, s: Math.random() * 1.1 + 1.1, c: Math.random() < 0.25 ? '#ffffff' : '#e6c88a' };
+        p.tx = pts[k][0]; p.ty = pts[k][1]; p.active = true;
+        p.vx += (Math.random() - 0.5) * 5; p.vy += (Math.random() - 0.5) * 5;
+      }
+      for (var k2 = pts.length; k2 < particles.length; k2++) { particles[k2].active = false; }
+      lastSwitch = performance.now();
+    }
+    function resize() {
+      W = host.clientWidth; H = host.clientHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.max(34, Math.min(100, Math.round(W * H / 15000)));
-      ps = [];
-      for (var i = 0; i < count; i++) {
-        ps.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.36, vy: (Math.random() - 0.5) * 0.36, r: Math.random() * 1.5 + 0.7 });
-      }
+      stars = []; var ns = Math.round(W * H / 14000);
+      for (var i = 0; i < ns; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + 0.3, a: Math.random() * 0.6 + 0.15, p: Math.random() * 6.28, v: Math.random() * 0.4 + 0.05 });
+      particles = []; setText(idx);
     }
-    function step() {
+    function frame(ts) {
       if (!document.body.contains(canvas)) return;
+      if (ts - lastSwitch > 5200) setText(idx + 1);
       ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < ps.length; i++) {
-        var p = ps[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx = -p.vx;
-        if (p.y < 0 || p.y > H) p.vy = -p.vy;
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i]; st.p += 0.02; st.y += st.v * 0.15; if (st.y > H) st.y = 0;
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fillStyle = 'rgba(210,225,240,' + (st.a * (0.6 + 0.4 * Math.sin(st.p))).toFixed(3) + ')'; ctx.fill();
+      }
+      for (var j = 0; j < particles.length; j++) {
+        var p = particles[j]; if (!p.active) continue;
+        p.vx += (p.tx - p.x) * 0.022; p.vy += (p.ty - p.y) * 0.022;
         var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
-        if (md < 110 && md > 0.1) { p.x += mx / md * 1.4; p.y += my / md * 1.4; }
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(169,126,43,.62)'; ctx.fill();
+        if (md < 90 && md > 0.1) { p.vx += mx / md * 2.2; p.vy += my / md * 2.2; }
+        p.vx *= 0.86; p.vy *= 0.86; p.x += p.vx; p.y += p.vy;
+        ctx.globalAlpha = 0.72 + 0.28 * Math.sin((ts || 0) * 0.003 + j);
+        ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s);
       }
-      for (var i2 = 0; i2 < ps.length; i2++) {
-        for (var j = i2 + 1; j < ps.length; j++) {
-          var a = ps[i2], b = ps[j], dx = a.x - b.x, dy = a.y - b.y, dd = Math.sqrt(dx * dx + dy * dy);
-          if (dd < 130) {
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = 'rgba(201,162,74,' + (0.28 * (1 - dd / 130)).toFixed(3) + ')';
-            ctx.lineWidth = 0.9; ctx.stroke();
-          }
-        }
-      }
-      for (var k = 0; k < ps.length; k++) {
-        var q = ps[k], qx = q.x - mouse.x, qy = q.y - mouse.y, qd = Math.sqrt(qx * qx + qy * qy);
-        if (qd < 160) {
-          ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = 'rgba(201,162,74,' + (0.4 * (1 - qd / 160)).toFixed(3) + ')';
-          ctx.lineWidth = 0.8; ctx.stroke();
-        }
-      }
-      homeParticleRAF = requestAnimationFrame(step);
+      ctx.globalAlpha = 1;
+      hpRAF = requestAnimationFrame(frame);
     }
-    seed();
-    host.addEventListener('mousemove', function (e) {
-      var r = host.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    });
+    resize();
+    host.addEventListener('mousemove', function (e) { var r = host.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     host.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; });
-    window.addEventListener('resize', seed);
-    step();
+    window.addEventListener('resize', function () { if (document.body.contains(canvas)) resize(); });
+    requestAnimationFrame(frame);
   }
 
   /* ---------------------------------------------------------- 首页 */
   function renderHome() {
     var st = A.stats();
     var realN = (window.REAL_TENDERS || []).length;
-    var cards = [
-      { ic: '检', t: '标讯检索', a: '招标公告 · 采购公告', b: '关键词 · 排除词 · 行业', href: '#/search' },
-      { ic: '览', t: '情报看板', a: '今日摘要 · 高潜推荐', b: '三盏灯 · 数据源覆盖', href: '#/board' },
-      { ic: '画', t: '竞争画像', a: '对手网络 · 行为指纹', b: '同场重叠 · 中标走势', href: '#/company' },
-      { ic: '审', t: '条款审查', a: '招标文件 · 条款抽取', b: '规则 DSL · 原文证据', href: '#/clauses' },
-      { ic: '果', t: '中标结果', a: '中标候选人 · 投标报价', b: '得分排名 · 真实公示', href: '#/awards' },
-      { ic: '区', t: '四级区划下钻', a: '31 个省级行政区', b: '省 · 市 · 区县 · 乡镇', href: '#/search' },
-      { ic: '额', t: '金额分类', a: '预算 7 档分层', b: '未载明不补值', href: '#/board' },
-      { ic: '财', t: '财务与付款', a: '近 5 年财报 · 付款周期', b: '回款风险评分', href: '#/company' }
-    ];
     html(
-      '<div class="home">' +
-      '<section class="home-hero">' +
-      '<canvas id="homeParticles" class="home-particles" aria-hidden="true"></canvas>' +
-      '<h1 class="home-title">找标讯，看竞争，做决策，就上<span>标局</span></h1>' +
-      '<p class="home-sub">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</p>' +
-      '<div class="home-search">' +
-      '<input id="homeSearch" class="home-input" autocomplete="off" placeholder="请输入项目名称、采购人、行业或关键词，例如：食堂、信息化、道路" />' +
-      '<button class="home-search-btn" data-act="homeSearch">搜索</button>' +
-      '</div>' +
-      '<div class="home-banner"><b>全国招标项目与采购情报查询平台</b>　标局聚合政府采购、公共资源交易等公开公告，提供标讯检索、竞争画像、条款审查、中标结果四类能力，帮助中小供应商从“看到公告”走到“判断值不值得投”。</div>' +
-      '<div class="home-stats"><span>在库标讯 <b>' + n(st.total) + '</b> 条</span><span>真实抓取 <b>' + n(realN) + '</b> 条</span><span>平台来源 <b>' + st.sources + '</b> 个</span><span>区划节点 <b>' + n(st.regions) + '</b> 个</span></div>' +
-      '</section>' +
-      '<section class="home-grid">' + cards.map(function (c) {
-        return '<a class="home-card" href="' + c.href + '"><span class="home-ico">' + c.ic + '</span>' +
-          '<span class="home-card-txt"><span class="home-card-t">' + c.t + '</span><span class="home-card-a">' + c.a + '</span><span class="home-card-a">' + c.b + '</span></span></a>';
-      }).join('') + '</section>' +
-      '<div class="home-foot">数据来自公开渠道 · 真实抓取与演示样例分别标注 · 数据不足时拒判，不编造结论</div>' +
-      '</div>'
+      '<div class="hp">' +
+      '<canvas id="homeParticles" class="hp-canvas" aria-hidden="true"></canvas>' +
+      '<div class="hp-content">' +
+      '<div class="hp-kicker">标局 · 智能招投标决策与竞争情报推演平台</div>' +
+      '<div class="hp-spacer"></div>' +
+      '<div class="hp-sub">四级区划穿透检索 · 178 个平台来源登记 · 可解释胜率推演 · 条款证据链</div>' +
+      '<div class="hp-search"><input id="homeSearch" class="hp-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词，例如：食堂、信息化、道路" /><button class="hp-btn" data-act="homeSearch">搜索</button></div>' +
+      '<div class="hp-links"><a href="#/board">情报看板</a><a href="#/search">标讯检索</a><a href="#/company">竞争画像</a><a href="#/clauses">条款审查</a><a href="#/awards">中标结果</a></div>' +
+      '<div class="hp-stats">在库标讯 ' + n(st.total) + ' 条　·　真实抓取 ' + n(realN) + ' 条　·　平台来源 ' + st.sources + ' 个　·　区划节点 ' + n(st.regions) + ' 个</div>' +
+      '</div></div>'
     );
     initHomeParticles();
   }
