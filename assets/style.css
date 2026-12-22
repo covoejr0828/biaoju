@@ -843,3 +843,8 @@ body.guest .auth-area{display:none!important}
 /* 焦点牌：固定居中 + 白色亮线包围 */
 .hm-card.is-focus{border-color:rgba(245,250,249,.9)!important;box-shadow:0 0 0 1px rgba(245,250,249,.5),0 0 30px rgba(230,245,242,.2),inset 0 1px 0 rgba(255,255,255,.22),0 22px 54px rgba(0,0,0,.45)!important;animation:hmFocusPulse 2.4s ease-in-out infinite alternate}
 @keyframes hmFocusPulse{from{box-shadow:0 0 0 1px rgba(245,250,249,.36),0 0 18px rgba(230,245,242,.12),inset 0 1px 0 rgba(255,255,255,.2),0 22px 54px rgba(0,0,0,.45)}to{box-shadow:0 0 0 1px rgba(245,250,249,.72),0 0 38px rgba(230,245,242,.26),inset 0 1px 0 rgba(255,255,255,.26),0 22px 54px rgba(0,0,0,.45)}}
+
+/* 去掉自动轮播后：光池常亮呼吸 + hover 卡片白亮描边 */
+.hm-focus-pool{opacity:.55!important;animation:hmPoolBreath 7s ease-in-out infinite alternate}
+@keyframes hmPoolBreath{from{opacity:.4}to{opacity:.62}}
+.hm-card:hover{border-color:rgba(245,250,249,.88)!important;box-shadow:0 0 0 1px rgba(245,250,249,.4),0 0 30px rgba(230,245,242,.2),inset 0 1px 0 rgba(255,255,255,.22),0 22px 54px rgba(0,0,0,.45)!important}

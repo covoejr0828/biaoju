@@ -1621,8 +1621,7 @@
     if (!root) return;
     var ring = document.getElementById('hmRing');
     var detail = document.getElementById('hmDetail');
-    var intro = document.getElementById('hmIntro');
-    if (!ring || !detail || !intro) return;
+    if (!ring || !detail) return;
     var cards = [];
     HM_CARDS.forEach(function (c, i) {
       var btn = document.createElement('button');
@@ -1647,48 +1646,13 @@
         cards[i].style.pointerEvents = depth < 0.22 ? 'none' : 'auto';
       }
     }
-    function frontIdx() {
-      var fi = 0, best = -2;
-      for (var i = 0; i < cards.length; i++) { var d = Math.cos((state.rot + i * 72) * Math.PI / 180); if (d > best) { best = d; fi = i; } }
-      return fi;
-    }
-    function showIntro(i) {
-      intro.innerHTML = hmIntroHTML(HM_CARDS[i]);
-      state.progEl = document.getElementById('hmProg');
-      state.dwellElapsed = 0;
-      if (state.progEl) state.progEl.style.transform = 'scaleX(0)';
-      for (var k = 0; k < cards.length; k++) cards[k].classList.toggle('is-focus', k === i);
-      root.classList.add('has-intro');
-    }
-    function hideIntro() {
-      root.classList.remove('has-intro'); state.progEl = null;
-      for (var k = 0; k < cards.length; k++) cards[k].classList.remove('is-focus');
-    }
     function tick(now) {
       if (!document.body.contains(root)) return;
       var dt = Math.min(64, now - state.last); state.last = now;
       state.raf = requestAnimationFrame(tick);
-      var ft = (state.phase === 'dwell' && state.idx < 0) ? 1 : 0;
-      state.fx += (ft - state.fx) * 0.06;
-      root.style.setProperty('--fx', state.fx.toFixed(3));
       if (state.idx >= 0 || state.closingActive || state.hover || reduce) return;
-      if (state.phase === 'dwell') {
-        state.dwellElapsed += dt;
-        if (state.progEl) state.progEl.style.transform = 'scaleX(' + Math.min(1, state.dwellElapsed / DWELL_MS).toFixed(4) + ')';
-        if (state.dwellElapsed >= DWELL_MS) { hideIntro(); state.phase = 'spin'; state.spd = 0.12; state.rot += 0.01; }
-      } else {
-        var nextStop = Math.ceil((state.rot + 0.001) / 72) * 72;
-        var dist = nextStop - state.rot;
-        var target = Math.min(1, Math.max(0.08, dist / 28));
-        state.spd += (target - state.spd) * 0.08;
-        state.rot += dt * 0.008 * state.spd;
-        if (state.rot >= nextStop) {
-          state.rot = nextStop % 360;
-          state.phase = 'dwell';
-          state.dwellElapsed = 0;
-          showIntro(frontIdx());
-        }
-      }
+      state.spd += (1 - state.spd) * 0.04;
+      state.rot = (state.rot + dt * 0.008 * state.spd) % 360;
       layout();
     }
     function openDetail(i) {
@@ -1723,8 +1687,7 @@
       turn: function (dir) {
         if (state.idx >= 0) return;
         state.rot = ((state.rot + dir * 72) % 360 + 360) % 360;
-        state.phase = 'dwell'; state.dwellElapsed = 0;
-        showIntro(frontIdx()); layout();
+        layout();
       }
     };
     root.addEventListener('click', function (e) {
@@ -1732,11 +1695,10 @@
     });
     root.addEventListener('pointermove', function (e) {
       if (state.idx >= 0) return;
-      state.hover = !!(e.target.closest && (e.target.closest('.hm-card') || e.target.closest('.hm-intro')));
+      state.hover = !!(e.target.closest && e.target.closest('.hm-card'));
     });
     root.addEventListener('pointerleave', function () { state.hover = false; });
     layout();
-    showIntro(0);
     requestAnimationFrame(tick);
   }
 
@@ -1775,7 +1737,7 @@
       '<h1 class="hm-title">标局 · 智能招投标决策与竞争情报推演平台</h1>' +
       '<p class="hm-sub">招投标情报检索与竞争推演，让每一次投标有据可依</p>' +
       '</div>' +
-      '<div class="hm-stage" id="hmStage"><div class="hm-intro" id="hmIntro" aria-live="polite"></div><div class="hm-focus-pool" aria-hidden="true"></div><div class="hm-ring" id="hmRing"></div></div>' +
+      '<div class="hm-stage" id="hmStage"><div class="hm-focus-pool" aria-hidden="true"></div><div class="hm-ring" id="hmRing"></div></div>' +
       '<div class="hm-searchzone" id="hmSearchZone">' +
       '<div class="hm-search"><input id="homeSearch" class="hm-input" autocomplete="off" placeholder="输入项目名称、采购人、行业或关键词" /><button class="hm-btn" data-act="homeSearch">搜索</button></div>' +
       '<div class="hm-examples"><span>示例</span>' + ex.map(function (w) { return '<button type="button" data-act="homeEx" data-w="' + w + '">' + w + '</button>'; }).join('') + '</div>' +
