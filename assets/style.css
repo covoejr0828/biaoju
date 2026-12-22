@@ -1148,3 +1148,8 @@ body.menu-open .mobile-menu{display:block}
   .hm-input{padding:7px 8px;line-height:22px}
   .hm-btn{min-height:38px}
 }
+
+
+/* 手机菜单文字：亮白（修正在首页浅色主题变量下文字发黑的问题） */
+.mobile-menu a,.mobile-menu button{color:#F4F7F6;font-weight:500}
+.mobile-menu a:active,.mobile-menu button:active{color:#ffffff;background:rgba(124,201,193,.14)}
