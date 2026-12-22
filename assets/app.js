@@ -2027,8 +2027,75 @@
       }
     }
     if (!title) return;
+    var aiMe = DB.companyById[S.companyId] || { short: '' };
+    var sugs = ['今天适合投什么标？', '哪些标段要避开？', '我的报价怎么定？', '我最大的对手是谁？'];
+    var chatHtml = '<div class="ai-chat" id="aiChat">' +
+      '<div class="ai-chat-k">向 AI 咨询 · 基于当前身份与「' + esc(title) + '」页面</div>' +
+      '<div class="ai-chat-log" id="aiChatLog"><div class="ai-msg ai-msg-ai">你好，我是标局 AI 助手（DeepSeek-V4.1-Flash 模拟）。已加载当前身份「' + esc(aiMe.short) + '」与页面数据，可以问我推荐、风险、对手、报价等问题。</div></div>' +
+      '<div class="ai-chat-sugs">' + sugs.map(function (q) { return '<button type="button" class="ai-sug" data-act="aiSug" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>' +
+      '<div class="ai-chat-form"><input id="aiInput" class="ai-input" autocomplete="off" placeholder="输入你的问题，例如：这周先看哪个标？" /><button type="button" class="ai-send" data-act="aiSend">发送</button></div>' +
+      '</div>';
     openModal('<div class="modal-head"><h3>✦ AI 分析 · ' + title + '</h3><button class="modal-close" data-act="close-modal">✕</button></div>' +
-      '<div class="modal-body ai-modal">' + body + '<div class="ai-note">AI 分析由当前页面数据自动生成 · 演示数据集 · 辅助决策参考</div></div>');
+      '<div class="modal-body ai-modal"><div class="ai-model"><span>DeepSeek-V4.1-Flash · 模拟模式（本地演示，无真实 API 调用）</span></div>' + body + chatHtml +
+      '<div class="ai-note">DeepSeek-V4.1-Flash（模拟）· 演示数据集 · 辅助决策参考</div></div>');
+    var chatLog = document.getElementById('aiChatLog'); if (chatLog) chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+
+  /* ---------------------------------------------------------- AI 咨询（本地模拟 DeepSeek-V4.1-Flash） */
+  function aiPushMsg(who, text) {
+    var log = document.getElementById('aiChatLog'); if (!log) return;
+    var d = document.createElement('div'); d.className = 'ai-msg ai-msg-' + who;
+    d.innerHTML = esc(text).replace(/\n/g, '<br>'); log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  function aiChat(q) {
+    if (!q || !String(q).trim()) return;
+    aiPushMsg('me', String(q).trim());
+    var inp = document.getElementById('aiInput'); if (inp) inp.value = '';
+    aiPushMsg('ai', aiReply(q));
+  }
+  function aiReply(q) {
+    var t = String(q).replace(/\s+/g, '');
+    var me = DB.companyById[S.companyId] || { short: '' };
+    if (/^(你好|hi|hello|在吗)/i.test(t)) return '你好，我是标局 AI 助手（DeepSeek-V4.1-Flash 模拟）。当前身份「' + me.short + '」。可以问我：今天先看哪个标？哪些要避开？我的报价怎么定？我最大的对手是谁？';
+    if (/推荐|适合|先看|投什么|值得|机会|高潜/.test(t)) {
+      var rs = hmRecos().slice(0, 3);
+      if (!rs.length) return '当前暂无可推演的商机，可以放宽筛选或切换演示身份再看。';
+      return '按「' + me.short + '」的历史行业与同省偏好，建议优先看：\n' + rs.map(function (x, i) { return (i + 1) + '. ' + x.p.title + '（' + LIGHT[x.r.light].label + ' · 推演分 ' + x.r.score + ' · ' + (x.p.daysLeft === 0 ? '今日开标' : '剩 ' + x.p.daysLeft + ' 天') + '）'; }).join('\n') + '\n以上为演示数据推演，仅供辅助决策参考。';
+    }
+    if (/风险|避开|高危|坑|放弃/.test(t)) {
+      var reds = DB.projects.filter(function (p) { return p.daysLeft >= 0 && !p.imported; }).map(function (p) { return { p: p, r: risk(p) }; }).filter(function (x) { return !x.r.abstain && x.r.light === 'red'; }).sort(function (a, b) { return a.r.score - b.r.score; }).slice(0, 2);
+      return '全库高危标段约 ' + A.stats().highRisk + ' 条，常见原因是采购方高度绑定单一供应商。\n' + reds.map(function (x) { return '· ' + x.p.title + '（推演分 ' + x.r.score + '）'; }).join('\n') + '\n建议：先核实采购方历史中标供应商，除非有差异化方案，否则谨慎投入。';
+    }
+    if (/对手|竞争|同行/.test(t)) {
+      var rivals = DB.companies.filter(function (c) { return c.id !== S.companyId; }).map(function (c) { return { c: c, o: A.overlap(c.id, S.companyId).count, w: A.fingerprint(c.id).winRate }; }).filter(function (x) { return x.o >= 3; }).sort(function (a, b) { return b.o - a.o; }).slice(0, 3);
+      if (!rivals.length) return '当前身份暂无同场 ≥3 次的对手。';
+      return '与你同场最多的对手：\n' + rivals.map(function (x) { return '· ' + x.c.short + ' — 同场 ' + x.o + ' 次 · 胜率 ' + pct(x.w); }).join('\n') + '\n建议：先看他们的历史下浮率与优势行业，再决定是否避开或差异化报价。';
+    }
+    if (/报价|下浮|价格|怎么定/.test(t)) {
+      var fp = A.fingerprint(S.companyId);
+      var strong = DB.companies.filter(function (c) { return c.id !== S.companyId && A.overlap(c.id, S.companyId).count >= 8; });
+      var avg = strong.length ? strong.reduce(function (a, c) { return a + (A.fingerprint(c.id).avgDisc || 0); }, 0) / strong.length : fp.avgDisc;
+      return '你的历史下浮率中枢为 ' + fp.avgDisc + '%，高重叠对手均值为 ' + avg.toFixed(1) + '%。\n平衡型策略可参考下浮 ' + (avg * 0.6 + fp.avgDisc * 0.4).toFixed(1) + '% 附近；激进型可再低 1–2 个点，但先确认利润空间。\n（演示数据推演，不保证中标）';
+    }
+    if (/资格|条件|缺|资质|能不能投/.test(t)) {
+      var gaps = 0, ok = 0, ex = null;
+      DB.projects.forEach(function (p) { if (p.daysLeft < 0 || p.imported) return; var r = risk(p); if (r.abstain) return; var q2 = qual(p); if (q2.passed >= q2.total) ok++; else { gaps++; if (!ex) ex = p; } });
+      return '当前未开标标段中：资格全部满足 ' + ok + ' 条，存在缺口 ' + gaps + ' 条。' + (ex ? '\n例如：' + ex.title + ' 未通过项详见「资格审查」。' : '') + '\n建议先补资质/业绩短板，或寻找联合体伙伴。';
+    }
+    if (/截止|时间|开标|还剩|几天/.test(t)) {
+      var us = DB.projects.filter(function (p) { return p.daysLeft >= 0 && p.daysLeft <= 3; }).sort(function (a, b) { return a.daysLeft - b.daysLeft; }).slice(0, 3);
+      return '3 天内开标的标段约 ' + DB.projects.filter(function (p) { return p.daysLeft >= 0 && p.daysLeft <= 3; }).length + ' 条，临近的如：\n' + us.map(function (p) { return '· ' + p.title + '（' + (p.daysLeft === 0 ? '今日开标' : '剩 ' + p.daysLeft + ' 天') + '）'; }).join('\n') + '\n建议先确认是否参投并安排资格材料。';
+    }
+    if (/中标|结果|候选人/.test(t)) {
+      var am = (window.AWARD_DATA && window.AWARD_DATA.meta) || {};
+      return '平台已收录 ' + (am.records || 0) + ' 条中标候选人公示，' + (am.with_bidders || 0) + ' 条含候选人名单，共 ' + (am.total_bidders || 0) + ' 条投标人记录。\n建议到「中标结果」查看同标段全部候选人的报价与得分，反哺对手画像。';
+    }
+    if (/条款|规则|否决/.test(t)) {
+      var cm = (window.CLAUSE_DATA && window.CLAUSE_DATA.meta) || {};
+      return '已解析 ' + (cm.parsed || 0) + ' 份招标文件、' + (cm.clauses || 0) + ' 条条款、' + (cm.rules || 0) + ' 条可执行规则。\n优先核查「否决项」与「资质」类条款，点开每条可看页码与原文证据。';
+    }
+    return '这是 DeepSeek-V4.1-Flash 模拟回答（本地演示，无真实 API 调用）。当前身份「' + me.short + '」。你可以试着问：「今天适合投什么标？」「哪些标段要避开？」「我的报价怎么定？」「我最大的对手是谁？」';
   }
 
   function parseHash() {
@@ -2130,6 +2197,8 @@
     if (act === 'dartLogin') { quickLogin('#/home'); return; }
     if (act === 'lampToggle') { if (window.__hm && window.__hm.lamp) window.__hm.lamp(); return; }
     if (act === 'aiAnalyze') { aiAnalyze(); return; }
+    if (act === 'aiSend') { var aiInp = document.getElementById('aiInput'); aiChat(aiInp ? aiInp.value : ''); return; }
+    if (act === 'aiSug') { aiChat(el.getAttribute('data-q') || ''); return; }
     if (act === 'boardInd') {
       S.inds = el.getAttribute('data-ind') ? [el.getAttribute('data-ind')] : [];
       S.q = ''; S.excl = ''; S.time = 'all'; S.amt = 'all'; S.status = 'all'; S.regionId = null; S.sort = 'rec';
@@ -2287,6 +2356,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target && e.target.id === 'homeSearch') { e.preventDefault(); doHomeSearch(); return; }
+    if (e.key === 'Enter' && e.target && e.target.id === 'aiInput') { e.preventDefault(); aiChat(e.target.value); return; }
     if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) {
       var hs = document.getElementById('homeSearch');
       if (hs) { e.preventDefault(); hs.focus(); return; }
