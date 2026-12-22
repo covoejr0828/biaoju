@@ -1203,7 +1203,6 @@ body.ai-page .top-fab{bottom:86px}
   </nav>
 
   <div class="topbar-right">
-    <button class="identity" type="button" onclick="location.hash='#/import'" title="导入从招标平台导出的 CSV / Excel 数据">＋ 导入标讯</button>
     <button class="identity" id="identityBtn" type="button"></button>
     <button class="identity" type="button" data-act="logout" title="退出演示登录">退出</button>
     <div class="clock" id="clock"></div>
@@ -7497,7 +7496,7 @@ window.REAL_TENDERS = [{"title":"江门市江海区人民法院科技法庭租�
       var links = Array.prototype.map.call(document.querySelectorAll('#nav a'), function (a) {
         return '<a href="' + a.getAttribute('href') + '">' + a.textContent + '</a>';
       }).join('');
-      menu.innerHTML = '<div class="mm-nav">' + links + '</div><a href="#/import">＋ 导入标讯</a><button type="button" data-act="switch-co">切换企业身份</button><button type="button" data-act="logout">退出登录</button>';
+      menu.innerHTML = '<div class="mm-nav">' + links + '</div><button type="button" data-act="switch-co">切换企业身份</button><button type="button" data-act="logout">退出登录</button>';
       document.body.classList.toggle('menu-open');
     });
     document.addEventListener('click', function (e) {

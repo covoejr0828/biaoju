@@ -2146,7 +2146,7 @@
       var links = Array.prototype.map.call(document.querySelectorAll('#nav a'), function (a) {
         return '<a href="' + a.getAttribute('href') + '">' + a.textContent + '</a>';
       }).join('');
-      menu.innerHTML = '<div class="mm-nav">' + links + '</div><a href="#/import">＋ 导入标讯</a><button type="button" data-act="switch-co">切换企业身份</button><button type="button" data-act="logout">退出登录</button>';
+      menu.innerHTML = '<div class="mm-nav">' + links + '</div><button type="button" data-act="switch-co">切换企业身份</button><button type="button" data-act="logout">退出登录</button>';
       document.body.classList.toggle('menu-open');
     });
     document.addEventListener('click', function (e) {
