@@ -15,9 +15,9 @@
 | `assets/sources.js` | 178 个平台来源登记 | 数据 |
 | `assets/style.css` | 视觉样式 | 样式 |
 | `assets/back-arrow.png` | 返回图标（白色） | 图片 |
-| `assets/logo.svg` / `logo-512.png` | 标局品牌图标「B·标心」中缝留白版：竖干置顶 + 上/下圆盘留空 + 两枚菱形字腔（矢量 / 512 位图） | 图片 |
-| `assets/logo-v6.svg` / `logo-v5.svg` / `logo-v4.svg` / `logo-letter.svg` / `logo-target.svg` / `logo-dark.svg` | 前序版本：竖干置顶（v6）/ 半幅竖干（v5）/ 全宽竖干（v4）/ 字标版（v3）/ 金印靶心（v2）/ 墨底金靶（v1），保留备选 | 图片 |
-| `assets/favicon.ico` / `favicon.png` | 站点图标（B·标心 中缝留白版，由 `make-favicon.py` 生成） | 图片 |
+| `assets/logo.svg` / `logo-512.png` | 标局品牌图标「B·标心」切边几何版：两枚圆盘沿 x=46.5 切齐左缘（切边即竖笔）+ 两枚菱形字腔（矢量 / 512 位图） | 图片 |
+| `assets/logo-v7.svg` / `logo-v6.svg` / `logo-v5.svg` / `logo-v4.svg` / `logo-letter.svg` / `logo-target.svg` / `logo-dark.svg` | 前序版本：中缝留白（v7）/ 竖干置顶（v6）/ 半幅竖干（v5）/ 全宽竖干（v4）/ 字标版（v3）/ 金印靶心（v2）/ 墨底金靶（v1），保留备选 | 图片 |
+| `assets/favicon.ico` / `favicon.png` | 站点图标（B·标心 切边几何版，由 `make-favicon.py` 生成） | 图片 |
 | `dist/标局.html` | 单文件离线版（内联 CSS/JS/数据/图标） | 产物 |
 
 ## 二、数据与证据文件
@@ -32,8 +32,8 @@
 | `tests/test_amount_class.js` | 金额分类边界 / 缺失值 / 库内计数一致性单测（16 条断言） |
 | `experiments/amount_class_stats.js` → `data/stats/amount_class_stats.json` | 金额分类统计脚本与 2026-12-21 快照 |
 | `docs/AMOUNT_CLASSIFICATION.md` | 金额分类口径、断点法规依据、分布与限制 |
-| `docs/BRAND_ICON.md` | B·标心 中缝留白版图标方案、几何颜色、文件与使用约定 |
-| `shots/brand-icon-preview.png` | B·标心 中缝留白版标识预览板（含 v6→v7 对比） |
+| `docs/BRAND_ICON.md` | B·标心 切边几何版图标方案、几何颜色、文件与使用约定 |
+| `shots/brand-icon-preview.png` | B·标心 切边几何版标识预览板（含 v7→v8 对比） |
 | `shots/amount_class_*.png` | 金额分类页面截图（看板 / 检索 / 详情 / 详情·未载明） |
 | `docs/*.md` | 阶段 0 文档（本目录） |
 | `shots/*.png` | 关键页面截图（本地） |

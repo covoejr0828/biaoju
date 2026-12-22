@@ -186,7 +186,7 @@ biaoju/
 ├── index.html          # 唯一入口
 ├── assets/
 │   ├── style.css       # 视觉系统（纸白 + 墨色 + 铜金，衬线标题）
-│   ├── logo.svg        # B·标心 · 中缝留白版（竖干置顶 + 双圆盘留空 + 双菱形孔，见 docs/BRAND_ICON.md）
+│   ├── logo.svg        # B·标心 · 切边几何版（双圆盘左切边 + 双菱形孔，见 docs/BRAND_ICON.md）
 │   ├── data.js         # 数据层：行政区划树、企业、标讯、数据源、投标明细、导入 API
 │   ├── real-data.js    # 真实采集数据（448 条，由 collectors/to-js.js 生成）
 │   └── app.js          # 应用层：路由、四个页面、六类图表、导入器、交互与弹窗
