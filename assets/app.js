@@ -893,13 +893,23 @@
       kv('当前资格匹配', q.passed + '/' + q.total + ' 项 <a class="check-src" data-act="tab" data-v="qualify">查看差距</a>') +
       '</div></div></div>' +
 
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>关键时间节点</h3><span class="hint">倒计时以开标时间为准</span></div>' +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>关键时间节点</h3><span class="hint">倒计时以开标时间为准 · 日期按公告规则推算，具体以招标文件为准</span></div>' +
       '<div class="card-pad"><div class="timeline">' +
-      tl(p.publishDate, '发布招标公告，标讯入库', 'done') +
-      tl(addDaysStr(p.publishDate, 5), '招标文件获取截止', p.daysLeft < 0 ? 'done' : '') +
-      tl(p.deadline, '投标文件递交截止 / 开标', p.daysLeft <= 3 && p.daysLeft >= 0 ? 'now' : (p.daysLeft < 0 ? 'done' : '')) +
-      tl('', '中标候选人公示（预计开标后 5 个工作日）', '') +
-      tl('', '合同签订与履约（预计 30 日内）', '') +
+      tl(p.publishDate, '发布招标公告，标讯入库', 'done',
+        '采购人/代理机构在公开的政府采购网或公共资源交易平台发布招标公告，标讯同步进入平台。从这一天起可下载招标文件，并要持续关注更正（澄清、修改）公告。',
+        '建议动作：下载招标文件，核对资格条件、预算金额、投标保证金与开标时间。') +
+      tl(addDaysStr(p.publishDate, 5), '招标文件获取截止（预计发布后 5 日）', p.daysLeft < 0 ? 'done' : '',
+        '有意向的投标人须在此时间前按公告载明的方式获取招标文件（网上下载或现场领取）；逾期未获取的，将无法参与后续投标。',
+        '建议动作：尽快完成获取/报名登记，确认招标文件中的获取方式、报名要求与是否需提交资料。') +
+      tl(p.deadline, '投标文件递交截止 / 开标', p.daysLeft <= 3 && p.daysLeft >= 0 ? 'now' : (p.daysLeft < 0 ? 'done' : ''),
+        '投标文件须在开标时间前按招标文件要求送达或上传；同一时间公开开标，由采购人/采购代理机构主持。逾期送达、未按规定密封或未按要求解密的投标文件将被拒收。',
+        '建议动作：提前 1 天完成签章、加密上传，并预留足够的递交 / 解密时间。') +
+      tl('', '中标候选人公示（预计开标后 5 个工作日）', '',
+        '开标、评标结束后，采购人/采购代理机构会在公共资源交易平台公示中标候选人名单、投标报价与得分，公示期以公告载明为准（依法必须招标的项目一般不少于 3 日）。',
+        '建议动作：对照公示复核各家报价与排名；如有异议，按公告载明的期限和方式提出。') +
+      tl('', '合同签订与履约（预计 30 日内）', '',
+        '中标通知书发出后，采购人与中标人应在 30 日内按招标文件和中标人的投标文件签订书面合同；之后按合同约定完成交付 / 施工、验收、开票与付款。',
+        '建议动作：中标后跟进合同签订、履约保证金与交付节点；未中标可关注废标或重新招标公告。') +
       '</div></div></div>' +
 
       '<div class="card" style="margin-top:14px">' + bidSection(p) + '</div>';
@@ -948,8 +958,13 @@
     var m = c ? c.text.match(/投标保证金金额\s*([\d.]+\s*万元)/) : null;
     return m ? m[1] + '（电子保函或转账）' : '详见招标文件';
   }
-  function tl(date, text, cls) {
-    return '<div class="tl-item ' + cls + '"><div class="tl-t">' + text + '</div>' + (date ? '<div class="tl-d">' + date + '</div>' : '') + '</div>';
+  function tl(date, text, cls, desc, tip) {
+    return '<div class="tl-item ' + cls + '">' +
+      '<div class="tl-t">' + text + '</div>' +
+      (date ? '<div class="tl-d">' + date + '</div>' : '') +
+      (desc ? '<div class="tl-desc">' + desc + '</div>' : '') +
+      (tip ? '<div class="tl-tip">' + tip + '</div>' : '') +
+      '</div>';
   }
 
   function abstainBlock(p, r) {
