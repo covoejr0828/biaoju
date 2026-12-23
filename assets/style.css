@@ -1207,3 +1207,33 @@ body.ai-page .top-fab{bottom:86px}
 .lg-wrap.lg-teal .lg-demo:hover{color:#14423d}
 .lg-wrap.lg-teal .lg-x:hover{color:#1f5d57}
 .lg-wrap.lg-teal .lg-title{color:#16242c}
+
+
+/* ================= 区域树：全国旁的地区搜索框 ================= */
+.tree-node.tree-root{gap:6px}
+.tree-node.tree-root .tree-name{flex:0 0 auto;font-weight:700}
+.tree-searchbox{flex:1;display:flex;align-items:center;gap:4px;min-width:0;height:26px;padding:0 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);cursor:text}
+.tree-searchbox:focus-within{border-color:var(--green);box-shadow:0 0 0 2px rgba(124,201,193,.12)}
+.tree-search-ico{flex:0 0 auto;font-size:13px;line-height:1;color:var(--muted-2)}
+.tree-search{flex:1;min-width:0;height:24px;padding:0;border:0;outline:none;background:transparent;color:var(--ink);font-family:var(--sans);font-size:12px}
+.tree-search::placeholder{color:var(--muted-2)}
+.tree-search-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:20px;flex:0 0 auto;padding:0;border:0;border-radius:3px;background:transparent;color:var(--muted-2);font-size:11px;cursor:pointer}
+.tree-search-x:hover{color:var(--ink);background:var(--bg-2)}
+.tree-search:placeholder-shown + .tree-search-x{display:none}
+.tree-matches{margin:4px 0 6px;padding:4px;border:1px solid var(--line-2);border-radius:6px;background:var(--bg-2)}
+.tree-match-head{font-size:11px;color:var(--muted);padding:2px 4px 5px;letter-spacing:.02em}
+.tree-match{display:flex;align-items:center;gap:8px;width:100%;padding:6px 6px;border:0;border-radius:4px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font-family:var(--sans)}
+.tree-match:hover{background:var(--paper)}
+.tree-match-nm{flex:0 0 auto;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tree-match-path{flex:1;min-width:0;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-match-count{flex:0 0 auto;font-size:10.5px;color:var(--muted-2);font-family:var(--mono);white-space:nowrap}
+.tree-match-empty{padding:10px 6px;font-size:12px;color:var(--muted)}
+.filters-top .tree.has-q{max-height:380px}
+.filters-top .tree.has-q > .tree-children{display:none}
+.tree-node.tree-root .tree-searchbox{cursor:text}
+@media(max-width:760px){
+  .filters-top .tree.has-q{max-height:340px}
+  .tree-search{font-size:14px}
+  .tree-match-path{display:none}
+  .tree-node.tree-root .tree-name{font-size:12px}
+}

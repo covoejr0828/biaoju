@@ -231,10 +231,14 @@
     var open = !!S.openRegions[rid];
     var hasKids = kids.length > 0;
     var isOn = (rid === 'R0' && !S.regionId) || S.regionId === rid;
-    var html = '<div class="tree-node ' + (isOn ? 'on' : '') + ' lv-' + depth + '" data-act="region" data-rid="' + rid + '">' +
+    var isRoot = rid === 'R0';
+    var searchBox = isRoot ? '<span class="tree-searchbox"><span class="tree-search-ico">⌕</span><input id="regionSearch" class="tree-search" type="text" data-act="noop" autocomplete="off" placeholder="搜索地区：如 杭州 / 西湖区" aria-label="按名称搜索地区" value="' + esc(regionQ) + '"><button type="button" class="tree-search-x" data-act="clearRegionQ" aria-label="清空地区搜索">✕</button></span>' : '';
+    var html = '<div class="tree-node ' + (isOn ? 'on' : '') + ' lv-' + depth + (isRoot ? ' tree-root' : '') + '" data-act="region" data-rid="' + rid + '">' +
       '<span class="tree-caret ' + (open ? 'open' : '') + ' ' + (hasKids ? '' : 'leaf') + '" data-act="toggleRegion" data-rid="' + rid + '">▶</span>' +
       '<span class="tree-name">' + esc(r.name) + '</span>' +
+      searchBox +
       '<span class="tree-count">' + (regionCount[rid] || 0) + '</span></div>';
+    if (isRoot) html += '<div class="tree-matches" id="regionMatches">' + regionMatchesHTML(regionQ) + '</div>';
     if (hasKids) {
       if (!open) return html; // 懒渲染：折叠时不生成子节点，避免 3.8 万个节点一次性进 DOM
       html += '<div class="tree-children">';
@@ -242,6 +246,40 @@
       html += '</div>';
     }
     return html;
+  }
+
+  var regionQ = '';
+  function regionMatchesHTML(q) {
+    q = String(q || '').trim();
+    if (!q) return '';
+    var needle = q.toLowerCase().replace(/\s+/g, '');
+    var hits = [];
+    DB.regions.forEach(function (r) {
+      var nm = r.name.toLowerCase(), fn = r.fullName.toLowerCase();
+      if (fn.indexOf(needle) < 0) return;
+      var sc = nm === needle ? 0 : nm.indexOf(needle) === 0 ? 1 : (nm.indexOf(needle) >= 0 ? 2 : 3);
+      hits.push({ r: r, sc: sc, n: regionCount[r.id] || 0 });
+    });
+    hits.sort(function (a, b) { return a.sc - b.sc || b.n - a.n || a.r.level - b.r.level; });
+    if (!hits.length) return '<div class="tree-match-empty">未找到「' + esc(q) + '」相关的地区</div>';
+    var shown = hits.slice(0, 50);
+    return '<div class="tree-match-head">匹配到 ' + hits.length + ' 个地区' + (hits.length > 50 ? '（显示前 50 个）' : '') + '，点击直接定位</div>' +
+      shown.map(function (h) {
+        var par = h.r.path.slice(0, -1).join(' / ');
+        return '<button type="button" class="tree-match" data-act="region" data-rid="' + h.r.id + '">' +
+          '<span class="tree-match-nm">' + esc(h.r.name) + '</span>' +
+          (par ? '<span class="tree-match-path">' + esc(par) + '</span>' : '') +
+          '<span class="tree-match-count">' + h.n + ' 条</span></button>';
+      }).join('');
+  }
+  function updateRegionMatches() {
+    var box = document.getElementById('regionMatches'); if (box) box.innerHTML = regionMatchesHTML(regionQ);
+    var tr = document.getElementById('tree'); if (tr) tr.classList.toggle('has-q', !!regionQ);
+  }
+  function rebuildRegionTree() {
+    var tr = document.getElementById('tree'); if (!tr) return;
+    tr.classList.toggle('has-q', !!regionQ);
+    tr.innerHTML = treeHTML('R0', 0);
   }
 
   /* ---------------------------------------------------------- 金额分类 */
@@ -628,6 +666,7 @@
       return [x.key, x.code + ' ' + x.name + ' ' + x.range];
     }), [[AMT.missing.key, '未载明']]);
     var picked = [];
+    if (S.regionId) { var prg = DB.regionById[S.regionId]; if (prg) picked.push('<span class="ft-pick">' + esc(prg.fullName) + '<button type="button" data-act="clearRegion" aria-label="移除">✕</button></span>'); }
     S.inds.forEach(function (ind) { picked.push('<span class="ft-pick">' + esc(ind) + '<button type="button" data-act="ind" data-ind="' + esc(ind) + '" aria-label="移除">✕</button></span>'); });
     if (S.time !== 'all') picked.push('<span class="ft-pick">' + ({ '7': '近 7 天', '30': '近 30 天', '90': '近 90 天' }[S.time] || S.time) + '<button type="button" data-act="time" data-v="all" aria-label="移除">✕</button></span>');
     if (S.amt !== 'all') { var am = amtChips.filter(function (x) { return x[0] === S.amt; })[0]; picked.push('<span class="ft-pick">' + esc(am ? am[1] : S.amt) + '<button type="button" data-act="amt" data-v="all" aria-label="移除">✕</button></span>'); }
@@ -647,7 +686,7 @@
       '<button class="ft-clear" type="button" data-act="clearFilters">清空</button></div>' +
 
       '<div class="ft-row"><div class="ft-label">所在区域<span>可逐级下钻</span></div><div class="ft-opts">' +
-      '<div class="tree" id="tree">' + treeHTML('R0', 0) + '</div></div></div>' +
+      '<div class="tree' + (regionQ ? ' has-q' : '') + '" id="tree">' + treeHTML('R0', 0) + '</div></div></div>' +
 
       '<div class="ft-row"><div class="ft-label">所属行业</div><div class="ft-opts"><div class="chips">' +
       baseInds.map(function (ind) {
@@ -2388,10 +2427,11 @@
       if (location.hash === '#/home') route(); else location.hash = '#/home';
       return;
     }
+    if (act === 'clearRegionQ') { regionQ = ''; var rqi = document.getElementById('regionSearch'); if (rqi) { rqi.value = ''; rqi.focus(); } updateRegionMatches(); return; }
     if (act === 'toggleRegion') {
       e.stopPropagation();
       S.openRegions[rid] = !S.openRegions[rid];
-      $('#tree').innerHTML = treeHTML('R0', 0);
+      rebuildRegionTree();
       return;
     }
     if (act === 'region') {
@@ -2403,12 +2443,13 @@
         S.regionId = null;
         S.openRegions[rid] = false;
       } else {
-        // 首次点击：选中该区域并展开下级（省 -> 市 -> 县 -> 乡镇）
+        // 首次点击：选中该区域并展开下级（省 -> 市 -> 县 -> 乡镇），并从根打开祖先路径
         S.regionId = rid;
-        S.openRegions[rid] = true;
+        var rp = DB.regionById[rid];
+        while (rp) { S.openRegions[rp.id] = true; rp = rp.parentId ? DB.regionById[rp.parentId] : null; }
       }
-      $('#tree').innerHTML = treeHTML('R0', 0);
-      rerenderResults();
+      regionQ = '';
+      renderSearch();
       return;
     }
     if (act === 'ind') {
@@ -2451,8 +2492,9 @@
     }
     if (act === 'clearQ') { S.q = ''; renderSearch(); return; }
     if (act === 'clearExcl') { S.excl = ''; renderSearch(); return; }
+    if (act === 'clearRegion') { S.regionId = null; renderSearch(); return; }
     if (act === 'clearFilters') {
-      S.regionId = null; S.inds = []; S.sources = []; S.q = ''; S.excl = ''; S.time = 'all'; S.amt = 'all'; S.status = 'all';
+      S.regionId = null; S.inds = []; S.sources = []; S.q = ''; S.excl = ''; S.time = 'all'; S.amt = 'all'; S.status = 'all'; regionQ = '';
       renderSearch();
       return;
     }
@@ -2498,12 +2540,14 @@
   });
 
   document.addEventListener('input', function (e) {
+    if (e.target.id === 'regionSearch') { regionQ = e.target.value; updateRegionMatches(); }
     if (e.target.id === 'qInput') { S.q = e.target.value; rerenderResults(); }
     if (e.target.id === 'exclInput') { S.excl = e.target.value; rerenderResults(); }
     if (e.target.id === 'coSearch') { var box = document.getElementById('coPickList'); if (box) box.innerHTML = coPickListHTML(e.target.value); }
   });
 
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target && e.target.id === 'regionSearch') { e.preventDefault(); var fm = document.querySelector('#regionMatches .tree-match'); if (fm) fm.click(); return; }
     if (e.key === 'Enter' && e.target && e.target.id === 'homeSearch') { e.preventDefault(); doHomeSearch(); return; }
     if (e.key === 'Enter' && e.target && e.target.id === 'aiInput') { e.preventDefault(); aiChat(e.target.value); return; }
     if (e.key === 'Enter' && e.target && /^lg(Name|Phone|Job|Code)$/.test(e.target.id || '')) { e.preventDefault(); var lgs = document.querySelector('[data-act="loginSubmit"]'); if (lgs) lgs.click(); return; }
